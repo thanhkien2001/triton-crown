@@ -1,19 +1,6 @@
 /* ============================================================
-   Triton Crown Landing Page — SCSS
+   Triton Crown Landing Page — Base SCSS
    ============================================================ */
-
-// ── Font Utility Classes ───────────────────────────────────────────────────────
-.font-light {
-    font-weight: 300;
-}
-
-.font-regular {
-    font-weight: 400;
-}
-
-.font-bold {
-    font-weight: 700;
-}
 
 // ── Variables ──────────────────────────────────────────────────────────────────
 $font-main: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
@@ -33,8 +20,9 @@ body {
 .landing-page-wrapper {
     font-family: $font-main;
     color: $color-white;
-    background-color: #05060f;
+    background-color: #000000;
     overflow-x: hidden;
+    min-height: 100vh;
 
     *,
     *::before,
@@ -43,7 +31,7 @@ body {
     }
 }
 
-// ── Scroll Reveal (js-reveal) ──────────────────────────────────────────────────
+// ── Scroll Reveal Utility ──────────────────────────────────────────────────────
 .js-reveal {
     opacity: 0;
     transform: translateY(28px);
@@ -52,53 +40,5 @@ body {
     &.is-revealed {
         opacity: 1;
         transform: translateY(0);
-    }
-}
-
-// ── Button CTA ─────────────────────────────────────────────────────────────────
-.btn-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    padding: clamp(12px, 2vw, 16px) clamp(32px, 5vw, 60px);
-    font-family: $font-main;
-    font-weight: 600;
-    font-size: clamp(16px, 2vw, 20px);
-    color: #0e0d12;
-    background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
-    border: none;
-    text-decoration: none;
-    letter-spacing: 0.02em;
-    position: relative;
-    overflow: hidden;
-    transition: all 0.35s $ease-smooth;
-    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.15);
-
-    .btn-arrow {
-        font-size: 22px;
-        transition: transform 0.3s $ease-smooth;
-    }
-
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
-        transform: translateX(-110%);
-        transition: transform 0.55s $ease-smooth;
-    }
-
-    &:hover {
-        background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
-        box-shadow: 0 6px 20px rgba(255, 255, 255, 0.3);
-        transform: translateY(-2px);
-
-        .btn-arrow {
-            transform: translateX(4px);
-        }
-
-        &::after {
-            transform: translateX(110%);
-        }
     }
 }
