@@ -1,0 +1,316 @@
+/* ============================================================
+   Landing Page - Section 3 (Highlights)
+   ============================================================ */
+
+.section-highlights {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  min-height: auto; // Bỏ chiều cao tối thiểu 700px để co giãn theo nội dung giống hình mẫu
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background-color: #000000;
+  padding: 100px 0; // Điều chỉnh padding thoáng đãng, sang trọng hơn
+
+  /* Background Styles */
+  .background-layers {
+    position: absolute;
+    bottom: -2px; // Cho thò nhẹ xuống 2px để gối đầu lên Section 4, triệt tiêu vĩnh viễn khe hở subpixel 1px của trình duyệt
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3840 / 922; // Khóa chặt tỉ lệ gốc của Artboard 3 thiết kế để đồng bộ zoom tuyệt đối
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden; // Khóa chặt không cho ảnh tràn ra ngoài khung tỷ lệ
+
+    .merged-bg-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      /* 
+         Kỹ thuật Edge Trimming (Xén mép ảnh): 
+         Phóng to nhẹ ảnh lên 102% và dịch lề âm 1% ở cả 4 cạnh để cắt phăng vĩnh viễn 
+         bất kỳ đường viền mờ 1px hay răng cưa lỗi xuất phát từ quá trình xuất ảnh gốc (export).
+      */
+      .bg-layer {
+        position: absolute;
+        top: -1%;
+        left: -1%;
+        width: 102%;
+        height: 102%;
+        object-fit: fill; // Lấp đầy khung khóa tỉ lệ gốc
+        opacity: 1; // Đồng bộ độ sáng rực rỡ
+      }
+    }
+  }
+
+  /* Content Container */
+  .content-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1540px;
+    margin: 0 auto;
+    padding: 0 25px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Features Top */
+  .features-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch; // Co giãn đồng đều chiều cao của cả 3 cột
+    gap: 35px; // Giãn rộng gap giúp bố cục thanh thoát, phóng khoáng
+    margin-bottom: 0;
+    perspective: 1500px; // Thiết lập phối cảnh chiều sâu 3D cực mạnh
+
+    .feature-col.highlight-card-3d {
+      text-align: center;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      background: transparent; // Loại bỏ hoàn toàn nền mờ Glassmorphism của hộp card để ảnh và chữ nằm trực tiếp trên nền đen thẳm
+      border: none; // Không viền
+      border-radius: 0; // Bỏ bo góc của card cha
+      padding: 0; // Bỏ padding của card cha giúp 3 cột phóng khoáng y hệt hình vẽ thiết kế
+      transform-style: preserve-3d; // Bắt buộc để các phần tử con nổi lên trong không gian 3D
+      box-shadow: none; // Loại bỏ hoàn toàn bóng đổ hình hộp của card cha
+      overflow: visible; // Để đốm sáng Neon phát quang tỏa ra tự do sang hai bên ngoài viền ảnh
+
+      /* 
+         Thiết lập hiệu ứng xuất hiện 3D hoành tráng riêng biệt cho Section 3.
+         Khi chưa cuộn tới: Ẩn hoàn toàn, nằm sâu bên dưới (80px), thu nhỏ nhẹ (0.92) và ngửa nhẹ ra sau (rotateX(8deg)).
+      */
+      opacity: 0;
+      transform: translateY(80px) scale(0.92) rotateX(8deg);
+      transition: opacity 1.4s cubic-bezier(0.25, 1, 0.5, 1), transform 1.4s cubic-bezier(0.25, 1, 0.5, 1);
+
+      /* Khi cuộn lướt tới: Bay lên mềm mại, phóng to lấp đầy và đứng thẳng cân bằng chuẩn xác! */
+      &.is-revealed {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotateX(0deg);
+      }
+
+      &:hover {
+        border: none;
+        background: transparent;
+        box-shadow: none; // Khi hover cũng không hiện bóng hộp card
+        transition: transform 0.1s ease-out; // Phản hồi cực nhanh bám sát theo trỏ chuột
+      }
+
+      // Đảm bảo cột giữa bằng phẳng và đồng đều
+      &.center-col {
+        margin-top: 0;
+      }
+
+      /* Ambient Neon Glow */
+      .ambient-glow {
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(0, 180, 216, 0.25) 0%, rgba(0, 0, 0, 0) 70%); // Gradient vệt phát sáng Neon dịu mắt
+        filter: blur(40px);
+        opacity: 0;
+        pointer-events: none;
+        z-index: 1; // Nằm sau ảnh và chữ
+        transform: translateZ(-15px); // Lùi sâu vào không gian 3D
+        transition: opacity 0.5s ease;
+      }
+
+      /* Double-layered Parallax Image Container */
+      .car-interior-img {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        aspect-ratio: 16 / 9; // Tỉ lệ 16:9 chuẩn chỉnh như hình mẫu
+        margin-bottom: 25px;
+        overflow: hidden;
+        border-radius: 4px; // Giữ bo góc nhẹ cho riêng khung ảnh giống thiết kế
+        transform-style: preserve-3d; // Đảm bảo lớp con trượt tự do trên trục Z
+        transform: translateZ(40px); // Nhô cả cụm ảnh lên 40px
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s ease;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+
+        /* 
+           Kỹ thuật Overscan (Tràn biên an toàn 5% ở cả 4 cạnh) 
+           giúp xén sạch 100% tất cả mép rìa thô của ảnh gốc cabin Sorento.
+        */
+
+        /* 1. Lớp sau (Background Parallax Layer) */
+        .parallax-bg {
+          position: absolute;
+          top: -5%;
+          left: -5%;
+          width: 110%;
+          height: 110%;
+          z-index: 1;
+          transform: translate3d(0, 0, 15px); // Nhô nhẹ
+          filter: brightness(0.4) contrast(0.95); // Làm tối nhẹ phông nền để tăng độ sâu
+          transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+        }
+
+        /* 2. Lớp trước (Foreground Hologram Layer) */
+        .parallax-fg {
+          position: absolute;
+          top: -5%;
+          left: -5%;
+          width: 110%;
+          height: 110%;
+          z-index: 2;
+          transform: translate3d(0, 0, 70px); // Loại bỏ scale(0.98) để 2 lớp ảnh khớp khít hoàn toàn 100%
+          filter: brightness(1) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+          transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), filter 0.5s ease;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+          }
+        }
+      }
+
+      // Khi hover vào Card
+      &:hover {
+        .car-interior-img {
+          transform: translateZ(50px);
+          box-shadow: 0 18px 35px rgba(0, 0, 0, 0.7);
+
+          .parallax-bg {
+            filter: brightness(0.28) contrast(0.9) blur(1.5px); // Làm tối sẫm và tạo hiệu ứng xóa phông (bokeh) điện ảnh cho phông nền
+          }
+
+          .parallax-fg {
+            // Sáng rực rỡ lên và đổ bóng phát quang màu xanh Neon ngút ngàn cực đẹp
+            filter: brightness(1.2) drop-shadow(0 12px 25px rgba(0, 180, 216, 0.45));
+          }
+        }
+      }
+
+      /* Title with 3D elevation */
+      .feature-title {
+        position: relative;
+        z-index: 3;
+        font-size: clamp(20px, 1.6vw, 24px);
+        font-weight: 700;
+        margin: 0 0 8px 0;
+        color: #ffffff;
+        line-height: 1.3;
+        transform: translateZ(60px); // Nhô cao nhất tạo chiều sâu 3D Parallax chân thực!
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), color 0.3s ease;
+        text-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      }
+
+      &:hover .feature-title {
+        transform: translateZ(75px);
+        color: #f3f4f6;
+      }
+
+      /* Description with 3D elevation */
+      .feature-desc {
+        position: relative;
+        z-index: 2;
+        font-size: clamp(14px, 1.1vw, 16px);
+        font-weight: 400;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.7);
+        line-height: 1.4;
+        transform: translateZ(30px); // Nhô vừa phải
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+      }
+
+      &:hover .feature-desc {
+        transform: translateZ(45px);
+      }
+    }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 1200px) {
+    .features-top {
+      .feature-col.highlight-card-3d {
+        .feature-title {
+          font-size: 20px;
+        }
+        .feature-desc {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 992px) {
+    padding: 60px 0;
+
+    .features-top {
+      gap: 20px;
+
+      .feature-col.highlight-card-3d {
+        padding: 0;
+
+        .feature-title {
+          font-size: 18px;
+        }
+        .feature-desc {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    padding: 50px 0;
+
+    .features-top {
+      flex-direction: column;
+      align-items: center;
+      gap: 40px;
+
+      .feature-col.highlight-card-3d {
+        width: 100%;
+        max-width: 450px;
+        // Trên mobile, tắt bớt hiệu ứng 3D phức tạp để tối ưu hiệu năng cuộn lướt
+        transform: none !important;
+        
+        .car-interior-img {
+          margin-bottom: 15px;
+          transform: none !important;
+
+          .parallax-bg {
+            transform: none !important;
+            filter: brightness(0.6) !important;
+          }
+
+          .parallax-fg {
+            transform: none !important;
+            filter: brightness(1) !important;
+          }
+        }
+        
+        .feature-title {
+          transform: none !important;
+        }
+        
+        .feature-desc {
+          transform: none !important;
+        }
+      }
+    }
+  }
+}

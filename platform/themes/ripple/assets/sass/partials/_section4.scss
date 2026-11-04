@@ -1,0 +1,360 @@
+/* ============================================================
+   Landing Page - Section 4 (Form & Footer Links)
+   ============================================================ */
+
+.section-lead-form {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  height: 100vh; // Full màn hình hiển thị trọn vẹn dải ngân hà và 3 xe
+  min-height: 850px; // Chiều cao tối thiểu an toàn cho desktop
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+
+  /* Background Styles */
+  .background-layers {
+    position: absolute;
+    top: -2px; // Cho thò nhẹ lên 2px để gối đầu lên Section 3, triệt tiêu vĩnh viễn khe hở subpixel 1px của trình duyệt
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3840 / 2160; // Khóa chặt tỉ lệ gốc của Artboard 4 thiết kế để đồng bộ zoom tuyệt đối
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden; // Khóa chặt không cho ảnh tràn ra ngoài khung tỷ lệ
+
+    .merged-bg-container {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+
+      /* 
+         Kỹ thuật Edge Trimming (Xén mép ảnh): 
+         Phóng to nhẹ ảnh lên 102% và dịch lề âm 1% ở cả 4 cạnh để cắt phăng vĩnh viễn 
+         bất kỳ đường viền mờ 1px hay răng cưa lỗi xuất phát từ quá trình xuất ảnh gốc (export).
+      */
+      .bg-layer {
+        position: absolute;
+        top: -1%;
+        left: -1%;
+        width: 102%;
+        height: 102%;
+        object-fit: fill; // Lấp đầy khung khóa tỉ lệ gốc
+      }
+    }
+  }
+
+  /* Content Container */
+  .content-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    flex: 1; // Kéo giãn tối đa 100% chiều cao của section cha
+    display: flex;
+    flex-direction: column;
+    padding-top: 80px; // Tăng padding-top lên 100px cố định để tạo khoảng thoáng đãng ở mép trên cùng, tránh hoàn toàn việc bị sát mép ranh giới với Section 3
+  }
+
+  /* Registration Area */
+  .registration-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    // Bỏ căn giữa tự động Flexbox dọc để cụm form xếp tự nhiên từ khoảng padding thoáng phía trên xuống dưới
+    padding-bottom: 50px;
+    margin-bottom: auto; // Đẩy phần footer links xuống sát đáy một cách tự nhiên
+
+    .reg-subtitle {
+      font-size: clamp(16px, 2.5vw, 28px);
+      margin: 0 0 10px 0; // Khoảng cách tiêu chuẩn tinh tế
+      color: #ffffff;
+      text-align: center;
+      letter-spacing: 0.02em;
+      opacity: 0.95;
+    }
+
+    .reg-title {
+      font-size: clamp(28px, 4vw, 48px); // Khôi phục cỡ chữ to sang trọng của tiêu đề chính
+      font-weight: 700;
+      color: #ffffff;
+      text-align: center;
+      margin: 0 0 100px 0; // Khoảng cách thoáng đãng
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+  }
+
+  /* Form Styles */
+  .form-container {
+    width: 100%;
+    max-width: 1082px; // Khôi phục chiều rộng tối đa 1082px giúp form trải rộng sang 2 bên cực đẹp như ảnh mẫu
+    display: flex;
+    flex-direction: column;
+    gap: 20px; // Spacing 20px tiêu chuẩn giúp form thoáng và cân đối
+    padding: 0 20px;
+    margin: 0 auto;
+
+    .desktop-only {
+      display: block;
+    }
+    .mobile-only {
+      display: none;
+    }
+
+    .form-row {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+
+      .form-label {
+        width: 140px;
+        font-size: 15px;
+        color: #ffffff;
+        text-align: left;
+        line-height: 1.5;
+        flex-shrink: 0;
+        font-weight: 500;
+        opacity: 0.9;
+      }
+
+      .form-inputs {
+        flex: 1;
+        display: flex;
+        gap: 20px; // Giãn rộng gap giữa 2 ô input Họ - Tên, Email - SĐT
+
+        &.split .input-group {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+        }
+
+        &.full .input-group {
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .input-wrapper {
+          position: relative;
+          height: 46px;
+          display: flex;
+          align-items: center;
+          border: 1px solid rgba(255, 255, 255, 0.3); // Đường viền ô nhập liệu tinh tế
+          background-color: rgba(255, 255, 255, 0.05); // Nền mờ sang trọng
+          border-radius: 4px;
+          transition: all 0.3s ease;
+
+          &:hover {
+            border-color: rgba(255, 255, 255, 0.5);
+          }
+
+          &:focus-within {
+            border-color: #ffffff;
+            background-color: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
+          }
+
+          input {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            padding: 0 20px;
+            color: #ffffff;
+            font-size: 14px;
+            outline: none;
+
+            &::placeholder {
+              color: rgba(255, 255, 255, 0.5);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* Submit Button */
+  .submit-btn-wrapper {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px; // Spacing nút bấm chuẩn chỉnh với form rộng
+
+    .submit-btn {
+      position: relative;
+      width: 290px;
+      height: 52px; // Khôi phục chiều cao nút bấm tiêu chuẩn
+      background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
+      border: none;
+      border-radius: 4px; // Bo góc mềm mại chuẩn UI
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
+
+      &:hover {
+        transform: scale(1.02);
+        background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
+        box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-text {
+        font-size: 21px; // Cỡ chữ nút bấm tiêu chuẩn rõ ràng
+        font-weight: 700;
+        color: #000005;
+        margin-right: 12px;
+        letter-spacing: 0.02em;
+      }
+
+      .btn-icon {
+        font-size: 22px;
+        font-weight: 700;
+        color: #000005;
+        margin-top: -2px;
+      }
+    }
+  }
+
+  /* Footer Links */
+  .footer-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    width: 100%;
+    height: 94px;
+    margin-top: auto; // Tự động đẩy sát xuống đáy container của 100vh
+    border-top: 1px solid #ffffff; // Sáng màu trắng tinh khiết 100% rõ nét theo thiết kế gốc
+    border-bottom: 1px solid #ffffff; // Đường viền dưới màu trắng tinh khiết 100% rõ nét
+    background-color: rgba(0, 0, 0, 0.55); // Nền đen mờ siêu sang chảnh đồng bộ
+    backdrop-filter: blur(8px); // Hiệu ứng mờ cao cấp
+
+    .footer-link {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+      text-decoration: none !important; // Xóa bỏ hoàn toàn dấu gạch chân của thẻ liên kết
+      transition: background-color 0.3s ease;
+
+      &:hover {
+        background-color: rgba(255, 255, 255, 0.08); // Hiệu ứng hover sáng nhẹ tinh tế
+        text-decoration: none !important; // Chống gạch chân khi hover
+      }
+
+      span {
+        position: relative;
+        z-index: 1;
+        letter-spacing: 0.02em;
+      }
+
+      &.center-link {
+        border-left: 1px solid #ffffff; // Nâng cấp lên màu trắng tinh khiết 100% ghim chặt đồng bộ hoàn toàn
+        border-right: 1px solid #ffffff; // Nâng cấp lên màu trắng tinh khiết 100% ghim chặt đồng bộ hoàn toàn
+      }
+    }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 992px) {
+    .form-container {
+      .desktop-only {
+        display: none !important;
+      }
+      .mobile-only {
+        display: block !important;
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+
+      .form-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+
+        .form-label {
+          width: 100%;
+          margin-bottom: 4px;
+        }
+
+        .form-inputs {
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    height: auto; // Trên mobile, để chiều cao tự co giãn tự nhiên tránh tràn nội dung
+    min-height: auto;
+    
+    .content-container {
+      padding-top: 40px;
+    }
+ 
+    .registration-area {
+      padding-bottom: 40px;
+      justify-content: flex-start;
+
+      .reg-subtitle {
+        padding: 0 15px;
+      }
+      
+      .reg-title {
+        margin-bottom: 30px;
+        padding: 0 15px;
+      }
+    }
+
+    .form-container {
+      .form-row {
+        .form-inputs.split {
+          flex-direction: column;
+          gap: 15px;
+
+          .input-wrapper {
+            flex: none; // Tránh lỗi collapse chiều cao khi chuyển sang column
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .submit-btn-wrapper {
+      .submit-btn {
+        width: 100%;
+        max-width: 320px;
+      }
+    }
+
+    .footer-links {
+      flex-direction: column;
+      height: auto;
+      margin-top: 40px; // Cách xa nút đăng ký ra một chút
+
+      .footer-link {
+        height: 60px;
+        font-size: 18px; // Chữ nhỏ lại một chút cho cân đối
+        padding: 10px 0;
+
+        &.center-link {
+          border-left: none;
+          border-right: none;
+          border-top: 1px solid rgba(255, 255, 255, 0.5); // Làm dịu đường viền trên mobile
+          border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+      }
+    }
+  }
+}

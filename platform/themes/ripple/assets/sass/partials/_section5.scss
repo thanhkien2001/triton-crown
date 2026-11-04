@@ -1,0 +1,168 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// SECTION 5: FOOTER
+// ─────────────────────────────────────────────────────────────────────────────
+.s5-footer {
+    position: relative;
+    padding: 40px 24px;
+    background-color: #050b14; // Nền tối
+    background-image: var(--bg-desktop);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &__inner {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        z-index: 2;
+    }
+
+    &__logo {
+        img {
+            max-width: 250px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+        }
+    }
+
+    &__hotline {
+        margin-bottom: 40px;
+
+        p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            margin: 0;
+
+            strong {
+                color: #fff;
+                font-weight: 700;
+                font-size: 20px;
+                letter-spacing: 0.05em;
+            }
+        }
+    }
+
+    &__socials {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 30px;
+
+        .social-icon {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #fff;
+            color: #000;
+            transition: all 0.3s ease;
+            text-decoration: none;
+
+            svg {
+                width: 20px;
+                height: 20px;
+                transition: transform 0.3s ease;
+            }
+
+            &:hover {
+                background-color: #AF0F26;
+                color: #fff;
+                transform: translateY(-5px);
+                box-shadow: 0 10px 20px rgba(175, 15, 38, 0.4);
+
+                svg {
+                    transform: scale(1.1);
+                }
+            }
+        }
+    }
+
+    &__policies {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        flex-wrap: wrap; // Cho phép rớt dòng trên mobile
+
+        .policy-link {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+
+            &:hover {
+                color: #fff;
+                text-decoration: underline;
+            }
+        }
+
+        .separator {
+            color: #fff;
+            font-size: 16px;
+        }
+    }
+}
+
+// ── Mobile Responsive ──
+@media (max-width: 768px) {
+    .s5-footer {
+        padding: 60px 16px;
+        background-image: var(--bg-mobile);
+
+        &__logo {
+            margin-bottom: 24px;
+
+            img {
+                max-width: 200px;
+            }
+        }
+
+        &__hotline {
+            margin-bottom: 32px;
+
+            p {
+                font-size: 16px;
+
+                strong {
+                    font-size: 18px;
+                }
+            }
+        }
+
+        &__socials {
+            gap: 16px;
+            margin-bottom: 32px;
+
+            .social-icon {
+                width: 40px;
+                height: 40px;
+
+                svg {
+                    width: 18px;
+                    height: 18px;
+                }
+            }
+        }
+
+        &__policies {
+            gap: 12px;
+            flex-direction: column; // Dọc hóa trên điện thoại nếu cần
+
+            .separator {
+                display: none; // Ẩn thanh dọc trên mobile
+            }
+
+            .policy-link {
+                font-size: 14px;
+            }
+        }
+    }
+}
