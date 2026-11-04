@@ -1,6 +1,10 @@
 let mix = require('laravel-mix')
 const purgeCss = require('@fullhuman/postcss-purgecss')
 
+mix.options({
+    manifest: false,
+})
+
 const path = require('path')
 let directory = path.basename(path.resolve(__dirname))
 
@@ -43,8 +47,14 @@ mix
     .js(source + '/assets/js/icons-field.js', dist + '/js')
     .js(source + '/assets/js/landing-page.js', dist + '/js')
     .sass(source + '/assets/sass/landing-page.scss', dist + '/css')
-    .copyDirectory(source + '/assets/fonts', dist + '/fonts')
-    .copyDirectory(source + '/assets/images', dist + '/images')
+
+const fs = require('fs')
+if (fs.existsSync(source + '/assets/fonts')) {
+    mix.copyDirectory(source + '/assets/fonts', dist + '/fonts')
+}
+if (fs.existsSync(source + '/assets/images')) {
+    mix.copyDirectory(source + '/assets/images', dist + '/images')
+}
 
 if (mix.inProduction()) {
     mix.copy(dist + '/css/style.css', source + '/public/css')
