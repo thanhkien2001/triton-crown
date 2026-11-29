@@ -1,168 +1,491 @@
-// ─────────────────────────────────────────────────────────────────────────────
-// SECTION 5: FOOTER
-// ─────────────────────────────────────────────────────────────────────────────
-.s5-footer {
-    position: relative;
-    padding: 40px 24px;
-    background-color: #050b14; // Nền tối
-    background-image: var(--bg-desktop);
-    background-size: cover;
-    background-position: center bottom;
-    background-repeat: no-repeat;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+/* ==========================================================================
+   Section 5 — 4 Chỉ Số Quy Mô & 4 Lý Do Nên Sở Hữu
+   Source: LANDING PAGE copy.pdf p1, y 4359.2–5259.2 (1440×900).
+   All image URLs are managed in partials/landing/section5.blade.php.
+   ========================================================================== */
 
-    &__inner {
-        width: 100%;
-        max-width: 1200px;
+.s5-reasons {
+    --u: min(1px, calc(100vw / 1440));
+    position: relative;
+    width: 100%;
+    height: calc(900 * var(--u));
+    background-color: #f7f0e2;
+    overflow: hidden;
+
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        font-family: var(--font-deck);
+    }
+}
+
+/* Top Row: 4 KPI Counters (ref_top = 4359.2) */
+.s5-kpi {
+    position: absolute;
+    top: calc(80 * var(--u));
+
+    &--1 {
+        left: calc(120 * var(--u));
+    }
+
+    &--2 {
+        left: calc(390.54 * var(--u));
+    }
+
+    &--3 {
+        left: calc(682.97 * var(--u));
+    }
+
+    &--4 {
+        left: calc(1084.29 * var(--u));
+    }
+
+    &__num {
+        font-weight: 400;
+        font-size: calc(73.71 * var(--u));
+        line-height: 1.2;
+        padding: 0.16em 0.05em 0.12em;
+        margin: -0.16em -0.05em -0.12em;
+        background-image: linear-gradient(180deg, #681c1a 0%, #9b3528 50%, #cc592c 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        white-space: nowrap;
+    }
+
+    &__label {
+        margin-top: calc(3.29 * var(--u));
         display: flex;
         flex-direction: column;
-        align-items: center;
-        text-align: center;
-        z-index: 2;
+        gap: calc(4 * var(--u));
+        font-weight: 500;
+        font-size: calc(22.6 * var(--u));
+        line-height: 1.25;
+        color: #a4231e;
+        white-space: nowrap;
+    }
+}
+
+/* Left Column: 3 Mini Specs (top = 303.39px) */
+.s5-minispec {
+    position: absolute;
+    top: calc(303.39 * var(--u));
+    display: flex;
+    flex-direction: column;
+    gap: calc(4.55 * var(--u));
+    font-size: calc(17.2 * var(--u));
+    line-height: 1.18;
+    color: #a4231e;
+    white-space: nowrap;
+
+    &--1 {
+        left: calc(120.26 * var(--u));
     }
 
-    &__logo {
-        img {
-            max-width: 250px;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
+    &--2 {
+        left: calc(366.91 * var(--u));
     }
 
-    &__hotline {
-        margin-bottom: 40px;
-
-        p {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 18px;
-            margin: 0;
-
-            strong {
-                color: #fff;
-                font-weight: 700;
-                font-size: 20px;
-                letter-spacing: 0.05em;
-            }
-        }
+    &--3 {
+        left: calc(534.78 * var(--u));
     }
 
-    &__socials {
+    &__light {
+        font-weight: 500;
+    }
+
+    &__bold {
+        font-weight: 700;
+    }
+}
+
+/* Left Column: Giant "4" + "LÝ DO nên sở hữu PHÚ MỸ HƯNG TRITON CROWN ngay hôm nay" */
+.s5-headline {
+    &__big4 {
+        position: absolute;
+        top: calc(400.55 * var(--u));
+        left: calc(122.75 * var(--u));
+        font-weight: 400;
+        font-size: calc(245.85 * var(--u));
+        line-height: 1;
+        background-image: linear-gradient(35deg, #ef8426 0%, #d45522 38%, #a52820 75%, #8a1b1b 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        user-select: none;
+    }
+
+    &__title {
+        margin: 0;
+        padding: 0;
+    }
+
+    &__grad {
+        display: inline-block;
+        font-weight: 500;
+        font-size: calc(47.18 * var(--u));
+        line-height: 1.32;
+        padding: 0.24em 0.08em 0.16em;
+        margin: -0.24em -0.08em -0.16em;
+        background-image: linear-gradient(90deg, #b3422c 0%, #872c25 55%, #5c1c1e 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        white-space: nowrap;
+    }
+
+    &__small {
+        font-weight: 500;
+        font-size: calc(26.54 * var(--u));
+        line-height: 1.28;
+        color: #a4231e;
+        white-space: nowrap;
+    }
+
+    &__row1 {
+        position: absolute;
+        top: calc(422.24 * var(--u));
+        left: calc(279.74 * var(--u));
         display: flex;
-        gap: 24px;
-        margin-bottom: 30px;
+        align-items: baseline;
+        gap: calc(10.9 * var(--u));
+    }
 
-        .social-icon {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background-color: #fff;
-            color: #000;
-            transition: all 0.3s ease;
-            text-decoration: none;
+    &__row2 {
+        position: absolute;
+        top: calc(478.44 * var(--u));
+        left: calc(279.74 * var(--u));
+    }
 
-            svg {
-                width: 20px;
-                height: 20px;
-                transition: transform 0.3s ease;
-            }
+    &__row3 {
+        position: absolute;
+        top: calc(531.96 * var(--u));
+        left: calc(279.74 * var(--u));
+    }
 
-            &:hover {
-                background-color: #AF0F26;
-                color: #fff;
-                transform: translateY(-5px);
-                box-shadow: 0 10px 20px rgba(175, 15, 38, 0.4);
+    &__row4 {
+        position: absolute;
+        top: calc(576.91 * var(--u));
+        left: calc(282.82 * var(--u));
+    }
+}
 
-                svg {
-                    transform: scale(1.1);
-                }
-            }
+/* CTA Pill: rect=[278.0, 625.8, 505.0, 671.8] (227 × 46px) */
+.s5-cta-btn {
+    position: absolute;
+    top: calc(625.8 * var(--u));
+    left: calc(278 * var(--u));
+    width: calc(227 * var(--u));
+    height: calc(46 * var(--u));
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #ef8326 0%, #ba4420 42%, #7d1a17 80%, #5e1113 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    span {
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(22.03 * var(--u));
+        line-height: 1;
+        color: #f9f4ea;
+        white-space: nowrap;
+    }
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(140, 28, 24, 0.3);
+    }
+}
+
+/* ==========================================================================
+   Right Column: 4-Reasons Slider / Carousel
+   ========================================================================== */
+.s5-slider {
+    &__viewport {
+        position: absolute;
+        top: calc(302.41 * var(--u));
+        left: calc(672.48 * var(--u));
+        width: calc(1400 * var(--u));
+        height: calc(368.91 * var(--u));
+        overflow: hidden;
+    }
+
+    &__track {
+        display: flex;
+        align-items: stretch;
+        gap: calc(23.31 * var(--u));
+        height: 100%;
+        transition: transform 0.55s var(--ease-luxury);
+        will-change: transform;
+    }
+
+    &__slide {
+        flex: 0 0 calc(646.79 * var(--u));
+        width: calc(646.79 * var(--u));
+        height: calc(368.91 * var(--u));
+        overflow: hidden;
+
+        picture,
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
     }
 
-    &__policies {
+    &__num {
+        position: absolute;
+        top: calc(702.63 * var(--u));
+        left: calc(670.04 * var(--u));
+        font-weight: 400;
+        font-size: calc(56.12 * var(--u));
+        line-height: 1;
+        color: #a4231e;
+        transition: opacity 0.25s ease;
+    }
+
+    &__desc {
+        position: absolute;
+        top: calc(705.2 * var(--u));
+        left: calc(750.11 * var(--u));
+        width: calc(590 * var(--u));
+        margin: 0;
+        font-weight: 600;
+        font-size: calc(17.2 * var(--u));
+        line-height: calc(27.16 * var(--u));
+        color: #a4231e;
+        transition: opacity 0.25s ease;
+    }
+
+    &__nav {
+        position: absolute;
+        top: calc(803.59 * var(--u));
+        left: calc(672.49 * var(--u));
+        display: flex;
+        align-items: center;
+        gap: calc(12.14 * var(--u));
+    }
+
+    &__btn {
+        width: calc(36 * var(--u));
+        height: calc(36 * var(--u));
+        padding: 0;
+        background: transparent;
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 16px;
-        flex-wrap: wrap; // Cho phép rớt dòng trên mobile
+        overflow: visible;
+        transition: transform 0.2s ease, background-color 0.2s ease;
 
-        .policy-link {
-            color: rgba(255, 255, 255, 0.7);
-            text-decoration: none;
-            font-size: 15px;
-            transition: color 0.3s ease;
-
-            &:hover {
-                color: #fff;
-                text-decoration: underline;
-            }
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
         }
 
-        .separator {
-            color: #fff;
-            font-size: 16px;
+        &:hover {
+            transform: scale(1.07);
+            background-color: rgba(164, 35, 30, 0.08);
         }
     }
 }
 
-// ── Mobile Responsive ──
+/* ==========================================================================
+   Responsive Design — Mobile & Small Tablet (<= 768px)
+   ========================================================================== */
 @media (max-width: 768px) {
-    .s5-footer {
-        padding: 60px 16px;
-        background-image: var(--bg-mobile);
+    .s5-reasons {
+        --u: 1px;
+        height: auto;
+        padding: 40px 20px 56px;
 
-        &__logo {
-            margin-bottom: 24px;
+        &__container {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+    }
 
-            img {
-                max-width: 200px;
-            }
+    .s5-kpis {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px 16px;
+    }
+
+    .s5-kpi {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+
+        &__num {
+            font-size: 48px;
         }
 
-        &__hotline {
-            margin-bottom: 32px;
+        &__label {
+            font-size: 15px;
+            gap: 4px;
+            white-space: normal;
+        }
+    }
 
-            p {
-                font-size: 16px;
+    .s5-left {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+    }
 
-                strong {
-                    font-size: 18px;
-                }
-            }
+    .s5-minispecs {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        padding: 16px;
+        background: rgba(164, 35, 30, 0.05);
+        border-radius: 10px;
+    }
+
+    .s5-minispec {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        font-size: 15px;
+        line-height: 1.35;
+        white-space: normal;
+
+        &--1 {
+            grid-column: 1 / -1;
+        }
+    }
+
+    .s5-headline {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+
+        &__big4 {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 148px;
+            line-height: 0.85;
+            flex-shrink: 0;
         }
 
-        &__socials {
-            gap: 16px;
-            margin-bottom: 32px;
-
-            .social-icon {
-                width: 40px;
-                height: 40px;
-
-                svg {
-                    width: 18px;
-                    height: 18px;
-                }
-            }
+        &__title {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
         }
 
-        &__policies {
+        &__row1,
+        &__row2,
+        &__row3,
+        &__row4 {
+            position: relative;
+            top: auto !important;
+            left: auto !important;
+            white-space: normal;
+        }
+
+        &__grad {
+            font-size: clamp(24px, 6.5vw, 32px);
+        }
+
+        &__small {
+            font-size: clamp(16px, 4.5vw, 20px);
+        }
+    }
+
+    .s5-cta-btn {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 210px;
+        height: 44px;
+
+        span {
+            font-size: 18px;
+        }
+    }
+
+    .s5-slider {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        &__viewport {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 647 / 369;
+            border-radius: 8px;
+        }
+
+        &__track {
             gap: 12px;
-            flex-direction: column; // Dọc hóa trên điện thoại nếu cần
+        }
 
-            .separator {
-                display: none; // Ẩn thanh dọc trên mobile
-            }
+        &__slide {
+            flex: 0 0 100%;
+            width: 100%;
+            height: 100%;
+        }
 
-            .policy-link {
-                font-size: 14px;
-            }
+        &__caption {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        &__num {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        &__desc {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: auto;
+            font-size: 15.5px;
+            line-height: 1.5;
+        }
+
+        &__nav {
+            position: relative;
+            top: auto;
+            left: auto;
+            gap: 12px;
+        }
+
+        &__btn {
+            width: 38px;
+            height: 38px;
         }
     }
 }

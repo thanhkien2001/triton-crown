@@ -1,0 +1,320 @@
+/* ==========================================================================
+   Section 11 — Đặc Quyền Tôn Vinh Vị Thế (Hơn 1.200m2 Tiện Ích 5* Resort Living)
+   Source: LANDING PAGE copy.pdf p1, y 10366.00–11266.00 (1440×900).
+   Dynamic background + unlimited thumbnail carousel managed via Theme Options.
+   ========================================================================== */
+
+.s11-resort {
+    --u: min(1px, calc(100vw / 1440));
+    position: relative;
+    width: 100%;
+    height: calc(900 * var(--u));
+    background-color: #1a120b;
+    overflow: hidden;
+
+    /* Full-bleed crossfading background stage */
+    &__backgrounds {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+    }
+
+    &__bg-item {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 0.75s var(--ease-luxury), transform 1.2s var(--ease-luxury);
+        transform: scale(1.02);
+        pointer-events: none;
+
+        &.is-active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 1;
+        }
+    }
+
+    picture,
+    &__bg-img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center center;
+    }
+
+    /* Top & Bottom Dark Gradient Overlays (PDF y 10363–10776 & y 11010–11273) */
+    &__overlay-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: calc(360 * var(--u));
+        background: linear-gradient(
+            180deg,
+            rgba(10, 7, 5, 0.78) 0%,
+            rgba(10, 7, 5, 0.38) 52%,
+            rgba(10, 7, 5, 0) 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    &__overlay-bottom {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: calc(270 * var(--u));
+        background: linear-gradient(
+            180deg,
+            rgba(10, 7, 5, 0) 0%,
+            rgba(10, 7, 5, 0.56) 45%,
+            rgba(8, 5, 3, 0.88) 100%
+        );
+        z-index: 2;
+        pointer-events: none;
+    }
+
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        z-index: 3;
+        font-family: var(--font-deck);
+        color: #f5eee3;
+    }
+
+    /* Top-Left Heading:
+       Line 1: rel_y = 63.50px, left = 124.51px, 37.35px Medium, #f5eee3
+       Line 2: rel_y = 112.90px, left = 124.51px, 37.35px Medium, #f5eee3 */
+    &__header {
+        position: absolute;
+        top: calc(63.5 * var(--u));
+        left: calc(124.51 * var(--u));
+        max-width: calc(1180 * var(--u));
+    }
+
+    &__title {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(6 * var(--u));
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(37.35 * var(--u));
+        line-height: 1.28;
+        color: #f5eee3;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    &__title-line {
+        display: block;
+    }
+
+    /* Bottom-Left Active Slide Title:
+       rel_y = 791.31px, left = 124.51px, 21.62px SemiBold, #f5eee3 */
+    &__caption-wrap {
+        position: absolute;
+        top: calc(791.31 * var(--u));
+        left: calc(124.51 * var(--u));
+        max-width: calc(535 * var(--u));
+    }
+
+    &__caption {
+        margin: 0;
+        font-family: var(--font-deck);
+        font-weight: 600;
+        font-size: calc(21.62 * var(--u));
+        line-height: 1.25;
+        color: #f5eee3;
+        text-transform: uppercase;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+        transition: opacity 0.25s ease;
+    }
+
+    /* Bottom-Right Thumbnail Carousel Controls:
+       Prev button: left = 677.48px, top = 768.71px (36×36)
+       Thumb 1: left = 722.81px, top = 736.32px (177.8×100.72)
+       Thumb 2: left = 910.80px (gap = 10.2px)
+       Thumb 3: left = 1098.80px (gap = 10.2px)
+       Next button: left = 1288.57px, top = 768.71px (36×36) */
+    &__controls {
+        position: absolute;
+        top: calc(736.32 * var(--u));
+        left: calc(677.48 * var(--u));
+        display: flex;
+        align-items: center;
+        gap: calc(10.5 * var(--u));
+    }
+
+    &__nav-btn {
+        width: calc(36 * var(--u));
+        height: calc(36 * var(--u));
+        padding: 0;
+        background: rgba(0, 0, 0, 0.22);
+        border: none;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        overflow: visible;
+        transition: transform 0.22s ease, background-color 0.22s ease;
+
+        svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            overflow: visible;
+        }
+
+        &:hover {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, 0.18);
+        }
+    }
+
+    /* Viewport showing up to 3 thumbnails (3 * 177.8 + 2 * 10.2 = 553.8px) */
+    &__thumbs-viewport {
+        width: calc(553.8 * var(--u));
+        height: calc(104 * var(--u));
+        overflow: hidden;
+    }
+
+    &__thumbs-track {
+        display: flex;
+        align-items: center;
+        gap: calc(10.2 * var(--u));
+        height: 100%;
+        transition: transform 0.45s var(--ease-luxury);
+        will-change: transform;
+    }
+
+    &__thumb {
+        position: relative;
+        flex: 0 0 calc(177.8 * var(--u));
+        width: calc(177.8 * var(--u));
+        height: calc(100.72 * var(--u));
+        padding: 0;
+        background: #000;
+        border: 1.5px solid rgba(255, 255, 255, 0.65);
+        cursor: pointer;
+        overflow: hidden;
+        transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
+        opacity: 0.72;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        &:hover {
+            opacity: 0.95;
+            border-color: #ffffff;
+
+            img {
+                transform: scale(1.05);
+            }
+        }
+
+        &.is-active {
+            opacity: 1;
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 14px rgba(255, 237, 210, 0.45);
+        }
+    }
+}
+
+/* ==========================================================================
+   Responsive Design — Mobile & Small Tablet (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .s11-resort {
+        --u: 1px;
+        height: 640px;
+
+        &__overlay-top {
+            height: 220px;
+        }
+
+        &__overlay-bottom {
+            height: 260px;
+        }
+
+        &__container {
+            width: 100%;
+            padding: 32px 16px 28px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        &__header {
+            position: relative;
+            top: auto;
+            left: auto;
+            max-width: 100%;
+        }
+
+        &__title {
+            font-size: clamp(21px, 5.4vw, 27px);
+            line-height: 1.3;
+            gap: 6px;
+        }
+
+        &__caption-wrap {
+            position: relative;
+            top: auto;
+            left: auto;
+            max-width: 100%;
+            margin-top: auto;
+            margin-bottom: 14px;
+        }
+
+        &__caption {
+            font-size: 16px;
+        }
+
+        &__controls {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        &__nav-btn {
+            width: 34px;
+            height: 34px;
+        }
+
+        &__thumbs-viewport {
+            flex: 1 1 auto;
+            max-width: 256px;
+            height: 72px;
+        }
+
+        &__thumbs-track {
+            gap: 8px;
+        }
+
+        &__thumb {
+            flex: 0 0 124px;
+            width: 124px;
+            height: 70px;
+        }
+    }
+}

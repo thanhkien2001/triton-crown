@@ -1,0 +1,633 @@
+/* ==========================================================================
+   Triton Crown Landing Page — Section 1: Header & Hero Banner
+   Source: LANDING PAGE copy.pdf p1, y 0–900 (1440×900).
+   All images are compressed WebP and managed via Theme Options in section1.blade.php.
+   ========================================================================== */
+
+// ── Top Navigation Bar (PDF y = 0..64) ──────────────────────────────────────
+.s1-navbar {
+    --u: min(1px, calc(100vw / 1440));
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(64 * var(--u));
+    min-height: 54px;
+    z-index: 1000;
+    /* Exact vertical golden-champagne gradient sampled from PDF y 0–64 */
+    background: linear-gradient(
+        180deg,
+        #e8c791 0%,
+        #ebcfa1 30%,
+        #ecd4ab 50%,
+        #efdab6 75%,
+        #f1e0c2 100%
+    );
+    box-shadow: 0 2px 12px rgba(100, 30, 20, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__inner {
+        width: 100%;
+        max-width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+    }
+
+    &__brand {
+        display: none;
+        align-items: center;
+        gap: 6px;
+        height: 38px;
+        text-decoration: none;
+        flex-shrink: 0;
+    }
+
+    &__brand-emblem {
+        height: 34px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    &__brand-title {
+        height: 33px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+    }
+
+    /* Menu items span x = 247.91..1192.10 -> width = 944.19px centered on 1440px */
+    &__menu {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: calc(944.2 * var(--u));
+        max-width: calc(100% - 64px);
+        list-style: none;
+        margin: 0;
+        padding: 0;
+
+        li {
+            display: inline-flex;
+            align-items: center;
+        }
+
+        a {
+            display: inline-block;
+            font-family: var(--font-deck);
+            font-weight: 400;
+            font-size: calc(22 * var(--u));
+            line-height: 1.35;
+            letter-spacing: 0;
+            color: #a42322;
+            text-decoration: none;
+            position: relative;
+            padding: 4px 2px;
+            white-space: nowrap;
+            transition: color 0.25s ease, transform 0.25s ease;
+
+            &::after {
+                content: '';
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                width: 0;
+                height: 1.5px;
+                background-color: #a42322;
+                transition: width 0.28s ease, left 0.28s ease;
+            }
+
+            &:hover {
+                color: #7d1716;
+                transform: translateY(-1px);
+
+                &::after {
+                    width: 100%;
+                    left: 0;
+                }
+            }
+        }
+    }
+
+    &__toggle {
+        display: none;
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        z-index: 1001;
+
+        span {
+            display: block;
+            width: 26px;
+            height: 2.5px;
+            background-color: #a42322;
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        &.is-active {
+            span:nth-child(1) {
+                transform: translateY(7.5px) rotate(45deg);
+            }
+
+            span:nth-child(2) {
+                opacity: 0;
+            }
+
+            span:nth-child(3) {
+                transform: translateY(-7.5px) rotate(-45deg);
+            }
+        }
+    }
+}
+
+// ── Hero Banner Section (PDF y = 0..900, luôn phủ kín 100vh để không lộ Section 2) ──
+.s1-hero {
+    --u: max(min(1px, calc(100vw / 1440)), calc(100vh / 900));
+    position: relative;
+    width: 100%;
+    height: max(100vh, calc(900 * var(--u)));
+    overflow: hidden;
+    background-color: #36140d;
+
+    /* Background Image Layer (exact 1440×900 artboard framing) */
+    &__bg {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+
+        picture,
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center center;
+        }
+    }
+
+    /* Exact Bottom Warm Sunset-Amber to Deep Burgundy Gradient Overlay (PDF y = 500..900, height = 400px) */
+    &__overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: calc(400 * var(--u));
+        background: linear-gradient(
+            180deg,
+            rgba(217, 110, 26, 0) 0%,
+            rgba(184, 91, 20, 0.16) 12%,
+            rgba(168, 88, 29, 0.33) 25%,
+            rgba(156, 80, 30, 0.45) 38%,
+            rgba(137, 64, 24, 0.56) 50%,
+            rgba(110, 50, 25, 0.70) 62%,
+            rgba(91, 39, 23, 0.82) 75%,
+            rgba(68, 24, 21, 0.92) 88%,
+            rgba(52, 16, 21, 1) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    /* 1440×900 Artboard Container */
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        z-index: 2;
+        font-family: var(--font-deck);
+    }
+
+    &__content {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+
+        > * {
+            pointer-events: auto;
+        }
+    }
+
+    /* Brand Group:
+       - Emblem (logo_hero.webp): rect=[686.15, 97.75, 753.76, 208.87] (67.62 × 111.12px)
+       - Brand Title (brand_title.svg): viewBox 262×70 at y=200 (overlapping transparent bottom of emblem) */
+    &__brand {
+        position: absolute;
+        top: calc(97.75 * var(--u));
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    &__emblem {
+        width: calc(67.62 * var(--u));
+        height: calc(111.12 * var(--u));
+        object-fit: contain;
+        display: block;
+    }
+
+    &__title-svg {
+        width: calc(262 * var(--u));
+        height: calc(70 * var(--u));
+        display: block;
+        margin-top: calc(-11.5 * var(--u));
+    }
+
+    /* Subtitle 1: "KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0"
+       y = [268.16, 304.04], 28.50px CDA Independence Deck Medium (500) */
+    &__subtitle-1 {
+        position: absolute;
+        top: calc(268.16 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0.24em 0.1em 0.16em;
+        margin-top: -0.24em;
+        text-align: center;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(28.5 * var(--u));
+        line-height: 1.32;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        background-image: linear-gradient(180deg, #9c2419 0%, #c1461b 50%, #e66e1a 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    /* Subtitle 2: "TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE"
+       y = [310.06, 345.94], 28.50px CDA Independence Deck Medium (500) */
+    &__subtitle-2 {
+        position: absolute;
+        top: calc(310.06 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        padding: 0.24em 0.1em 0.16em;
+        margin-top: -0.24em;
+        text-align: center;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(28.5 * var(--u));
+        line-height: 1.32;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        background-image: linear-gradient(180deg, #9c2419 0%, #c1461b 50%, #e66e1a 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+
+    /* Badge: "BÀN GIAO 2028"
+       Pill rect: x=[603, 830] (w=227px), y=[363, 403] (h=40px), text 23.59px Medium */
+    &__badge {
+        position: absolute;
+        top: calc(363 * var(--u));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(227 * var(--u));
+        height: calc(40 * var(--u));
+        border-radius: 9999px;
+        background: linear-gradient(180deg, #f5ebd9 0%, #ecd3a8 52%, #e3ba77 100%);
+        box-shadow: 0 4px 14px rgba(140, 75, 25, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 calc(16 * var(--u));
+
+        &.js-reveal {
+            transform: translate(-50%, 24px);
+
+            &.is-revealed {
+                transform: translate(-50%, 0);
+            }
+        }
+
+        span {
+            display: inline-block;
+            font-family: var(--font-deck);
+            font-weight: 500;
+            font-size: calc(23.59 * var(--u));
+            line-height: 1.32;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            white-space: nowrap;
+            padding: 0.2em 0.08em 0.14em;
+            margin: -0.2em 0 -0.14em;
+            background-image: linear-gradient(180deg, #9c2419 0%, #c1461b 52%, #e66e1a 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+    }
+}
+
+// ── 5 Glass Statistic Cards (PDF y = 744.63..851.76 -> bottom = 48.24px) ──
+.hero-cards-wrapper {
+    position: absolute;
+    bottom: calc(48.24 * var(--u));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(1163.23 * var(--u));
+    height: calc(107.13 * var(--u));
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: calc(18.06 * var(--u));
+    z-index: 5;
+
+    &.js-reveal {
+        transform: translate(-50%, 24px);
+
+        &.is-revealed {
+            transform: translate(-50%, 0);
+        }
+    }
+}
+
+.stat-card {
+    height: calc(107.13 * var(--u));
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: calc(10 * var(--u));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    color: #ffffff;
+    padding: calc(8 * var(--u)) calc(6 * var(--u));
+    overflow: visible;
+    transition: transform 0.3s ease, background 0.3s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.28);
+    }
+}
+
+/* Exact Card Widths from PDF Artboard */
+.card-tower {
+    flex: 0 0 calc(198.42 * var(--u));
+    width: calc(198.42 * var(--u));
+}
+
+.card-units {
+    flex: 0 0 calc(198.42 * var(--u));
+    width: calc(198.42 * var(--u));
+}
+
+.card-area {
+    flex: 0 0 calc(287.65 * var(--u));
+    width: calc(287.65 * var(--u));
+}
+
+.card-shophouse {
+    flex: 0 0 calc(198.42 * var(--u));
+    width: calc(198.42 * var(--u));
+}
+
+.card-hybrid {
+    flex: 0 0 calc(208.07 * var(--u));
+    width: calc(208.07 * var(--u));
+}
+
+/* Card Typography — CDA Independence Deck Medium (500) */
+.card-metric {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: calc(6 * var(--u));
+    line-height: 1.2;
+    white-space: nowrap;
+    width: 100%;
+    font-family: var(--font-deck);
+    font-weight: 500;
+}
+
+.metric-number {
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-size: calc(50.27 * var(--u));
+    line-height: 1.15;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.metric-text {
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-size: calc(37.68 * var(--u));
+    line-height: 1.2;
+    color: #ffffff;
+    white-space: nowrap;
+}
+
+.card-label {
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-size: calc(20.51 * var(--u));
+    line-height: 1.3;
+    color: #ffffff;
+    margin-top: calc(2 * var(--u));
+    white-space: nowrap;
+}
+
+// ── Responsive Design for Navbar & Hero (<= 991px & <= 768px) ────────────────
+@media (max-width: 991px) {
+    .s1-navbar {
+        height: 56px;
+
+        &__inner {
+            justify-content: flex-start;
+            padding: 0 64px 0 16px;
+        }
+
+        &__brand {
+            display: inline-flex;
+        }
+
+        &__toggle {
+            display: block;
+            right: 16px;
+        }
+
+        &__menu {
+            position: fixed;
+            top: 56px;
+            left: 0;
+            width: 100%;
+            max-width: 100%;
+            background: #f3e2c7;
+            flex-direction: column;
+            gap: 14px;
+            padding: 20px 24px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+            transform: translateY(-120%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.35s var(--ease-luxury), opacity 0.35s ease;
+
+            &.is-open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            a {
+                font-size: 18px;
+            }
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .s1-hero {
+        --u: 1px;
+        height: auto;
+        min-height: 100svh;
+        padding: 76px 16px 28px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        &__overlay {
+            height: 55%;
+        }
+
+        &__container {
+            width: 100%;
+            height: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 28px;
+        }
+
+        &__content {
+            position: relative;
+            inset: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        &__brand {
+            position: relative;
+            top: auto;
+            left: auto;
+            margin-bottom: 10px;
+        }
+
+        &__emblem {
+            width: 54px;
+            height: 89px;
+        }
+
+        &__title-svg {
+            width: 210px;
+            height: 56px;
+            margin-top: -8px;
+        }
+
+        &__subtitle-1,
+        &__subtitle-2 {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: clamp(17px, 4.6vw, 22px);
+            line-height: 1.35;
+            margin: 0 0 6px;
+            padding: 0.15em 0;
+        }
+
+        &__badge {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none !important;
+            width: auto;
+            min-width: 185px;
+            height: 36px;
+            margin-top: 8px;
+
+            span {
+                font-size: 18px;
+            }
+        }
+    }
+
+    .hero-cards-wrapper {
+        position: relative;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        transform: none !important;
+        width: 100%;
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .stat-card {
+        height: auto;
+        min-height: 78px;
+        border-radius: 10px;
+        padding: 10px 8px;
+    }
+
+    .card-tower,
+    .card-units,
+    .card-shophouse,
+    .card-hybrid {
+        flex: 1 1 calc(50% - 10px);
+        width: calc(50% - 10px);
+    }
+
+    .card-area {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .metric-number {
+        font-size: 30px;
+    }
+
+    .metric-text {
+        font-size: 23px;
+    }
+
+    .card-label {
+        font-size: 13.5px;
+        white-space: normal;
+    }
+}

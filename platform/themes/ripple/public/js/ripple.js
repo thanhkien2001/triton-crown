@@ -1,1 +1,876 @@
-(()=>{"use strict";var o,e={5497:(o,e,i)=>{function r(o){return r="function"==typeof Symbol&&"symbol"==typeof Symbol.iterator?function(o){return typeof o}:function(o){return o&&"function"==typeof Symbol&&o.constructor===Symbol&&o!==Symbol.prototype?"symbol":typeof o},r(o)}function t(o,e){for(var i=0;i<e.length;i++){var t=e[i];t.enumerable=t.enumerable||!1,t.configurable=!0,"value"in t&&(t.writable=!0),Object.defineProperty(o,(n=t.key,a=void 0,a=function(o,e){if("object"!==r(o)||null===o)return o;var i=o[Symbol.toPrimitive];if(void 0!==i){var t=i.call(o,e||"default");if("object"!==r(t))return t;throw new TypeError("@@toPrimitive must return a primitive value.")}return("string"===e?String:Number)(o)}(n,"string"),"symbol"===r(a)?a:String(a)),t)}var n,a}var n=$(".search-input"),a=$(".super-search"),v=$(".close-search"),d=$(".search-result"),c=null,l=function(){function o(){!function(o,e){if(!(o instanceof e))throw new TypeError("Cannot call a class as a function")}(this,o)}var e,i,r;return e=o,(i=[{key:"searchFunction",value:function(o){clearTimeout(c),c=setTimeout((function(){a.removeClass("search-finished"),d.fadeOut(),$.ajax({type:"GET",cache:!1,url:a.data("search-url"),data:{q:o},success:function(o){o.error?d.html(o.message):(d.html(o.data.items),a.addClass("search-finished")),d.fadeIn(500)},error:function(o){d.html(o.responseText),d.fadeIn(500)}})}),500)}},{key:"bindActionToElement",value:function(){var o=this;v.on("click",(function(e){e.preventDefault(),v.hasClass("active")?(a.removeClass("active"),d.hide(),v.removeClass("active"),$("body").removeClass("overflow"),$(".quick-search > .form-control").focus()):(a.addClass("active"),""!==n.val()&&o.searchFunction(n.val()),$("body").addClass("overflow"),v.addClass("active"))})),n.keyup((function(e){n.val(e.target.value),o.searchFunction(e.target.value)}))}}])&&t(e.prototype,i),r&&t(e,r),Object.defineProperty(e,"prototype",{writable:!1}),o}();$(document).ready((function(){(new l).bindActionToElement()}))},5285:()=>{},885:()=>{},2157:()=>{},416:()=>{},9353:()=>{},1818:()=>{},1983:()=>{},6975:()=>{},8018:()=>{},7114:()=>{},6714:()=>{},4113:()=>{},7507:()=>{},8094:()=>{},132:()=>{},5462:()=>{},5928:()=>{},1262:()=>{},4803:()=>{},1752:()=>{},6526:()=>{},4090:()=>{},7156:()=>{},3499:()=>{},1703:()=>{},1338:()=>{},4771:()=>{},4447:()=>{},7735:()=>{},9619:()=>{},4677:()=>{},9203:()=>{},5967:()=>{},9941:()=>{},9095:()=>{},3498:()=>{},156:()=>{},7796:()=>{},9235:()=>{},5175:()=>{},4461:()=>{},3537:()=>{},8042:()=>{},3283:()=>{}},i={};function r(o){var t=i[o];if(void 0!==t)return t.exports;var n=i[o]={exports:{}};return e[o](n,n.exports,r),n.exports}r.m=e,o=[],r.O=(e,i,t,n)=>{if(!i){var a=1/0;for(l=0;l<o.length;l++){for(var[i,t,n]=o[l],v=!0,d=0;d<i.length;d++)(!1&n||a>=n)&&Object.keys(r.O).every((o=>r.O[o](i[d])))?i.splice(d--,1):(v=!1,n<a&&(a=n));if(v){o.splice(l--,1);var c=t();void 0!==c&&(e=c)}}return e}n=n||0;for(var l=o.length;l>0&&o[l-1][2]>n;l--)o[l]=o[l-1];o[l]=[i,t,n]},r.d=(o,e)=>{for(var i in e)r.o(e,i)&&!r.o(o,i)&&Object.defineProperty(o,i,{enumerable:!0,get:e[i]})},r.o=(o,e)=>Object.prototype.hasOwnProperty.call(o,e),(()=>{var o={9417:0,4456:0,2277:0,3242:0,4797:0,7330:0,2296:0,6419:0,7854:0,2170:0,1882:0,2119:0,8507:0,3721:0,4559:0,3353:0,863:0,5144:0,1011:0,3692:0,6408:0,7098:0,5594:0,5037:0,3574:0,775:0,3524:0,2817:0,2349:0,1694:0,6687:0,3861:0,7970:0,7643:0,6694:0,8534:0,4721:0,909:0,2029:0,3229:0,9656:0,5222:0,2193:0,7094:0,8879:0};r.O.j=e=>0===o[e];var e=(e,i)=>{var t,n,[a,v,d]=i,c=0;if(a.some((e=>0!==o[e]))){for(t in v)r.o(v,t)&&(r.m[t]=v[t]);if(d)var l=d(r)}for(e&&e(i);c<a.length;c++)n=a[c],r.o(o,n)&&o[n]&&o[n][0](),o[n]=0;return r.O(l)},i=self.webpackChunk=self.webpackChunk||[];i.forEach(e.bind(null,0)),i.push=e.bind(null,i.push.bind(i))})(),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(5497))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4461))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(3537))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(8042))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(3283))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(5285))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(885))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(2157))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(416))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(9353))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(1818))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(1983))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(6975))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(8018))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(7114))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(6714))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4113))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(7507))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(8094))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(132))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(5462))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(5928))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(1262))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4803))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(1752))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(6526))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4090))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(7156))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(3499))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(1703))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(1338))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4771))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4447))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(7735))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(9619))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(4677))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(9203))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(5967))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(9941))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(9095))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(3498))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(156))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(7796))),r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(9235)));var t=r.O(void 0,[4456,2277,3242,4797,7330,2296,6419,7854,2170,1882,2119,8507,3721,4559,3353,863,5144,1011,3692,6408,7098,5594,5037,3574,775,3524,2817,2349,1694,6687,3861,7970,7643,6694,8534,4721,909,2029,3229,9656,5222,2193,7094,8879],(()=>r(5175)));t=r.O(t)})();
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "./platform/themes/ripple/assets/js/ripple.js":
+/*!****************************************************!*\
+  !*** ./platform/themes/ripple/assets/js/ripple.js ***!
+  \****************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   "Ripple": () => (/* binding */ Ripple)
+/* harmony export */ });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _classCallCheck(a, n) { if (!(a instanceof n)) throw new TypeError("Cannot call a class as a function"); }
+function _defineProperties(e, r) { for (var t = 0; t < r.length; t++) { var o = r[t]; o.enumerable = o.enumerable || !1, o.configurable = !0, "value" in o && (o.writable = !0), Object.defineProperty(e, _toPropertyKey(o.key), o); } }
+function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
+function _toPropertyKey(t) { var i = _toPrimitive(t, "string"); return "symbol" == _typeof(i) ? i : i + ""; }
+function _toPrimitive(t, r) { if ("object" != _typeof(t) || !t) return t; var e = t[Symbol.toPrimitive]; if (void 0 !== e) { var i = e.call(t, r || "default"); if ("object" != _typeof(i)) return i; throw new TypeError("@@toPrimitive must return a primitive value."); } return ("string" === r ? String : Number)(t); }
+var searchInput = $('.search-input');
+var superSearch = $('.super-search');
+var closeSearch = $('.close-search');
+var searchResult = $('.search-result');
+var timeoutID = null;
+var Ripple = /*#__PURE__*/function () {
+  function Ripple() {
+    _classCallCheck(this, Ripple);
+  }
+  return _createClass(Ripple, [{
+    key: "searchFunction",
+    value: function searchFunction(keyword) {
+      clearTimeout(timeoutID);
+      timeoutID = setTimeout(function () {
+        superSearch.removeClass('search-finished');
+        searchResult.fadeOut();
+        $.ajax({
+          type: 'GET',
+          cache: false,
+          url: superSearch.data('search-url'),
+          data: {
+            q: keyword
+          },
+          success: function success(res) {
+            if (!res.error) {
+              searchResult.html(res.data.items);
+              superSearch.addClass('search-finished');
+            } else {
+              searchResult.html(res.message);
+            }
+            searchResult.fadeIn(500);
+          },
+          error: function error(res) {
+            searchResult.html(res.responseText);
+            searchResult.fadeIn(500);
+          }
+        });
+      }, 500);
+    }
+  }, {
+    key: "bindActionToElement",
+    value: function bindActionToElement() {
+      var _this = this;
+      closeSearch.on('click', function (event) {
+        event.preventDefault();
+        if (closeSearch.hasClass('active')) {
+          superSearch.removeClass('active');
+          searchResult.hide();
+          closeSearch.removeClass('active');
+          $('body').removeClass('overflow');
+          $('.quick-search > .form-control').focus();
+        } else {
+          superSearch.addClass('active');
+          if (searchInput.val() !== '') {
+            _this.searchFunction(searchInput.val());
+          }
+          $('body').addClass('overflow');
+          closeSearch.addClass('active');
+        }
+      });
+      searchInput.keyup(function (e) {
+        searchInput.val(e.target.value);
+        _this.searchFunction(e.target.value);
+      });
+    }
+  }]);
+}();
+$(document).ready(function () {
+  new Ripple().bindActionToElement();
+});
+
+/***/ }),
+
+/***/ "./platform/plugins/social-login/resources/assets/sass/social-login.scss":
+/*!*******************************************************************************!*\
+  !*** ./platform/plugins/social-login/resources/assets/sass/social-login.scss ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/member/resources/assets/sass/member.scss":
+/*!*******************************************************************!*\
+  !*** ./platform/plugins/member/resources/assets/sass/member.scss ***!
+  \*******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/member/resources/assets/sass/app.scss":
+/*!****************************************************************!*\
+  !*** ./platform/plugins/member/resources/assets/sass/app.scss ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/language/resources/assets/sass/language.scss":
+/*!***********************************************************************!*\
+  !*** ./platform/plugins/language/resources/assets/sass/language.scss ***!
+  \***********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/language/resources/assets/sass/language-public.scss":
+/*!******************************************************************************!*\
+  !*** ./platform/plugins/language/resources/assets/sass/language-public.scss ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/gallery/resources/assets/sass/gallery.scss":
+/*!*********************************************************************!*\
+  !*** ./platform/plugins/gallery/resources/assets/sass/gallery.scss ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/gallery/resources/assets/sass/object-gallery.scss":
+/*!****************************************************************************!*\
+  !*** ./platform/plugins/gallery/resources/assets/sass/object-gallery.scss ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/gallery/resources/assets/sass/admin-gallery.scss":
+/*!***************************************************************************!*\
+  !*** ./platform/plugins/gallery/resources/assets/sass/admin-gallery.scss ***!
+  \***************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/custom-field/resources/assets/sass/edit-field-group.scss":
+/*!***********************************************************************************!*\
+  !*** ./platform/plugins/custom-field/resources/assets/sass/edit-field-group.scss ***!
+  \***********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/custom-field/resources/assets/sass/custom-field.scss":
+/*!*******************************************************************************!*\
+  !*** ./platform/plugins/custom-field/resources/assets/sass/custom-field.scss ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/cookie-consent/resources/assets/sass/cookie-consent.scss":
+/*!***********************************************************************************!*\
+  !*** ./platform/plugins/cookie-consent/resources/assets/sass/cookie-consent.scss ***!
+  \***********************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/contact/resources/assets/sass/contact.scss":
+/*!*********************************************************************!*\
+  !*** ./platform/plugins/contact/resources/assets/sass/contact.scss ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/contact/resources/assets/sass/contact-public.scss":
+/*!****************************************************************************!*\
+  !*** ./platform/plugins/contact/resources/assets/sass/contact-public.scss ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/backup/resources/assets/sass/backup.scss":
+/*!*******************************************************************!*\
+  !*** ./platform/plugins/backup/resources/assets/sass/backup.scss ***!
+  \*******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/theme/resources/assets/sass/custom-css.scss":
+/*!***********************************************************************!*\
+  !*** ./platform/packages/theme/resources/assets/sass/custom-css.scss ***!
+  \***********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/theme/resources/assets/sass/theme-options.scss":
+/*!**************************************************************************!*\
+  !*** ./platform/packages/theme/resources/assets/sass/theme-options.scss ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/theme/resources/assets/sass/admin-bar.scss":
+/*!**********************************************************************!*\
+  !*** ./platform/packages/theme/resources/assets/sass/admin-bar.scss ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/theme/resources/assets/sass/guideline.scss":
+/*!**********************************************************************!*\
+  !*** ./platform/packages/theme/resources/assets/sass/guideline.scss ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/slug/resources/assets/sass/slug.scss":
+/*!****************************************************************!*\
+  !*** ./platform/packages/slug/resources/assets/sass/slug.scss ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/seo-helper/resources/assets/sass/seo-helper.scss":
+/*!****************************************************************************!*\
+  !*** ./platform/packages/seo-helper/resources/assets/sass/seo-helper.scss ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/revision/resources/assets/sass/revision.scss":
+/*!************************************************************************!*\
+  !*** ./platform/packages/revision/resources/assets/sass/revision.scss ***!
+  \************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/plugin-management/resources/assets/sass/plugin.scss":
+/*!*******************************************************************************!*\
+  !*** ./platform/packages/plugin-management/resources/assets/sass/plugin.scss ***!
+  \*******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/menu/resources/assets/sass/menu.scss":
+/*!****************************************************************!*\
+  !*** ./platform/packages/menu/resources/assets/sass/menu.scss ***!
+  \****************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/installer/resources/assets/sass/style.scss":
+/*!**********************************************************************!*\
+  !*** ./platform/packages/installer/resources/assets/sass/style.scss ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/packages/get-started/resources/assets/sass/get-started.scss":
+/*!******************************************************************************!*\
+  !*** ./platform/packages/get-started/resources/assets/sass/get-started.scss ***!
+  \******************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/table/resources/assets/sass/table.scss":
+/*!**************************************************************!*\
+  !*** ./platform/core/table/resources/assets/sass/table.scss ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/setting/resources/assets/sass/setting.scss":
+/*!******************************************************************!*\
+  !*** ./platform/core/setting/resources/assets/sass/setting.scss ***!
+  \******************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/media/resources/assets/sass/media.scss":
+/*!**************************************************************!*\
+  !*** ./platform/core/media/resources/assets/sass/media.scss ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/dashboard/resources/assets/sass/dashboard.scss":
+/*!**********************************************************************!*\
+  !*** ./platform/core/dashboard/resources/assets/sass/dashboard.scss ***!
+  \**********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/base/themes/light.scss":
+/*!*************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/base/themes/light.scss ***!
+  \*************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/base/themes/grey.scss":
+/*!************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/base/themes/grey.scss ***!
+  \************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/base/themes/default.scss":
+/*!***************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/base/themes/default.scss ***!
+  \***************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/base/themes/darkblue.scss":
+/*!****************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/base/themes/darkblue.scss ***!
+  \****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/base/themes/blue.scss":
+/*!************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/base/themes/blue.scss ***!
+  \************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/core.scss":
+/*!************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/core.scss ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/custom/system-info.scss":
+/*!**************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/custom/system-info.scss ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/custom/email.scss":
+/*!********************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/custom/email.scss ***!
+  \********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/custom/error-pages.scss":
+/*!**************************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/custom/error-pages.scss ***!
+  \**************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/rtl.scss":
+/*!***********************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/rtl.scss ***!
+  \***********************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/base/resources/assets/sass/tree-category.scss":
+/*!*********************************************************************!*\
+  !*** ./platform/core/base/resources/assets/sass/tree-category.scss ***!
+  \*********************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/core/acl/resources/assets/sass/login.scss":
+/*!************************************************************!*\
+  !*** ./platform/core/acl/resources/assets/sass/login.scss ***!
+  \************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/themes/ripple/assets/sass/style.scss":
+/*!*******************************************************!*\
+  !*** ./platform/themes/ripple/assets/sass/style.scss ***!
+  \*******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/themes/ripple/assets/sass/landing-page.scss":
+/*!**************************************************************!*\
+  !*** ./platform/themes/ripple/assets/sass/landing-page.scss ***!
+  \**************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/translation/resources/assets/sass/translation.scss":
+/*!*****************************************************************************!*\
+  !*** ./platform/plugins/translation/resources/assets/sass/translation.scss ***!
+  \*****************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ }),
+
+/***/ "./platform/plugins/translation/resources/assets/sass/theme-translations.scss":
+/*!************************************************************************************!*\
+  !*** ./platform/plugins/translation/resources/assets/sass/theme-translations.scss ***!
+  \************************************************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+// extracted by mini-css-extract-plugin
+
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	// The module cache
+/******/ 	var __webpack_module_cache__ = {};
+/******/ 	
+/******/ 	// The require function
+/******/ 	function __webpack_require__(moduleId) {
+/******/ 		// Check if module is in cache
+/******/ 		var cachedModule = __webpack_module_cache__[moduleId];
+/******/ 		if (cachedModule !== undefined) {
+/******/ 			return cachedModule.exports;
+/******/ 		}
+/******/ 		// Create a new module (and put it into the cache)
+/******/ 		var module = __webpack_module_cache__[moduleId] = {
+/******/ 			// no module.id needed
+/******/ 			// no module.loaded needed
+/******/ 			exports: {}
+/******/ 		};
+/******/ 	
+/******/ 		// Execute the module function
+/******/ 		__webpack_modules__[moduleId](module, module.exports, __webpack_require__);
+/******/ 	
+/******/ 		// Return the exports of the module
+/******/ 		return module.exports;
+/******/ 	}
+/******/ 	
+/******/ 	// expose the modules object (__webpack_modules__)
+/******/ 	__webpack_require__.m = __webpack_modules__;
+/******/ 	
+/************************************************************************/
+/******/ 	/* webpack/runtime/chunk loaded */
+/******/ 	(() => {
+/******/ 		var deferred = [];
+/******/ 		__webpack_require__.O = (result, chunkIds, fn, priority) => {
+/******/ 			if(chunkIds) {
+/******/ 				priority = priority || 0;
+/******/ 				for(var i = deferred.length; i > 0 && deferred[i - 1][2] > priority; i--) deferred[i] = deferred[i - 1];
+/******/ 				deferred[i] = [chunkIds, fn, priority];
+/******/ 				return;
+/******/ 			}
+/******/ 			var notFulfilled = Infinity;
+/******/ 			for (var i = 0; i < deferred.length; i++) {
+/******/ 				var [chunkIds, fn, priority] = deferred[i];
+/******/ 				var fulfilled = true;
+/******/ 				for (var j = 0; j < chunkIds.length; j++) {
+/******/ 					if ((priority & 1 === 0 || notFulfilled >= priority) && Object.keys(__webpack_require__.O).every((key) => (__webpack_require__.O[key](chunkIds[j])))) {
+/******/ 						chunkIds.splice(j--, 1);
+/******/ 					} else {
+/******/ 						fulfilled = false;
+/******/ 						if(priority < notFulfilled) notFulfilled = priority;
+/******/ 					}
+/******/ 				}
+/******/ 				if(fulfilled) {
+/******/ 					deferred.splice(i--, 1)
+/******/ 					var r = fn();
+/******/ 					if (r !== undefined) result = r;
+/******/ 				}
+/******/ 			}
+/******/ 			return result;
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/define property getters */
+/******/ 	(() => {
+/******/ 		// define getter functions for harmony exports
+/******/ 		__webpack_require__.d = (exports, definition) => {
+/******/ 			for(var key in definition) {
+/******/ 				if(__webpack_require__.o(definition, key) && !__webpack_require__.o(exports, key)) {
+/******/ 					Object.defineProperty(exports, key, { enumerable: true, get: definition[key] });
+/******/ 				}
+/******/ 			}
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/hasOwnProperty shorthand */
+/******/ 	(() => {
+/******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/make namespace object */
+/******/ 	(() => {
+/******/ 		// define __esModule on exports
+/******/ 		__webpack_require__.r = (exports) => {
+/******/ 			if(typeof Symbol !== 'undefined' && Symbol.toStringTag) {
+/******/ 				Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+/******/ 			}
+/******/ 			Object.defineProperty(exports, '__esModule', { value: true });
+/******/ 		};
+/******/ 	})();
+/******/ 	
+/******/ 	/* webpack/runtime/jsonp chunk loading */
+/******/ 	(() => {
+/******/ 		// no baseURI
+/******/ 		
+/******/ 		// object to store loaded and loading chunks
+/******/ 		// undefined = chunk not loaded, null = chunk preloaded/prefetched
+/******/ 		// [resolve, reject, Promise] = chunk loading, 0 = chunk loaded
+/******/ 		var installedChunks = {
+/******/ 			"/themes/ripple/js/ripple": 0,
+/******/ 			"vendor/core/plugins/translation/css/theme-translations": 0,
+/******/ 			"vendor/core/plugins/translation/css/translation": 0,
+/******/ 			"themes/ripple/css/landing-page": 0,
+/******/ 			"themes/ripple/css/style": 0,
+/******/ 			"vendor/core/core/acl/css/login": 0,
+/******/ 			"vendor/core/core/base/css/tree-category": 0,
+/******/ 			"vendor/core/core/base/css/rtl": 0,
+/******/ 			"vendor/core/core/base/css/error-pages": 0,
+/******/ 			"vendor/core/core/base/css/email": 0,
+/******/ 			"vendor/core/core/base/css/system-info": 0,
+/******/ 			"vendor/core/core/base/css/core": 0,
+/******/ 			"vendor/core/core/base/css/themes/blue": 0,
+/******/ 			"vendor/core/core/base/css/themes/darkblue": 0,
+/******/ 			"vendor/core/core/base/css/themes/default": 0,
+/******/ 			"vendor/core/core/base/css/themes/grey": 0,
+/******/ 			"vendor/core/core/base/css/themes/light": 0,
+/******/ 			"vendor/core/core/dashboard/css/dashboard": 0,
+/******/ 			"vendor/core/core/media/css/media": 0,
+/******/ 			"vendor/core/core/setting/css/setting": 0,
+/******/ 			"vendor/core/core/table/css/table": 0,
+/******/ 			"vendor/core/packages/get-started/css/get-started": 0,
+/******/ 			"vendor/core/packages/installer/css/style": 0,
+/******/ 			"vendor/core/packages/menu/css/menu": 0,
+/******/ 			"vendor/core/packages/plugin-management/css/plugin": 0,
+/******/ 			"vendor/core/packages/revision/css/revision": 0,
+/******/ 			"vendor/core/packages/seo-helper/css/seo-helper": 0,
+/******/ 			"vendor/core/packages/slug/css/slug": 0,
+/******/ 			"vendor/core/packages/theme/css/guideline": 0,
+/******/ 			"vendor/core/packages/theme/css/admin-bar": 0,
+/******/ 			"vendor/core/packages/theme/css/theme-options": 0,
+/******/ 			"vendor/core/packages/theme/css/custom-css": 0,
+/******/ 			"vendor/core/plugins/backup/css/backup": 0,
+/******/ 			"vendor/core/plugins/contact/css/contact-public": 0,
+/******/ 			"vendor/core/plugins/contact/css/contact": 0,
+/******/ 			"vendor/core/plugins/cookie-consent/css/cookie-consent": 0,
+/******/ 			"vendor/core/plugins/custom-field/css/custom-field": 0,
+/******/ 			"vendor/core/plugins/custom-field/css/edit-field-group": 0,
+/******/ 			"vendor/core/plugins/gallery/css/admin-gallery": 0,
+/******/ 			"vendor/core/plugins/gallery/css/object-gallery": 0,
+/******/ 			"vendor/core/plugins/gallery/css/gallery": 0,
+/******/ 			"vendor/core/plugins/language/css/language-public": 0,
+/******/ 			"vendor/core/plugins/language/css/language": 0,
+/******/ 			"vendor/core/plugins/member/css/app": 0,
+/******/ 			"vendor/core/plugins/member/css/member": 0,
+/******/ 			"vendor/core/plugins/social-login/css/social-login": 0
+/******/ 		};
+/******/ 		
+/******/ 		// no chunk on demand loading
+/******/ 		
+/******/ 		// no prefetching
+/******/ 		
+/******/ 		// no preloaded
+/******/ 		
+/******/ 		// no HMR
+/******/ 		
+/******/ 		// no HMR manifest
+/******/ 		
+/******/ 		__webpack_require__.O.j = (chunkId) => (installedChunks[chunkId] === 0);
+/******/ 		
+/******/ 		// install a JSONP callback for chunk loading
+/******/ 		var webpackJsonpCallback = (parentChunkLoadingFunction, data) => {
+/******/ 			var [chunkIds, moreModules, runtime] = data;
+/******/ 			// add "moreModules" to the modules object,
+/******/ 			// then flag all "chunkIds" as loaded and fire callback
+/******/ 			var moduleId, chunkId, i = 0;
+/******/ 			if(chunkIds.some((id) => (installedChunks[id] !== 0))) {
+/******/ 				for(moduleId in moreModules) {
+/******/ 					if(__webpack_require__.o(moreModules, moduleId)) {
+/******/ 						__webpack_require__.m[moduleId] = moreModules[moduleId];
+/******/ 					}
+/******/ 				}
+/******/ 				if(runtime) var result = runtime(__webpack_require__);
+/******/ 			}
+/******/ 			if(parentChunkLoadingFunction) parentChunkLoadingFunction(data);
+/******/ 			for(;i < chunkIds.length; i++) {
+/******/ 				chunkId = chunkIds[i];
+/******/ 				if(__webpack_require__.o(installedChunks, chunkId) && installedChunks[chunkId]) {
+/******/ 					installedChunks[chunkId][0]();
+/******/ 				}
+/******/ 				installedChunks[chunkId] = 0;
+/******/ 			}
+/******/ 			return __webpack_require__.O(result);
+/******/ 		}
+/******/ 		
+/******/ 		var chunkLoadingGlobal = self["webpackChunk"] = self["webpackChunk"] || [];
+/******/ 		chunkLoadingGlobal.forEach(webpackJsonpCallback.bind(null, 0));
+/******/ 		chunkLoadingGlobal.push = webpackJsonpCallback.bind(null, chunkLoadingGlobal.push.bind(chunkLoadingGlobal));
+/******/ 	})();
+/******/ 	
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module depends on other loaded chunks and execution need to be delayed
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/themes/ripple/assets/js/ripple.js")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/themes/ripple/assets/sass/style.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/themes/ripple/assets/sass/landing-page.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/translation/resources/assets/sass/translation.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/translation/resources/assets/sass/theme-translations.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/social-login/resources/assets/sass/social-login.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/member/resources/assets/sass/member.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/member/resources/assets/sass/app.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/language/resources/assets/sass/language.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/language/resources/assets/sass/language-public.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/gallery/resources/assets/sass/gallery.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/gallery/resources/assets/sass/object-gallery.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/gallery/resources/assets/sass/admin-gallery.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/custom-field/resources/assets/sass/edit-field-group.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/custom-field/resources/assets/sass/custom-field.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/cookie-consent/resources/assets/sass/cookie-consent.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/contact/resources/assets/sass/contact.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/contact/resources/assets/sass/contact-public.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/plugins/backup/resources/assets/sass/backup.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/theme/resources/assets/sass/custom-css.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/theme/resources/assets/sass/theme-options.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/theme/resources/assets/sass/admin-bar.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/theme/resources/assets/sass/guideline.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/slug/resources/assets/sass/slug.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/seo-helper/resources/assets/sass/seo-helper.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/revision/resources/assets/sass/revision.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/plugin-management/resources/assets/sass/plugin.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/menu/resources/assets/sass/menu.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/installer/resources/assets/sass/style.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/packages/get-started/resources/assets/sass/get-started.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/table/resources/assets/sass/table.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/setting/resources/assets/sass/setting.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/media/resources/assets/sass/media.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/dashboard/resources/assets/sass/dashboard.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/base/themes/light.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/base/themes/grey.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/base/themes/default.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/base/themes/darkblue.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/base/themes/blue.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/core.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/custom/system-info.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/custom/email.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/custom/error-pages.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/rtl.scss")))
+/******/ 	__webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/base/resources/assets/sass/tree-category.scss")))
+/******/ 	var __webpack_exports__ = __webpack_require__.O(undefined, ["vendor/core/plugins/translation/css/theme-translations","vendor/core/plugins/translation/css/translation","themes/ripple/css/landing-page","themes/ripple/css/style","vendor/core/core/acl/css/login","vendor/core/core/base/css/tree-category","vendor/core/core/base/css/rtl","vendor/core/core/base/css/error-pages","vendor/core/core/base/css/email","vendor/core/core/base/css/system-info","vendor/core/core/base/css/core","vendor/core/core/base/css/themes/blue","vendor/core/core/base/css/themes/darkblue","vendor/core/core/base/css/themes/default","vendor/core/core/base/css/themes/grey","vendor/core/core/base/css/themes/light","vendor/core/core/dashboard/css/dashboard","vendor/core/core/media/css/media","vendor/core/core/setting/css/setting","vendor/core/core/table/css/table","vendor/core/packages/get-started/css/get-started","vendor/core/packages/installer/css/style","vendor/core/packages/menu/css/menu","vendor/core/packages/plugin-management/css/plugin","vendor/core/packages/revision/css/revision","vendor/core/packages/seo-helper/css/seo-helper","vendor/core/packages/slug/css/slug","vendor/core/packages/theme/css/guideline","vendor/core/packages/theme/css/admin-bar","vendor/core/packages/theme/css/theme-options","vendor/core/packages/theme/css/custom-css","vendor/core/plugins/backup/css/backup","vendor/core/plugins/contact/css/contact-public","vendor/core/plugins/contact/css/contact","vendor/core/plugins/cookie-consent/css/cookie-consent","vendor/core/plugins/custom-field/css/custom-field","vendor/core/plugins/custom-field/css/edit-field-group","vendor/core/plugins/gallery/css/admin-gallery","vendor/core/plugins/gallery/css/object-gallery","vendor/core/plugins/gallery/css/gallery","vendor/core/plugins/language/css/language-public","vendor/core/plugins/language/css/language","vendor/core/plugins/member/css/app","vendor/core/plugins/member/css/member","vendor/core/plugins/social-login/css/social-login"], () => (__webpack_require__("./platform/core/acl/resources/assets/sass/login.scss")))
+/******/ 	__webpack_exports__ = __webpack_require__.O(__webpack_exports__);
+/******/ 	
+/******/ })()
+;

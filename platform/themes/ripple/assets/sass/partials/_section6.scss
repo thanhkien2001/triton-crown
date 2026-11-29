@@ -1,0 +1,449 @@
+/* ==========================================================================
+   Section 6 — Tâm Điểm Hồ Bán Nguyệt / Trái Tim Phú Mỹ Hưng 2.0 (3D Animated Map)
+   Source: LANDING PAGE copy.pdf p1, y 5709.2–6609.2 & test-animation-section.html
+   All image URLs are managed in partials/landing/section6.blade.php.
+   ========================================================================== */
+
+.pin-spacer {
+    background-color: #f3efe3 !important;
+}
+
+.tc-location,
+section.tc-section.tc-location {
+    background-color: #f3efe3 !important;
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden;
+}
+
+/* Khung hiển thị Stage toàn cảnh: Flex column 2 tầng (Header ở trên, Bản đồ 3D ở dưới — không bao giờ đè nhau) */
+.tc-location__stage {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: #f3efe3 !important;
+    overflow: hidden;
+}
+
+/* Khung chứa Bản đồ 3D SVG (Chiếm toàn bộ phần chiều cao còn lại bên dưới cụm nút CTA) */
+.tc-location__map-wrap {
+    position: relative;
+    flex: 1 1 0%;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background-color: #f3efe3 !important;
+    overflow: hidden;
+}
+
+.tc-location__svg {
+    width: 100%;
+    min-width: 100%;
+    height: 100%;
+    min-height: 0;
+    display: block;
+    background-color: #f3efe3;
+    transform-origin: center center;
+}
+
+/* Lớp 1: Bản đồ 3D Master quy hoạch */
+.tc-location__map-img {
+    width: 2560px;
+    height: 1440px;
+    display: block;
+    will-change: transform, opacity;
+}
+
+/* Lớp 2: Biểu tượng mô hình 3D Triton Crown kèm biển ghim
+   LƯU Ý QUAN TRỌNG: Không đặt transform-origin hay transform-box lên <image id="icon-map"> */
+.tc-location__pin-anim {
+    transform-origin: 153px 259px;
+    will-change: transform, opacity, filter;
+    cursor: pointer;
+}
+
+.tc-location__icon-img {
+    filter: drop-shadow(0 12px 24px rgba(11, 30, 54, 0.3));
+    transition: filter 0.35s ease;
+}
+
+.tc-location__pin-anim:hover .tc-location__icon-img,
+.tc-location__pin-wrap.is-hovered .tc-location__icon-img {
+    filter:
+        drop-shadow(0 0 3px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 15px rgba(255, 215, 0, 0.95))
+        drop-shadow(0 0 30px rgba(197, 155, 39, 0.8)) !important;
+}
+
+/* Lớp 4-7: 4 Tuyến đường (Vector SVG mặc định sắc nét, hỗ trợ fallback ảnh Theme Options) */
+.tc-location__road-anim {
+    transform-origin: 50% 50%;
+    will-change: transform, opacity;
+    cursor: pointer;
+}
+
+.tc-location__road-shape,
+.tc-location__road-anim image {
+    filter: drop-shadow(0 3px 10px rgba(11, 30, 54, 0.28));
+    transition: filter 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tc-location__road-line {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.tc-location__road-dot {
+    fill: #ffffff;
+}
+
+.tc-location__road-pill {
+    stroke: rgba(255, 246, 227, 0.72);
+    stroke-width: 1;
+}
+
+.tc-location__road-text {
+    font-family: 'CDA Independence Deck', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-weight: 600;
+    font-size: 20.5px;
+    line-height: 1;
+    letter-spacing: 0.015em;
+    fill: #053672;
+    text-anchor: middle;
+    text-rendering: geometricPrecision;
+    pointer-events: none;
+    user-select: none;
+}
+
+.tc-location__road-anim:hover .tc-location__road-shape,
+.tc-location__road-anim:focus .tc-location__road-shape,
+.tc-location__road-wrap.is-hovered .tc-location__road-anim .tc-location__road-shape,
+.tc-location__road-anim:hover image,
+.tc-location__road-anim:focus image,
+.tc-location__road-wrap.is-hovered .tc-location__road-anim image {
+    filter:
+        drop-shadow(0 0 2px rgba(255, 255, 255, 0.95))
+        drop-shadow(0 0 12px rgba(255, 215, 0, 0.95))
+        drop-shadow(0 0 25px rgba(212, 175, 55, 0.85))
+        drop-shadow(0 0 38px rgba(255, 230, 128, 0.6)) !important;
+}
+
+/* ==========================================================================
+   CỤM TIÊU ĐỀ & 2 NÚT CTA: Căn giữa phía trên bản đồ chuẩn Frame 6
+   - Line 1: "TÂM ĐIỂM HỒ BÁN NGUYỆT" (CDA Independence Deck Medium, 37.35px)
+   - Line 2: "TRÁI TIM PHÚ MỸ HƯNG 2.0" (CDA Independence Deck Medium, 37.35px)
+   - Horizontal gradient: #cf621f (left) -> #4d1012 (right)
+   - 2 CTA Pills: Hotline (210×34px) + Đăng ký tư vấn (294×34px, gap 36px)
+   ========================================================================== */
+.tc-location__content {
+    position: relative;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    /* Cách thanh menu cố định (65px) phía trên và chừa khoảng cách chuẩn thiết kế (~15px tới đỉnh nhánh đường trắng, ~27px tới biển Đường Phạm Thiều) */
+    padding: clamp(74px, 8.2vh, 88px) 20px clamp(12px, 1.5vh, 16px);
+    text-align: center;
+    z-index: 10;
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.tc-location__title {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 1vh, 10px);
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-style: normal;
+}
+
+.tc-location__title-line {
+    display: block;
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-size: min(37.35px, calc(37.35 * (100vw / 1440)));
+    line-height: 1.32;
+    padding: 0.24em 0.08em 0.16em;
+    margin: -0.24em 0 -0.16em;
+    letter-spacing: 0;
+    white-space: nowrap;
+    background-image: linear-gradient(
+        90deg,
+        #d86920 0%,
+        #b84222 25%,
+        #972822 52%,
+        #731819 78%,
+        #4e1113 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.tc-location__cta {
+    margin-top: clamp(14px, 1.8vh, 20px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 36px;
+}
+
+.tc-location__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 34px;
+    border-radius: 9999px;
+    text-decoration: none !important;
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-size: 21.2px;
+    line-height: 1;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    cursor: pointer;
+
+    &:hover {
+        transform: translateY(-2px);
+    }
+
+    &--hotline {
+        width: 210px;
+        gap: 11px;
+        padding: 0 16px;
+        background: linear-gradient(180deg, #b3351c 0%, #ca4f1d 52%, #e46d1e 100%);
+        color: #ffffff !important;
+        box-shadow: 0 3px 10px rgba(179, 53, 28, 0.25);
+
+        &:hover {
+            box-shadow: 0 6px 16px rgba(179, 53, 28, 0.35);
+        }
+    }
+
+    &--register {
+        width: 294px;
+        padding: 0 20px;
+        background: #ffffff;
+        color: #a4231e !important;
+        box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+
+        &:hover {
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+    }
+}
+
+.tc-location__btn-icon {
+    width: 19.4px;
+    height: 19.4px;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Khung bọc bản đồ & canvas: Desktop giữ display: contents để không can thiệp layout gốc */
+.tc-location__map-box,
+.tc-location__map-canvas {
+    display: contents;
+}
+
+/* Huy hiệu hướng dẫn, controls và toast: Mặc định ẩn trên Desktop */
+.tc-location__map-hint,
+.tc-location__map-controls,
+.tc-location__map-two-finger-toast {
+    display: none;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN: TABLET & MOBILE (< 992px)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .tc-location,
+    section.tc-section.tc-location {
+        width: 100%;
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .tc-location__stage {
+        height: auto !important;
+        min-height: auto !important;
+        max-height: none !important;
+        flex-direction: column;
+        padding: 36px 0 0 !important;
+        overflow: visible !important;
+    }
+
+    .tc-location__content {
+        position: static;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        padding: 0 20px 20px !important;
+        box-sizing: border-box;
+        order: 1;
+    }
+
+    .tc-location__title-line {
+        font-size: clamp(21px, 5.4vw, 27px);
+        white-space: normal;
+    }
+
+    .tc-location__cta {
+        flex-wrap: wrap;
+        gap: 12px 16px;
+        width: 100%;
+    }
+
+    .tc-location__btn {
+        font-size: 18px;
+        height: 36px;
+
+        &--hotline {
+            width: 190px;
+        }
+
+        &--register {
+            width: 220px;
+        }
+    }
+
+    .tc-location__map-box {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        order: 2 !important;
+        background-color: #f5eee3 !important;
+        overflow: visible !important;
+        touch-action: pan-y !important;
+    }
+
+    .tc-location__map-wrap {
+        display: block !important;
+        position: relative !important;
+        width: 100% !important;
+        height: clamp(440px, 60vh, 520px) !important;
+        min-height: 440px !important;
+        max-height: 520px !important;
+        overflow: hidden !important;
+        touch-action: pan-y !important;
+        background-color: #f5eee3 !important;
+        user-select: none !important;
+    }
+
+    .tc-location__map-canvas {
+        display: block !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 2560px !important;
+        height: 1440px !important;
+        transform-origin: 0 0 !important;
+        will-change: transform !important;
+    }
+
+    .tc-location__svg {
+        width: 2560px !important;
+        min-width: 2560px !important;
+        height: 1440px !important;
+        min-height: 1440px !important;
+        display: block !important;
+        pointer-events: none !important;
+    }
+
+    .tc-location__map-controls {
+        display: inline-flex !important;
+        flex-direction: row !important;
+        align-items: center !important;
+        gap: 8px !important;
+        position: absolute !important;
+        top: 10px !important;
+        right: 14px !important;
+        z-index: 20 !important;
+        pointer-events: auto !important;
+    }
+
+    .tc-location__zoom-btn {
+        width: 28px !important;
+        height: 28px !important;
+        border-radius: 50% !important;
+        background: rgba(164, 35, 34, 0.9) !important;
+        border: 1px solid rgba(255, 237, 222, 0.6) !important;
+        color: #ffedde !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+    }
+
+    .tc-location__map-two-finger-toast {
+        display: block !important;
+        position: absolute !important;
+        top: 50% !important;
+        left: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        z-index: 25 !important;
+        padding: 10px 18px !important;
+        border-radius: 12px !important;
+        background: rgba(115, 24, 25, 0.9) !important;
+        border: 1px solid rgba(255, 237, 222, 0.5) !important;
+        color: #ffedde !important;
+        font-size: 0.8rem !important;
+        pointer-events: none !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transition: opacity 0.3s ease, visibility 0.3s ease !important;
+
+        &.is-visible {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+    }
+
+    .tc-location__map-hint {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 7px !important;
+        position: absolute !important;
+        bottom: 14px !important;
+        left: 50% !important;
+        transform: translateX(-50%) !important;
+        z-index: 15 !important;
+        padding: 7px 15px !important;
+        border-radius: 999px !important;
+        background: rgba(115, 24, 25, 0.86) !important;
+        border: 1px solid rgba(255, 237, 222, 0.45) !important;
+        color: #ffedde !important;
+        font-size: 0.75rem !important;
+        pointer-events: none !important;
+        transition: opacity 0.4s ease, visibility 0.4s ease !important;
+
+        &.is-hidden {
+            opacity: 0 !important;
+            visibility: hidden !important;
+        }
+    }
+}

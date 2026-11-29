@@ -20,3 +20,14 @@ yarn-error.log
 *.sln
 *.sw?
 .DS_Store
+
+# Design assets & raw dumps
+/landing_page_full.svg
+/Fonts/
+/.design_assets/
+/LDP-folder/
+*.psd
+/static-export/
+/tritoncrown-static.zip
+
+

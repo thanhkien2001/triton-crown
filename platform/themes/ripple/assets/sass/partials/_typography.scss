@@ -1,0 +1,156 @@
+/* ============================================================
+   Triton Crown Landing Page — Typography & Font System
+   File: partials/_typography.scss
+   ============================================================ */
+
+// ── 1. Font Faces ─────────────────────────────────────────────────────────────
+@font-face {
+    font-family: 'CDA Independence Deck';
+    src: url('../fonts/CDAIndependenceDeck-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'CDA Independence Deck';
+    src: url('../fonts/CDAIndependenceDeck-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'CDA Independence Deck';
+    src: url('../fonts/CDAIndependenceDeck-SemiBold.otf') format('opentype');
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'CDA Independence Deck';
+    src: url('../fonts/CDAIndependenceDeck-Bold.otf') format('opentype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'CDA Independence Display';
+    src: url('../fonts/CDAIndependenceDisplay-Regular.otf') format('opentype');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'CDA Independence Display';
+    src: url('../fonts/CDAIndependenceDisplay-Medium.otf') format('opentype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'SVN-Aptima';
+    src: url('../fonts/SVN-Aptima bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+// ── 2. Design Tokens / CSS Variables ──────────────────────────────────────────
+:root {
+    --font-deck: 'CDA Independence Deck', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'CDA Independence Display', 'CDA Independence Deck', Georgia, serif;
+    --font-aptima: 'SVN-Aptima', 'CDA Independence Deck', sans-serif;
+}
+
+// ── 3. Font Family Utility Classes ────────────────────────────────────────────
+// Chỉ cần gán class này trực tiếp vào thẻ HTML mà không cần viết font-family trong CSS:
+.font-deck {
+    font-family: var(--font-deck) !important;
+}
+
+.font-display {
+    font-family: var(--font-display) !important;
+}
+
+.font-aptima {
+    font-family: var(--font-aptima) !important;
+}
+
+// ── 4. Font Weight Utility Classes ────────────────────────────────────────────
+.fw-400,
+.font-regular {
+    font-weight: 400 !important;
+}
+
+.fw-500,
+.font-medium {
+    font-weight: 500 !important;
+}
+
+.fw-600,
+.font-semibold {
+    font-weight: 600 !important;
+}
+
+.fw-700,
+.font-bold {
+    font-weight: 700 !important;
+}
+
+// ── 5. Combo Convenience Classes (Gán 1 class ăn cả font và weight) ───────────
+.font-deck-regular {
+    font-family: var(--font-deck) !important;
+    font-weight: 400 !important;
+}
+
+.font-deck-medium {
+    font-family: var(--font-deck) !important;
+    font-weight: 500 !important;
+}
+
+.font-deck-semibold {
+    font-family: var(--font-deck) !important;
+    font-weight: 600 !important;
+}
+
+.font-deck-bold {
+    font-family: var(--font-deck) !important;
+    font-weight: 700 !important;
+}
+
+.font-display-regular {
+    font-family: var(--font-display) !important;
+    font-weight: 400 !important;
+}
+
+.font-display-medium {
+    font-family: var(--font-display) !important;
+    font-weight: 500 !important;
+}
+
+.font-aptima-bold {
+    font-family: var(--font-aptima) !important;
+    font-weight: 700 !important;
+}
+
+// ── 6. Text Effects Utility ───────────────────────────────────────────────────
+// Gradient text chuẩn dự án: #9C3114 -> #EC740B
+.text-gradient-brand,
+.gradient-text {
+    background: linear-gradient(to bottom, #9C3114, #EC740B) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important;
+    display: inline-block;
+    line-height: 1.32;
+    padding-top: 0.22em;
+    padding-bottom: 0.14em;
+    margin-top: -0.22em;
+    margin-bottom: -0.14em;
+}

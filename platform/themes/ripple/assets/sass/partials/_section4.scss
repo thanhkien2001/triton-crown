@@ -1,362 +1,646 @@
-/* ============================================================
-   Landing Page - Section 4 (Form & Footer Links)
-   ============================================================ */
+/* ==========================================================================
+   Section 4 — Chỉ 297 Căn Hộ Tinh Tuyển & Bảng Thông Số Dự Án
+   Source: LANDING PAGE copy.pdf p1, y 2700–3909.2 (1440×1209).
+   - Pure CSS golden-cream background gradient (/Sh13)
+   - Separate foreground building & lake layer (Frame-4.psd / Im30) with reveal animation
+   - Dual left/right wave overlays (Fm66 & Fm67) anchored to viewport edges
+   ========================================================================== */
 
-  .section-lead-form {
+.s4-overview {
+    --u: min(1px, calc(100vw / 1440));
     position: relative;
     width: 100%;
-    max-width: 1920px;
-    margin: 0 auto;
-    height: 100vh; // Full màn hình hiển thị trọn vẹn dải ngân hà và 3 xe
-    min-height: 850px; // Chiều cao tối thiểu an toàn cho desktop
+    height: calc(1209 * var(--u));
     overflow: hidden;
-    display: flex;
-    flex-direction: column;
+    /* Exact /Sh13 vertical golden-to-cream gradient sampled from PDF */
+    background: linear-gradient(
+        180deg,
+        #e5bf81 0%,
+        #e7c58d 10%,
+        #e9cb99 20%,
+        #ebd1a4 30%,
+        #eed7b0 40%,
+        #f0ddbc 50%,
+        #f2e2c8 60%,
+        #f4e9d4 70%,
+        #f6efe0 80%,
+        #f6efe2 85%,
+        #f6efe2 100%
+    );
 
-    /* Background Styles */
-    .background-layers {
-      position: absolute;
-      top: -2px; // Cho thò nhẹ lên 2px để gối đầu lên Section 3, triệt tiêu vĩnh viễn khe hở subpixel 1px của trình duyệt
-      left: 0;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3840 / 2160; // Khóa chặt tỉ lệ gốc của Artboard 4 thiết kế để đồng bộ zoom tuyệt đối
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden; // Khóa chặt không cho ảnh tràn ra ngoài khung tỷ lệ
+    /* Left & Right wave overlays (Fm66 & Fm67 in PDF) — image src managed in section4.blade.php */
+}
 
-      .merged-bg-container {
-        position: relative;
+.s4-wave {
+    position: absolute;
+    width: calc(545.07 * var(--u));
+    height: calc(667.02 * var(--u));
+    object-fit: fill;
+    mix-blend-mode: overlay;
+    opacity: 0.15;
+    pointer-events: none;
+    user-select: none;
+    z-index: 2;
+
+    &--left {
+        top: calc(122.54 * var(--u));
+        left: calc(-296.11 * var(--u));
+    }
+
+    &--right {
+        top: calc(-134.47 * var(--u));
+        right: calc(-324.58 * var(--u));
+        transform: scale(-1, -1);
+    }
+}
+
+/* ==========================================================================
+   Foreground Building & Lake Layer (Frame-4.psd / Im30 with SMask 501)
+   ========================================================================== */
+.s4-building {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: calc(2008 * var(--u));
+    height: calc(764 * var(--u));
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 1;
+
+    &__reveal {
         width: 100%;
         height: 100%;
-        overflow: hidden;
+        will-change: transform, opacity;
 
-        /* 
-         Kỹ thuật Edge Trimming (Xén mép ảnh): 
-         Phóng to nhẹ ảnh lên 102% và dịch lề âm 1% ở cả 4 cạnh để cắt phăng vĩnh viễn 
-         bất kỳ đường viền mờ 1px hay răng cưa lỗi xuất phát từ quá trình xuất ảnh gốc (export).
-      */
-        .bg-layer {
-          position: absolute;
-          top: -1%;
-          left: -1%;
-          width: 102%;
-          height: 102%;
-          object-fit: fill; // Lấp đầy khung khóa tỉ lệ gốc
+        &.js-reveal {
+            opacity: 0;
+            transform: translateY(42px);
+            transition: opacity 1.15s var(--ease-luxury), transform 1.15s var(--ease-luxury);
+
+            &.is-revealed {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-      }
     }
 
-    /* Content Container */
-    .content-container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      flex: 1; // Kéo giãn tối đa 100% chiều cao của section cha
-      display: flex;
-      flex-direction: column;
-      padding-top: 80px; // Tăng padding-top lên 100px cố định để tạo khoảng thoáng đãng ở mép trên cùng, tránh hoàn toàn việc bị sát mép ranh giới với Section 3
-    }
-
-    /* Registration Area */
-    .registration-area {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      // Bỏ căn giữa tự động Flexbox dọc để cụm form xếp tự nhiên từ khoảng padding thoáng phía trên xuống dưới
-      padding-bottom: 50px;
-      margin-bottom: auto; // Đẩy phần footer links xuống sát đáy một cách tự nhiên
-
-      .reg-subtitle {
-        font-size: clamp(16px, 2.5vw, 28px);
-        margin: 0 0 10px 0; // Khoảng cách tiêu chuẩn tinh tế
-        color: #ffffff;
-        text-align: center;
-        letter-spacing: 0.02em;
-        opacity: 0.95;
-      }
-
-      .reg-title {
-        font-size: clamp(28px, 4vw, 48px); // Khôi phục cỡ chữ to sang trọng của tiêu đề chính
-        font-weight: 700;
-        color: #ffffff;
-        text-align: center;
-        margin: 0 0 100px 0; // Khoảng cách thoáng đãng
-        letter-spacing: 0.01em;
-        line-height: 1.2;
-        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-      }
-    }
-
-    /* Form Styles */
-    .form-container {
-      width: 100%;
-      max-width: 1082px; // Khôi phục chiều rộng tối đa 1082px giúp form trải rộng sang 2 bên cực đẹp như ảnh mẫu
-      display: flex;
-      flex-direction: column;
-      gap: 20px; // Spacing 20px tiêu chuẩn giúp form thoáng và cân đối
-      padding: 0 20px;
-      margin: 0 auto;
-
-      .desktop-only {
+    picture,
+    &__img {
         display: block;
-      }
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center bottom;
+    }
+}
 
-      .mobile-only {
-        display: none;
-      }
+@media (min-width: 2009px) {
+    .s4-building {
+        width: 100%;
+        height: calc(764 * (100vw / 2008));
+    }
+}
 
-      .form-row {
-        display: flex;
-        align-items: center;
-        gap: 30px;
+/* ==========================================================================
+   1440×1209 Design Container
+   ========================================================================== */
+.s4-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: calc(1440 * var(--u));
+    height: 100%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
 
-        .form-label {
-          width: 140px;
-          font-size: 15px;
-          color: #ffffff;
-          text-align: left;
-          line-height: 1.5;
-          flex-shrink: 0;
-          font-weight: 500;
-          opacity: 0.9;
-        }
+/* ==========================================================================
+   Top Center Heading
+   - Line 1: "CHỈ 297 CĂN HỘ TINH TUYỂN" (Regular 400, 37.35px, baseline y=100.52)
+   - Line 2: "DÀNH RIÊNG CHO NHỮNG CHỦ NHÂN TINH HOA" (Medium 500, 37.35px, baseline y=148.64)
+   ========================================================================== */
+.s4-header {
+    position: absolute;
+    top: calc(70.64 * var(--u));
+    left: 0;
+    width: 100%;
+    text-align: center;
+}
 
-        .form-inputs {
-          flex: 1;
-          display: flex;
-          gap: 20px; // Giãn rộng gap giữa 2 ô input Họ - Tên, Email - SĐT
+.s4-title {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: var(--font-deck);
+    font-style: normal;
+}
 
-          &.split .input-group {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-          }
+.s4-title__line1 {
+    display: block;
+    font-weight: 400;
+    font-size: calc(37.35 * var(--u));
+    line-height: 1.32;
+    padding: 0.24em 0.08em 0.16em;
+    margin: -0.24em 0 -0.16em;
+    letter-spacing: -0.01em;
+    background-image: linear-gradient(180deg, #981e1a 0%, #9b221d 28%, #bc3e1e 50%, #e46d1e 71%, #ef7e22 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
 
-          &.full .input-group {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-          }
+.s4-title__line2 {
+    display: block;
+    margin-top: calc(10.77 * var(--u) - 0.24em);
+    margin-bottom: -0.16em;
+    padding: 0.24em 0.08em 0.16em;
+    font-weight: 500;
+    font-size: calc(37.35 * var(--u));
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    background-image: linear-gradient(180deg, #8e1a18 0%, #951d1a 28%, #ba3c1e 50%, #eb761d 71%, #f38422 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
 
-          .input-wrapper {
-            position: relative;
-            height: 46px;
-            display: flex;
-            align-items: center;
-            border: 1px solid rgba(255, 255, 255, 0.3); // Đường viền ô nhập liệu tinh tế
-            background-color: rgba(255, 255, 255, 0.05); // Nền mờ sang trọng
-            border-radius: 4px;
-            transition: all 0.3s ease;
+/* ==========================================================================
+   3 Highlight Stat Columns
+   ========================================================================== */
+.s4-stats {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: calc(380 * var(--u));
+}
 
-            &:hover {
-              border-color: rgba(255, 255, 255, 0.5);
-            }
+.s4-stat {
+    position: absolute;
+    top: 0;
+    font-family: var(--font-deck);
 
-            &:focus-within {
-              border-color: #ffffff;
-              background-color: rgba(255, 255, 255, 0.1);
-              box-shadow: 0 0 8px rgba(255, 255, 255, 0.15);
-            }
-
-            input {
-              position: relative;
-              z-index: 1;
-              width: 100%;
-              height: 100%;
-              background: transparent;
-              border: none;
-              padding: 0 20px;
-              color: #ffffff;
-              font-size: 14px;
-              outline: none;
-
-              &::placeholder {
-                color: rgba(255, 255, 255, 0.5);
-              }
-            }
-          }
-        }
-      }
+    &--1 {
+        left: calc(210.78 * var(--u));
     }
 
-    /* Submit Button */
-    .submit-btn-wrapper {
-      display: flex;
-      justify-content: center;
-      margin-top: 10px; // Spacing nút bấm chuẩn chỉnh với form rộng
+    &--2 {
+        left: calc(598.89 * var(--u));
+    }
 
-      .submit-btn {
+    &--3 {
+        left: calc(1005.25 * var(--u));
+    }
+
+    &__prefix {
+        position: absolute;
+        top: calc(193 * var(--u));
+        left: 0;
+        font-weight: 400;
+        font-size: calc(25.57 * var(--u));
+        line-height: 1.08;
+        padding: 0.22em 0.08em 0.16em;
+        margin: -0.26em -0.08em -0.16em;
+        white-space: nowrap;
+        background-image: linear-gradient(180deg, #991e1b 0%, #9b201c 28%, #c2461f 51%, #ef812a 73%, #f38b30 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+
+        &--3 {
+            left: calc(4.75 * var(--u));
+        }
+    }
+
+    &__num {
+        position: absolute;
+        top: calc(224 * var(--u));
+        left: 0;
+        font-weight: 400;
+        font-size: calc(55.64 * var(--u));
+        line-height: 1.05;
+        padding: 0.14em 0.06em 0.14em;
+        margin: -0.16em -0.06em -0.14em;
+        white-space: nowrap;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+
+        &--1 {
+            top: calc(224.6 * var(--u));
+            background-image: linear-gradient(180deg, #861816 0%, #861816 20%, #aa2b1f 48%, #cf571e 73%, #d8601e 100%);
+        }
+
+        &--2 {
+            background-image: linear-gradient(180deg, #8e1a18 0%, #901b18 20%, #b83a1e 48%, #ee7b20 73%, #f38422 100%);
+        }
+
+        &--3 {
+            left: calc(0.92 * var(--u));
+            background-image: linear-gradient(180deg, #8d1a18 0%, #8d1a18 20%, #ab2e1e 48%, #cb4f1e 73%, #d65b1e 100%);
+        }
+    }
+
+    &__sup {
+        font-size: calc(32.44 * var(--u));
+        line-height: 0;
+        vertical-align: baseline;
         position: relative;
-        width: 290px;
-        height: 52px; // Khôi phục chiều cao nút bấm tiêu chuẩn
-        background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
-        border: none;
-        border-radius: 4px; // Bo góc mềm mại chuẩn UI
-        cursor: pointer;
+        top: calc(-18.85 * var(--u));
+        margin-left: calc(1 * var(--u));
+    }
+
+    &__label {
+        position: absolute;
+        top: calc(290 * var(--u));
+        left: 0;
+        font-weight: 500;
+        font-size: calc(21.51 * var(--u));
+        line-height: 1;
+        color: #a42322;
+        white-space: nowrap;
+    }
+
+    &__desc {
+        position: absolute;
+        top: calc(318 * var(--u));
+        left: 0;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0;
-        transition: all 0.3s ease;
-        box-shadow: 0 4px 12px rgba(255, 255, 255, 0.1);
-
-        &:hover {
-          transform: scale(1.02);
-          background: linear-gradient(180deg, #ffffff 0%, #ffffff 100%);
-          box-shadow: 0 6px 18px rgba(255, 255, 255, 0.2);
-        }
-
-        .btn-text {
-          font-size: 21px; // Cỡ chữ nút bấm tiêu chuẩn rõ ràng
-          font-weight: 700;
-          color: #000005;
-          margin-right: 12px;
-          letter-spacing: 0.02em;
-        }
-
-        .btn-icon {
-          font-size: 22px;
-          font-weight: 700;
-          color: #000005;
-          margin-top: -2px;
-        }
-      }
-    }
-
-    /* Footer Links */
-    .footer-links {
-      display: flex;
-      justify-content: space-between;
-      align-items: stretch;
-      width: 100%;
-      height: 94px;
-      margin-top: auto; // Tự động đẩy sát xuống đáy container của 100vh
-      border-top: 1px solid #ffffff; // Sáng màu trắng tinh khiết 100% rõ nét theo thiết kế gốc
-      border-bottom: 1px solid #ffffff; // Đường viền dưới màu trắng tinh khiết 100% rõ nét
-      background-color: rgba(0, 0, 0, 0.55); // Nền đen mờ siêu sang chảnh đồng bộ
-      backdrop-filter: blur(8px); // Hiệu ứng mờ cao cấp
-
-      .footer-link {
-        position: relative;
-        flex: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #ffffff;
-        font-size: 20px;
-        font-weight: 600;
-        text-decoration: none !important; // Xóa bỏ hoàn toàn dấu gạch chân của thẻ liên kết
-        transition: background-color 0.3s ease;
-
-        &:hover {
-          background-color: rgba(255, 255, 255, 0.08); // Hiệu ứng hover sáng nhẹ tinh tế
-          text-decoration: none !important; // Chống gạch chân khi hover
-        }
-
-        span {
-          position: relative;
-          z-index: 1;
-          letter-spacing: 0.02em;
-        }
-
-        &.center-link {
-          border-left: 1px solid #ffffff; // Nâng cấp lên màu trắng tinh khiết 100% ghim chặt đồng bộ hoàn toàn
-          border-right: 1px solid #ffffff; // Nâng cấp lên màu trắng tinh khiết 100% ghim chặt đồng bộ hoàn toàn
-        }
-      }
-    }
-
-    /* Responsive Design */
-    @media (max-width: 992px) {
-      .form-container {
-        .desktop-only {
-          display: none !important;
-        }
-
-        .mobile-only {
-          display: block !important;
-          margin-bottom: 8px;
-          font-size: 14px;
-        }
-
-        .form-row {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 15px;
-
-          .form-label {
-            width: 100%;
-            margin-bottom: 4px;
-          }
-
-          .form-inputs {
-            width: 100%;
-          }
-        }
-      }
-    }
-
-    @media (max-width: 768px) {
-      height: auto; // Trên mobile, để chiều cao tự co giãn tự nhiên tránh tràn nội dung
-      min-height: auto;
-
-      .content-container {
-        padding-top: 40px;
-      }
-
-      .registration-area {
-        padding-bottom: 40px;
-        justify-content: flex-start;
-
-        .reg-subtitle {
-          padding: 0 15px;
-        }
-
-        .reg-title {
-          margin-bottom: 30px;
-          padding: 0 15px;
-        }
-      }
-
-      .form-container {
-        .form-row {
-          .form-inputs.split {
-            flex-direction: column;
-            gap: 15px;
-
-            .input-wrapper {
-              flex: none; // Tránh lỗi collapse chiều cao khi chuyển sang column
-              width: 100%;
-            }
-          }
-        }
-      }
-
-      .submit-btn-wrapper {
-        .submit-btn {
-          width: 100%;
-          max-width: 320px;
-        }
-      }
-
-      .footer-links {
         flex-direction: column;
-        height: auto;
-        margin-top: 40px; // Cách xa nút đăng ký ra một chút
-
-        .footer-link {
-          height: 60px;
-          font-size: 18px; // Chữ nhỏ lại một chút cho cân đối
-          padding: 10px 0;
-
-          &.center-link {
-            border-left: none;
-            border-right: none;
-            border-top: 1px solid rgba(255, 255, 255, 0.5); // Làm dịu đường viền trên mobile
-            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-          }
-        }
-      }
+        gap: calc(4.5 * var(--u));
+        font-weight: 500;
+        font-size: calc(17.2 * var(--u));
+        line-height: 1.24;
+        color: #a42322;
+        white-space: nowrap;
     }
-  }
+}
+
+/* ==========================================================================
+   Project Specifications Table (Right Column)
+   Exact coordinates from LANDING PAGE copy.pdf (sec_top = 2700)
+   ========================================================================== */
+.s4-specs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    font-family: var(--font-deck);
+    color: #a42322;
+    pointer-events: auto;
+
+    &__label,
+    &__text {
+        font-weight: 500;
+        font-size: calc(17.2 * var(--u));
+        line-height: 1;
+        color: #a42322;
+        white-space: nowrap;
+    }
+
+    &__value {
+        display: block;
+        font-weight: 600;
+        font-size: calc(31.65 * var(--u));
+        line-height: 1;
+        color: #a42322;
+        white-space: nowrap;
+        margin-top: calc(9.01 * var(--u));
+    }
+
+    &__cell {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Horizontal Divider Lines: x=[756.25, 1340.95] (w=584.70px) */
+    &__divider {
+        position: absolute;
+        left: calc(756.25 * var(--u));
+        width: calc(584.7 * var(--u));
+        height: 1px;
+        background-color: #a42322;
+        opacity: 0.85;
+
+        &--1 {
+            top: calc(474.11 * var(--u));
+        }
+
+        &--2 {
+            top: calc(567.19 * var(--u));
+        }
+
+        &--3 {
+            top: calc(654.33 * var(--u));
+        }
+
+        &--4 {
+            top: calc(750.97 * var(--u));
+        }
+    }
+
+    /* Row 1: Vị trí (baseline y=452.55 -> top=439.45) */
+    &__pos-r1-l {
+        position: absolute;
+        top: calc(439.45 * var(--u));
+        left: calc(754.27 * var(--u));
+    }
+
+    &__pos-r1-v {
+        position: absolute;
+        top: calc(439.45 * var(--u));
+        left: calc(894.81 * var(--u));
+    }
+
+    /* Row 2: Diện tích lô đất | Mật độ xây dựng | Bàn giao dự kiến (label top=500.37) */
+    &__pos-r2-c1 {
+        top: calc(500.37 * var(--u));
+        left: calc(754.16 * var(--u));
+    }
+
+    &__pos-r2-c2 {
+        top: calc(500.37 * var(--u));
+        left: calc(977.25 * var(--u));
+    }
+
+    &__pos-r2-c3 {
+        top: calc(500.37 * var(--u));
+        left: calc(1162.09 * var(--u));
+    }
+
+    /* Row 3: Tháp A | Tháp B (label top=587.96) */
+    &__pos-r3-c1 {
+        top: calc(587.96 * var(--u));
+        left: calc(756.25 * var(--u));
+    }
+
+    &__pos-r3-c2 {
+        top: calc(587.96 * var(--u));
+        left: calc(895.41 * var(--u));
+    }
+
+    /* Row 4: Loại hình căn hộ | Signature Residences | Sky Residences (label top=677.19) */
+    &__pos-r4-l {
+        position: absolute;
+        top: calc(677.19 * var(--u));
+        left: calc(755.2 * var(--u));
+    }
+
+    &__pos-r4-c1 {
+        top: calc(677.19 * var(--u));
+        left: calc(895.41 * var(--u));
+
+        .s4-specs__value {
+            margin-top: calc(12.61 * var(--u));
+        }
+    }
+
+    &__pos-r4-c2 {
+        top: calc(677.19 * var(--u));
+        left: calc(1229.06 * var(--u));
+
+        .s4-specs__label {
+            margin-left: calc(3.71 * var(--u));
+        }
+
+        .s4-specs__value {
+            margin-top: calc(12.61 * var(--u));
+        }
+    }
+
+    /* Row 5: Chủ đầu tư (baseline y=789.77 -> top=776.67) */
+    &__pos-r5-l {
+        position: absolute;
+        top: calc(776.67 * var(--u));
+        left: calc(754.16 * var(--u));
+    }
+
+    &__pos-r5-v {
+        position: absolute;
+        top: calc(776.67 * var(--u));
+        left: calc(894.81 * var(--u));
+    }
+}
+
+/* ==========================================================================
+   Responsive Design — Mobile & Small Tablet (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .s4-overview {
+        --u: 1px;
+        height: auto;
+        padding: 48px 16px 0;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .s4-wave {
+        width: 360px;
+        height: 440px;
+
+        &--left {
+            top: 40px;
+            left: -220px;
+        }
+
+        &--right {
+            top: -80px;
+            right: -240px;
+        }
+    }
+
+    .s4-container {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        max-width: 540px;
+        height: auto;
+        margin: 0 auto;
+        transform: none;
+        order: 1;
+    }
+
+    .s4-header {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 28px;
+    }
+
+    .s4-title__line1 {
+        font-size: clamp(21px, 5.4vw, 27px);
+        line-height: 1.3;
+    }
+
+    .s4-title__line2 {
+        margin-top: 6px;
+        font-size: clamp(18px, 4.7vw, 24px);
+        line-height: 1.32;
+    }
+
+    .s4-stats {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-bottom: 32px;
+    }
+
+    .s4-stat {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        background: rgba(255, 255, 255, 0.38);
+        border: 1px solid rgba(164, 35, 34, 0.16);
+        border-radius: 12px;
+        padding: 16px 20px;
+
+        &__prefix,
+        &__num,
+        &__label,
+        &__desc {
+            position: relative;
+            top: auto !important;
+            left: auto !important;
+            white-space: normal;
+        }
+
+        &__prefix {
+            font-size: 18px;
+            margin-bottom: 2px;
+            display: inline-block;
+        }
+
+        &__num {
+            display: block;
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        &__sup {
+            font-size: 22px;
+            top: -14px;
+        }
+
+        &__label {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        &__desc {
+            font-size: 15.5px;
+            line-height: 1.48;
+            gap: 3px;
+        }
+    }
+
+    .s4-specs {
+        position: relative;
+        top: auto;
+        left: auto;
+        height: auto;
+        background: rgba(255, 255, 255, 0.48);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        border: 1px solid rgba(164, 35, 34, 0.18);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 24px;
+
+        &__row {
+            position: relative;
+            padding: 12px 0;
+
+            &--inline {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            &--grid3 {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px 12px;
+            }
+
+            &--grid2 {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            &--types {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        &__cell,
+        &__label,
+        &__text {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            white-space: normal;
+            margin-left: 0 !important;
+        }
+
+        &__label {
+            font-size: 15.5px;
+            opacity: 0.85;
+        }
+
+        &__text {
+            font-size: 15.5px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        &__value {
+            font-size: 22px;
+            margin-top: 4px !important;
+            white-space: normal;
+        }
+
+        &__divider {
+            position: relative;
+            top: auto !important;
+            left: auto !important;
+            width: 100%;
+            opacity: 0.35;
+        }
+    }
+
+    .s4-building {
+        position: relative;
+        bottom: auto;
+        left: 50%;
+        width: 100vw;
+        height: auto;
+        aspect-ratio: 1440 / 700;
+        transform: translateX(-50%);
+        order: 2;
+        margin-top: -12px;
+
+        picture,
+        &__img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 38% bottom;
+        }
+    }
+}

@@ -1,0 +1,448 @@
+/* ==========================================================================
+   Section 14 — Footer & Đăng Ký Tư Vấn Nhận Đặc Quyền
+   Source: LANDING PAGE copy.pdf p1, y 13516.09–14268.2 (1440×752).
+   All image URLs & text are managed via Theme Options in section14.blade.php.
+   ========================================================================== */
+
+.s14-footer {
+    --u: min(1.16px, calc(100vw / 1440));
+    position: relative;
+    width: 100%;
+    height: calc(780 * var(--u));
+    overflow: hidden;
+    /* Exact vertical golden-to-cream gradient sampled from PDF y 13516–14268 */
+    background: linear-gradient(
+        180deg,
+        #d89c3d 0%,
+        #daa043 6%,
+        #e1b369 27%,
+        #e8c894 53%,
+        #f0debf 80%,
+        #f6eddc 100%
+    );
+
+    /* Left & Right Wave Overlays (AI_Image.psd / Fm8 & Fm9) */
+    &__wave {
+        position: absolute;
+        object-fit: fill;
+        mix-blend-mode: overlay;
+        opacity: 0.15;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+
+        /* Fm9: left wave */
+        &--left {
+            top: calc(40 * var(--u));
+            left: calc(-197.6 * var(--u));
+            width: calc(597.1 * var(--u));
+            height: calc(730.7 * var(--u));
+        }
+
+        /* Fm8: right wave */
+        &--right {
+            top: calc(80 * var(--u));
+            right: calc(-180.25 * var(--u));
+            width: calc(568.88 * var(--u));
+            height: calc(696.2 * var(--u));
+            transform: scale(-1, -1);
+        }
+    }
+
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        z-index: 2;
+        font-family: var(--font-deck);
+        color: #a42322;
+    }
+
+    /* ==========================================================================
+       Left Column: Logo & 2 Office Blocks (x = 127.92px)
+       ========================================================================== */
+    &__logo-wrap {
+        position: absolute;
+        top: calc(30 * var(--u));
+        left: calc(123 * var(--u));
+        width: calc(250 * var(--u));
+        height: calc(150 * var(--u));
+    }
+
+    &__logo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    /* ==========================================================================
+       Right Column: Consultation Form & Social Buttons (left = 770px)
+       ========================================================================== */
+    &__form-title {
+        position: absolute;
+        top: calc(64 * var(--u));
+        left: calc(770 * var(--u));
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(29 * var(--u));
+        line-height: 1.28;
+        color: #a42322;
+        white-space: nowrap;
+    }
+
+    /* Form Fields */
+    &__field {
+        position: absolute;
+        left: calc(770 * var(--u));
+        width: calc(556 * var(--u));
+        height: calc(52 * var(--u));
+        border-bottom: 1px solid #a42322;
+        display: flex;
+        align-items: flex-start;
+
+        &--1 {
+            top: calc(144 * var(--u));
+        }
+
+        &--2 {
+            top: calc(226 * var(--u));
+        }
+
+        &--3 {
+            top: calc(308 * var(--u));
+        }
+    }
+
+    &__input {
+        width: 100%;
+        height: 100%;
+        padding: 0 0 calc(12 * var(--u)) 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(16.5 * var(--u));
+        line-height: 1.25;
+        color: #a42322;
+
+        &::placeholder {
+            color: #a42322;
+            opacity: 1;
+        }
+    }
+
+    /* Submit Button */
+    &__submit {
+        position: absolute;
+        top: calc(396 * var(--u));
+        left: calc(770 * var(--u));
+        width: calc(204 * var(--u));
+        height: calc(46 * var(--u));
+        background-color: #f5eee3;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
+
+        span {
+            font-family: var(--font-deck);
+            font-weight: 500;
+            font-size: calc(23 * var(--u));
+            line-height: 1;
+            color: #a4231e;
+            white-space: nowrap;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            background-color: #ffffff;
+            box-shadow: 0 6px 16px rgba(164, 35, 30, 0.18);
+        }
+    }
+
+    /* 5 Social Media Buttons */
+    &__socials {
+        position: absolute;
+        top: calc(504 * var(--u));
+        left: calc(770 * var(--u));
+        display: flex;
+        align-items: center;
+        gap: calc(21.26 * var(--u));
+    }
+
+    &__social-btn {
+        width: calc(48.27 * var(--u));
+        height: calc(48.26 * var(--u));
+        background-color: #f5eee3;
+        color: #a4231e !important;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+
+        svg {
+            width: calc(26 * var(--u));
+            height: calc(26 * var(--u));
+            display: block;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            background-color: #ffffff;
+            box-shadow: 0 6px 14px rgba(164, 35, 30, 0.18);
+        }
+    }
+
+    &__zalo-text {
+        font-family: var(--font-deck);
+        font-weight: 700;
+        font-size: calc(16.5 * var(--u));
+        letter-spacing: -0.02em;
+        line-height: 1;
+        color: #a4231e;
+    }
+
+    /* ==========================================================================
+       Bottom Divider & Legal Disclaimer
+       Divider: x = [125.13, 1324.51] (w = 1199.38px), rel_y = 647.51px
+       Text:    left = 123.98px, rel_y = 659.32px & 680.72px, 14px Regular
+       ========================================================================== */
+    &__divider {
+        position: absolute;
+        top: calc(662 * var(--u));
+        left: calc(125.13 * var(--u));
+        width: calc(1201 * var(--u));
+        height: 1px;
+        background-color: #a42322;
+        opacity: 0.85;
+    }
+
+    &__disclaimer {
+        position: absolute;
+        top: calc(678 * var(--u));
+        left: calc(123.98 * var(--u));
+        width: calc(1202 * var(--u));
+        display: flex;
+        flex-direction: column;
+        gap: calc(6 * var(--u));
+        font-family: var(--font-deck);
+        font-weight: 400;
+        font-size: calc(15.5 * var(--u));
+        line-height: 1.42;
+        color: #a42322;
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
+/* Office Address Blocks (TP. HỒ CHÍ MINH & TP. HÀ NỘI) */
+.s14-office {
+    position: absolute;
+    left: calc(127.92 * var(--u));
+    width: calc(545 * var(--u));
+    color: #a42322;
+
+    &--hcm {
+        top: calc(215 * var(--u));
+    }
+
+    &--hn {
+        top: calc(436 * var(--u));
+    }
+
+    &__title {
+        margin: 0 0 calc(10 * var(--u));
+        font-family: var(--font-deck);
+        font-weight: 600;
+        font-size: calc(21 * var(--u));
+        line-height: 1.15;
+        color: #a42322;
+    }
+
+    &__line {
+        margin: 0 0 calc(6 * var(--u));
+        font-family: var(--font-deck);
+        font-weight: 400;
+        font-size: calc(16.5 * var(--u));
+        line-height: calc(25.5 * var(--u));
+        color: #a42322;
+
+        strong {
+            font-weight: 700;
+        }
+
+        a {
+            color: #a42322;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}
+
+/* ==========================================================================
+   Responsive Design — Mobile & Small Tablet (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .s14-footer {
+        --u: 1px;
+        height: auto;
+        padding: 44px 20px 40px;
+
+        &__wave {
+            width: 340px;
+            height: 410px;
+
+            &--left {
+                top: 20px;
+                left: -180px;
+            }
+
+            &--right {
+                top: auto;
+                bottom: 20px;
+                right: -180px;
+            }
+        }
+
+        &__container {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+
+        &__left,
+        &__right {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        &__logo-wrap {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 210px;
+            height: 126px;
+        }
+
+        &__form-title {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 22px;
+            line-height: 1.3;
+            white-space: normal;
+        }
+
+        &__form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        &__field {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            width: 100%;
+            height: 42px;
+        }
+
+        &__input {
+            font-size: 15.5px;
+            padding-bottom: 8px;
+        }
+
+        &__submit {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 190px;
+            height: 44px;
+            margin-top: 4px;
+
+            span {
+                font-size: 19px;
+            }
+        }
+
+        &__socials {
+            position: relative;
+            top: auto;
+            left: auto;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        &__social-btn {
+            width: 44px;
+            height: 44px;
+
+            svg {
+                width: 22px;
+                height: 22px;
+            }
+        }
+
+        &__zalo-text {
+            font-size: 15px;
+        }
+
+        &__bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        &__divider {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+        }
+
+        &__disclaimer {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+            font-size: 13.5px;
+            line-height: 1.5;
+        }
+    }
+
+    .s14-office {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 100%;
+
+        &__title {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        &__line {
+            font-size: 15.5px;
+            line-height: 1.55;
+            margin-bottom: 5px;
+        }
+    }
+}

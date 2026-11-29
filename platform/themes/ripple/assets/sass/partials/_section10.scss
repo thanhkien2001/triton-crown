@@ -1,0 +1,478 @@
+/* ==========================================================================
+   Section 10 — Mặt Bằng Tổng Thể & Quy Mô Một Biểu Tượng
+   Source: LANDING PAGE copy.pdf p1, y 9466.00–10366.00.
+   Enhanced typography & proportional scaling up to 1920px for optimal readability.
+   All image URLs are managed in partials/landing/section10.blade.php.
+   ========================================================================== */
+
+.s10-masterplan {
+    /* Scale proportionally from 769px up to 1920px (at 1920px, --u = 1.24px -> 1785px container) */
+    --u: min(1.24px, calc(100vw / 1440));
+    position: relative;
+    width: 100%;
+    min-height: calc(920 * var(--u));
+    background-color: #fef6ef;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        min-height: calc(920 * var(--u));
+        margin: 0 auto;
+        display: flex;
+        align-items: stretch;
+        font-family: var(--font-deck);
+    }
+
+    /* Left Panel: Master Plan CAD Drawing (935×920) */
+    &__map-panel {
+        position: relative;
+        flex: 0 0 calc(935 * var(--u));
+        width: calc(935 * var(--u));
+        overflow: hidden;
+        background-color: #fef6ef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        picture,
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center center;
+        }
+    }
+
+    /* Heading: "MẶT BẰNG TỔNG THỂ" */
+    &__map-title {
+        position: absolute;
+        top: calc(64 * var(--u));
+        left: calc(110 * var(--u));
+        padding: 0.25em 0.08em 0.18em;
+        margin: -0.25em -0.08em -0.18em;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(37.35 * min(1.06px, calc(100vw / 1440)));
+        line-height: 1.35;
+        white-space: nowrap;
+        background-image: linear-gradient(
+            90deg,
+            #d86920 0%,
+            #b84222 28%,
+            #972822 55%,
+            #6a1516 82%,
+            #4e1113 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        z-index: 2;
+    }
+
+    /* Right Panel: Scale & Specifications (505px wide for comfortable larger text) */
+    &__info-panel {
+        position: relative;
+        flex: 0 0 calc(505 * var(--u));
+        width: calc(505 * var(--u));
+        background-color: #fef6ef;
+        display: flex;
+        align-items: center;
+        padding: calc(44 * var(--u)) calc(42 * var(--u)) calc(40 * var(--u)) calc(36 * var(--u));
+    }
+}
+
+.s10-info {
+    position: relative;
+    width: 100%;
+    color: #a42423;
+    display: flex;
+    flex-direction: column;
+    gap: calc(15 * var(--u));
+
+    /* Header: QUY MÔ MỘT BIỂU TƯỢNG / The Scale Of An Icon */
+    &__header {
+        display: flex;
+        flex-direction: column;
+        gap: calc(4 * var(--u));
+    }
+
+    &__title {
+        padding: 0.25em 0.06em 0.18em;
+        margin: -0.25em -0.06em -0.18em;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(18.5 * var(--u));
+        line-height: 1.35;
+        background-image: linear-gradient(90deg, #7c1816 0%, #a52d1e 50%, #d45b20 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        white-space: nowrap;
+    }
+
+    &__subtitle {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: calc(12.5 * var(--u));
+        line-height: 1.2;
+        color: #a42423;
+    }
+
+    /* 2×2 KPI Grid */
+    &__kpis {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: calc(14 * var(--u)) calc(20 * var(--u));
+    }
+
+    /* Horizontal Dividers */
+    &__divider {
+        width: 100%;
+        height: 1px;
+        background-color: #a42423;
+        opacity: 0.75;
+    }
+
+    /* 3 General Info Rows */
+    &__general {
+        display: flex;
+        flex-direction: column;
+        gap: calc(8 * var(--u));
+    }
+
+    /* Bottom Note */
+    &__note {
+        margin-top: calc(4 * var(--u));
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: calc(9.5 * var(--u));
+        line-height: 1.45;
+        color: #414042;
+    }
+
+    &__note-title {
+        margin: 0 0 calc(2 * var(--u));
+        font-weight: 500;
+    }
+
+    &__note-text {
+        margin: 0;
+    }
+}
+
+/* 2×2 KPI Counters in Right Panel */
+.s10-kpi {
+    display: flex;
+    flex-direction: column;
+
+    &__num {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: calc(52 * var(--u));
+        line-height: 1.2;
+        padding: 0.15em 0.04em 0.1em;
+        margin: -0.15em -0.04em -0.1em;
+        background-image: linear-gradient(180deg, #681c1a 0%, #9b3528 50%, #cc592c 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        white-space: nowrap;
+    }
+
+    &__label {
+        margin-top: calc(5 * var(--u));
+        display: flex;
+        flex-direction: column;
+        gap: calc(3 * var(--u));
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: calc(11.8 * var(--u));
+        line-height: 1.15;
+        color: #a42423;
+        white-space: nowrap;
+    }
+}
+
+/* General Info Rows */
+.s10-general-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    color: #a42423;
+    gap: calc(6 * var(--u));
+
+    &--loc {
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: calc(4 * var(--u));
+    }
+
+    &__label {
+        strong {
+            font-family: var(--font-deck);
+            font-weight: 500;
+            font-size: calc(16.5 * var(--u));
+        }
+
+        small {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: calc(12 * var(--u));
+        }
+
+        sup {
+            font-size: calc(8 * var(--u));
+        }
+    }
+
+    &__text {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: calc(12 * var(--u));
+    }
+
+    &__val {
+        font-family: var(--font-deck);
+        font-weight: 600;
+        font-size: calc(16.5 * var(--u));
+        white-space: nowrap;
+    }
+}
+
+/* Tower A & Tower B Specs Blocks */
+.s10-tower {
+    width: 100%;
+    color: #a42423;
+    display: flex;
+    flex-direction: column;
+    gap: calc(2 * var(--u));
+
+    &__heading {
+        margin: 0 0 calc(6 * var(--u));
+        display: flex;
+        align-items: baseline;
+        gap: calc(5 * var(--u));
+        white-space: nowrap;
+
+        strong {
+            font-family: var(--font-deck);
+            font-weight: 600;
+            font-size: calc(17 * var(--u));
+            line-height: 1.1;
+        }
+
+        small,
+        .s10-tower__dash {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: calc(12 * var(--u));
+            line-height: 1.1;
+        }
+    }
+
+    &__dot {
+        display: inline-block;
+        width: calc(5 * var(--u));
+        height: calc(5 * var(--u));
+        border-radius: 50%;
+        background-color: #a42423;
+        flex-shrink: 0;
+        margin-right: calc(6 * var(--u));
+        transform: translateY(calc(-1 * var(--u)));
+    }
+
+    &__bullet-line {
+        display: flex;
+        align-items: center;
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: calc(12.4 * var(--u));
+        line-height: calc(22 * var(--u));
+        white-space: nowrap;
+    }
+
+    &__table {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: calc(1.5 * var(--u));
+    }
+
+    &__row {
+        display: grid;
+        grid-template-columns: calc(102 * var(--u)) calc(14 * var(--u)) calc(82 * var(--u)) calc(14 * var(--u)) 1fr;
+        align-items: center;
+        padding-left: calc(11 * var(--u));
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: calc(12.4 * var(--u));
+        line-height: calc(22 * var(--u));
+        white-space: nowrap;
+
+        &--bullet {
+            padding-left: 0;
+            grid-template-columns: calc(113 * var(--u)) calc(14 * var(--u)) calc(82 * var(--u)) calc(14 * var(--u)) 1fr;
+        }
+    }
+
+    &__col-type {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    &__pipe {
+        display: inline-block;
+        width: 1px;
+        height: calc(12 * var(--u));
+        background-color: #a42423;
+        justify-self: center;
+        opacity: 0.85;
+    }
+
+    &__shops-line {
+        display: grid;
+        grid-template-columns: calc(223 * var(--u)) 1fr;
+        align-items: center;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: calc(12.4 * var(--u));
+        line-height: calc(22 * var(--u));
+        white-space: nowrap;
+    }
+
+    &__shops-label {
+        display: inline-flex;
+        align-items: center;
+    }
+}
+
+/* ==========================================================================
+   Responsive Design — Mobile & Small Tablet (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .s10-masterplan {
+        --u: 1px;
+        min-height: auto;
+        height: auto;
+
+        &__container {
+            width: 100%;
+            min-height: auto;
+            height: auto;
+            flex-direction: column;
+        }
+
+        &__map-panel {
+            flex: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 969 / 900;
+        }
+
+        &__map-title {
+            top: 24px;
+            left: 20px;
+            font-size: clamp(21px, 5.4vw, 27px);
+        }
+
+        &__info-panel {
+            flex: none;
+            width: 100%;
+            height: auto;
+            padding: 32px 20px 44px;
+        }
+    }
+
+    .s10-info {
+        max-width: 480px;
+        margin: 0 auto;
+        gap: 20px;
+
+        &__title {
+            font-size: 20px;
+        }
+
+        &__subtitle {
+            font-size: 13.5px;
+        }
+
+        &__kpis {
+            gap: 18px 16px;
+        }
+
+        &__note {
+            font-size: 11px;
+            line-height: 1.45;
+        }
+    }
+
+    .s10-kpi {
+        &__num {
+            font-size: 44px;
+        }
+
+        &__label {
+            font-size: 12px;
+        }
+    }
+
+    .s10-general-row {
+        white-space: normal;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+
+        &__label strong,
+        &__val {
+            font-size: 15px;
+        }
+
+        &__label small,
+        &__text {
+            font-size: 12.5px;
+        }
+    }
+
+    .s10-tower {
+        &__heading {
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+
+            strong {
+                font-size: 16px;
+            }
+
+            small {
+                font-size: 12px;
+            }
+        }
+
+        &__bullet-line,
+        &__row,
+        &__shops-line {
+            font-size: 12.5px;
+            line-height: 1.75;
+        }
+
+        &__row {
+            grid-template-columns: 98px 12px 76px 12px 1fr;
+
+            &--bullet {
+                grid-template-columns: 109px 12px 76px 12px 1fr;
+            }
+        }
+
+        &__shops-line {
+            grid-template-columns: 198px 1fr;
+        }
+    }
+}

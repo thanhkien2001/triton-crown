@@ -1,0 +1,321 @@
+/* ==========================================================================
+   Reusable Lead Registration Form (1440×450 in PDF y 3909.2–4359.2 & 5259.2–5709.2)
+   All image URLs & text are managed via Theme Options in partials/landing/lead-form.blade.php.
+   ========================================================================== */
+
+.s5-lead {
+    --u: min(1.16px, calc(100vw / 1440));
+    position: relative;
+    width: 100%;
+    height: calc(500 * var(--u));
+    overflow: hidden;
+    /* Exact /Sh0 vertical golden-to-cream gradient sampled from PDF */
+    background: linear-gradient(
+        180deg,
+        #dfaf62 0%,
+        #e2b66e 10%,
+        #e4bc7b 20%,
+        #e6c288 30%,
+        #e8c894 40%,
+        #ebcfa0 50%,
+        #edd5ac 60%,
+        #efdbb9 70%,
+        #f1e2c6 80%,
+        #f4e8d2 90%,
+        #f7f0e2 100%
+    );
+
+    /* Left & Right Wave Overlays (Fm6 & Fm7 in PDF) */
+    &__wave {
+        position: absolute;
+        object-fit: fill;
+        mix-blend-mode: overlay;
+        opacity: 0.15;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+
+        /* Fm6: x=[-95.58, 382.10], y=[-124.29, 460.27] */
+        &--left {
+            top: calc(-124.29 * var(--u));
+            left: calc(-95.58 * var(--u));
+            width: calc(477.68 * var(--u));
+            height: calc(584.56 * var(--u));
+        }
+
+        /* Fm7: x=[1069.08, 1556.15] -> right=-116.15, y=[40.01, 636.06] */
+        &--right {
+            top: calc(40.01 * var(--u));
+            right: calc(-116.15 * var(--u));
+            width: calc(487.07 * var(--u));
+            height: calc(596.05 * var(--u));
+            transform: scale(-1, -1);
+        }
+    }
+
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        z-index: 2;
+        font-family: var(--font-deck);
+    }
+
+    /* Top Pill */
+    &__badge {
+        position: absolute;
+        top: calc(34 * var(--u));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(424 * var(--u));
+        height: calc(48 * var(--u));
+        border-radius: 9999px;
+        background-color: #a42322;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 calc(18 * var(--u));
+
+        span {
+            font-weight: 500;
+            font-size: calc(24 * var(--u));
+            line-height: 1;
+            color: #ffedde;
+            white-space: nowrap;
+        }
+    }
+
+    /* Title: "NHẬN ĐẶC QUYỀN & BÁO GIÁ" */
+    &__title {
+        position: absolute;
+        top: calc(102 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-weight: 500;
+        font-size: calc(26 * var(--u));
+        line-height: 1.28;
+        color: #a42322;
+    }
+
+    /* Subtitle: "Tài liệu & báo giá gửi riêng cho khách đăng ký sớm" */
+    &__subtitle {
+        position: absolute;
+        top: calc(140 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-weight: 500;
+        font-size: calc(16 * var(--u));
+        line-height: 1.3;
+        color: #a42322;
+    }
+
+    /* Form Fields: width = 560px centered (left = 440px) */
+    &__field {
+        position: absolute;
+        left: calc(440 * var(--u));
+        width: calc(560 * var(--u));
+        height: calc(46 * var(--u));
+        border-bottom: 1px solid #a42322;
+        display: flex;
+        align-items: flex-start;
+
+        &--1 {
+            top: calc(184 * var(--u));
+        }
+
+        &--2 {
+            top: calc(254 * var(--u));
+        }
+
+        &--3 {
+            top: calc(324 * var(--u));
+        }
+    }
+
+    &__input {
+        width: 100%;
+        height: 100%;
+        padding: 0 0 calc(10 * var(--u)) 0;
+        background: transparent;
+        border: none;
+        outline: none;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(16 * var(--u));
+        line-height: 1.25;
+        color: #a42322;
+
+        &::placeholder {
+            color: #a42322;
+            opacity: 1;
+        }
+    }
+
+    /* Submit Pill */
+    &__submit {
+        position: absolute;
+        top: calc(396 * var(--u));
+        left: 50%;
+        transform: translateX(-50%);
+        width: calc(280 * var(--u));
+        height: calc(46 * var(--u));
+        border-radius: 9999px;
+        background-color: #a42322;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+        span {
+            font-family: var(--font-deck);
+            font-weight: 500;
+            font-size: calc(22 * var(--u));
+            line-height: 1;
+            color: #ffedde;
+            white-space: nowrap;
+        }
+
+        &:hover {
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 6px 16px rgba(164, 35, 34, 0.3);
+        }
+    }
+
+    /* Disclaimer */
+    &__disclaimer {
+        position: absolute;
+        top: calc(456 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-weight: 500;
+        font-size: calc(14.5 * var(--u));
+        line-height: 1.3;
+        color: #a42322;
+    }
+}
+
+@media (max-width: 768px) {
+    .s5-lead {
+        --u: 1px;
+        height: auto;
+        padding: 40px 20px 44px;
+
+        &__wave {
+            width: 320px;
+            height: 390px;
+
+            &--left {
+                top: -60px;
+                left: -180px;
+            }
+
+            &--right {
+                top: 20px;
+                right: -190px;
+            }
+        }
+
+        &__container {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__badge {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: 100%;
+            max-width: 340px;
+            height: 40px;
+            margin-bottom: 16px;
+
+            span {
+                font-size: 17px;
+            }
+        }
+
+        &__title {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        &__subtitle {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 14px;
+            margin-bottom: 24px;
+        }
+
+        &__form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        &__field {
+            position: relative;
+            top: auto !important;
+            left: auto !important;
+            width: 100%;
+            height: 40px;
+        }
+
+        &__input {
+            font-size: 15.5px;
+            padding-bottom: 8px;
+        }
+
+        &__submit {
+            position: relative;
+            top: auto;
+            left: auto;
+            transform: none;
+            width: 100%;
+            max-width: 240px;
+            height: 44px;
+            margin: 8px auto 0;
+
+            span {
+                font-size: 19px;
+            }
+
+            &:hover {
+                transform: translateY(-2px);
+            }
+        }
+
+        &__disclaimer {
+            position: relative;
+            top: auto;
+            left: auto;
+            margin-top: 16px;
+            font-size: 13px;
+            line-height: 1.45;
+        }
+    }
+}

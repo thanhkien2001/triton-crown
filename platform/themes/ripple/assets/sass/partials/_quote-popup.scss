@@ -1,0 +1,413 @@
+// =============================================================================
+// POPUP ĐĂNG KÝ BÁO GIÁ (Page 2 of LANDING PAGE copy.pdf — 1138.11×746.99)
+// =============================================================================
+
+.ldp-quote-popup {
+    // Tỷ lệ co giãn thông minh theo cả chiều ngang (1138.11px) và chiều dọc (746.99px)
+    // giúp popup luôn hiển thị trọn vẹn trong màn hình laptop/PC mà không bị cắt
+    --u: min(1px, calc((100vw - 40px) / 1138.11), calc((100vh - 40px) / 746.99));
+
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+
+    &.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        .ldp-quote-popup__dialog {
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(18, 10, 6, 0.72);
+        backdrop-filter: blur(4px);
+        cursor: pointer;
+    }
+
+    // ── Khung Popup chuẩn 1138.11 × 746.99 (Trái 597.45 + Gap 13.55 + Phải 527.11) ──
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        width: calc(1138.11 * var(--u));
+        height: calc(746.99 * var(--u));
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        background-color: #ffffff;
+        border-radius: calc(12 * var(--u));
+        box-shadow: 0 28px 80px rgba(0, 0, 0, 0.48);
+        overflow: hidden;
+        transform: translateY(18px) scale(0.96);
+        transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    // ── Nút đóng Popup (×) góc phải trên ─────────────────────────────────────
+    &__close {
+        position: absolute;
+        top: calc(14 * var(--u));
+        right: calc(14 * var(--u));
+        z-index: 10;
+        width: calc(36 * var(--u));
+        height: calc(36 * var(--u));
+        border-radius: 50%;
+        border: 1px solid rgba(164, 35, 34, 0.25);
+        background: rgba(255, 237, 222, 0.85);
+        color: #a42322;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        padding: 0;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+        svg {
+            width: calc(18 * var(--u));
+            height: calc(18 * var(--u));
+        }
+
+        &:hover {
+            background: #a42322;
+            color: #ffedde;
+            transform: rotate(90deg);
+        }
+    }
+
+    // ── 1. CỘT TRÁI: Poster dự án (597.45 × 746.99 px) ──────────────────────
+    &__poster {
+        position: relative;
+        width: calc(597.45 * var(--u));
+        height: 100%;
+        flex-shrink: 0;
+        border-radius: calc(10 * var(--u));
+        overflow: hidden;
+        box-shadow: calc(4 * var(--u)) 0 calc(12 * var(--u)) rgba(0, 0, 0, 0.12);
+    }
+
+    picture,
+    &__poster-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    // ── 2. CỘT PHẢI: Form Đăng Ký Báo Giá (527.11 × 746.99 px) ───────────────
+    &__panel {
+        position: relative;
+        width: calc(527.11 * var(--u));
+        height: 100%;
+        flex-shrink: 0;
+        border-radius: calc(10 * var(--u));
+        overflow: hidden;
+        background: linear-gradient(180deg,
+                #e3b975 0%,
+                #e6c184 22%,
+                #e8c995 42%,
+                #ecd1a5 62%,
+                #efdab6 82%,
+                #f1e1c5 100%);
+    }
+
+    // ── Badge đỏ trên cùng: rect=[677.50, 104.94, 1071.84, 150.38] (rel_x=66.50, w=394.34, h=45.44) ──
+    &__badge {
+        position: absolute;
+        top: calc(104.94 * var(--u));
+        left: calc(66.50 * var(--u));
+        width: calc(394.34 * var(--u));
+        height: calc(45.44 * var(--u));
+        border-radius: 9999px;
+        background-color: #a42322;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 calc(14 * var(--u));
+
+        span {
+            font-family: 'CDA Independence Deck', Georgia, serif;
+            font-weight: 500;
+            font-size: calc(22.55 * var(--u));
+            line-height: 1;
+            color: #ffedde;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transform: translateY(calc(1 * var(--u)));
+        }
+    }
+
+    // ── Tiêu đề: "NHẬN ĐẶC QUYỀN & BÁO GIÁ" ───────────────────────────────────
+    &__title {
+        position: absolute;
+        top: calc(184 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-family: 'CDA Independence Deck', Georgia, serif;
+        font-weight: 500;
+        font-size: calc(25 * var(--u));
+        line-height: 1.25;
+        color: #a42322;
+        text-transform: uppercase;
+    }
+
+    // ── Phụ đề: "Tài liệu & báo giá gửi riêng cho khách đăng ký sớm" ────────
+    &__subtitle {
+        position: absolute;
+        top: calc(222 * var(--u));
+        left: 0;
+        width: 100%;
+        margin: 0;
+        text-align: center;
+        font-family: 'CDA Independence Deck', Georgia, serif;
+        font-weight: 500;
+        font-size: calc(15.5 * var(--u));
+        line-height: 1.28;
+        color: #a42322;
+    }
+
+    // ── Form & 3 Ô Input: rel_x = 53.50 (664.50 - 611.00), width = 420.34 ───
+    &__form {
+        position: static;
+        margin: 0;
+    }
+
+    &__field {
+        position: absolute;
+        left: calc(53.50 * var(--u));
+        width: calc(420.34 * var(--u));
+        height: calc(45 * var(--u));
+        border-bottom: 1px solid #a42322;
+        display: flex;
+        align-items: flex-start;
+
+        // Line 1: label y=289.57, bottom border y=332.52
+        &--1 {
+            top: calc(287.52 * var(--u));
+        }
+
+        // Line 2: label y=385.90, bottom border y=430.48
+        &--2 {
+            top: calc(385.48 * var(--u));
+        }
+
+        // Line 3: label y=472.23, bottom border y=518.25
+        &--3 {
+            top: calc(473.25 * var(--u));
+        }
+    }
+
+    &__input {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        outline: none;
+        background: transparent;
+        padding: 0 0 calc(10 * var(--u)) 0;
+        font-family: 'CDA Independence Deck', Georgia, serif;
+        font-weight: 500;
+        font-size: calc(16 * var(--u));
+        line-height: 1.25;
+        color: #a42322;
+
+        &::placeholder {
+            color: #a42322;
+            opacity: 1;
+        }
+
+        &:focus {
+            outline: none;
+        }
+    }
+
+    // ── Nút Submit: rect=[702.15, 595.62, 1047.19, 641.06] (rel_x=91.15, w=345.04, h=45.44) ──
+    &__submit {
+        position: absolute;
+        top: calc(595.62 * var(--u));
+        left: calc(91.15 * var(--u));
+        width: calc(345.04 * var(--u));
+        height: calc(45.44 * var(--u));
+        border-radius: 9999px;
+        background-color: #a42322;
+        border: 0;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0 calc(16 * var(--u));
+        transition: background-color 0.25s ease, transform 0.2s ease, box-shadow 0.25s ease;
+
+        span {
+            font-family: 'CDA Independence Deck', Georgia, serif;
+            font-weight: 500;
+            font-size: calc(22.55 * var(--u));
+            line-height: 1;
+            color: #ffedde;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transform: translateY(calc(1 * var(--u)));
+        }
+
+        &:hover {
+            background-color: #8b1c1b;
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(164, 35, 34, 0.35);
+        }
+    }
+
+    // ── Lưu ý cuối Popup ───────────────────────────────────────────────────
+    &__disclaimer {
+        position: absolute;
+        top: calc(676 * var(--u));
+        left: calc(16 * var(--u));
+        right: calc(16 * var(--u));
+        margin: 0;
+        text-align: center;
+        font-family: 'CDA Independence Deck', Georgia, serif;
+        font-weight: 500;
+        font-size: calc(14 * var(--u));
+        line-height: 1.32;
+        color: #a42322;
+    }
+
+    // =========================================================================
+    // RESPONSIVE MOBILE & TABLET PORTRAIT (<= 860px)
+    // =========================================================================
+    @media (max-width: 860px) {
+        padding: 14px;
+        align-items: center;
+
+        &__dialog {
+            width: 100%;
+            max-width: 460px;
+            height: auto;
+            max-height: calc(100vh - 28px);
+            flex-direction: column;
+            border-radius: 14px;
+            overflow-y: auto;
+        }
+
+        &__close {
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+
+            svg {
+                width: 17px;
+                height: 17px;
+            }
+        }
+
+        &__poster {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            box-shadow: none;
+        }
+
+        &__poster-img {
+            width: 100%;
+            height: auto;
+            max-height: 38vh;
+            object-fit: cover;
+            object-position: top center;
+        }
+
+        &__panel {
+            width: 100%;
+            height: auto;
+            border-radius: 0;
+            padding: 24px 20px 22px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        &__badge {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+            max-width: 340px;
+            height: 38px;
+            margin-bottom: 14px;
+
+            span {
+                font-size: 17px;
+            }
+        }
+
+        &__title {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 21px;
+            line-height: 1.3;
+            margin-bottom: 4px;
+        }
+
+        &__subtitle {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 14px;
+            margin-bottom: 18px;
+        }
+
+        &__form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        &__field {
+            position: relative;
+            top: auto !important;
+            left: auto;
+            width: 100%;
+            height: 40px;
+        }
+
+        &__input {
+            font-size: 15.5px;
+            padding-bottom: 6px;
+        }
+
+        &__submit {
+            position: relative;
+            top: auto;
+            left: auto;
+            width: 100%;
+            max-width: 280px;
+            height: 42px;
+            margin: 10px auto 0;
+
+            span {
+                font-size: 19px;
+            }
+        }
+
+        &__disclaimer {
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            font-size: 13px;
+            margin-top: 14px;
+        }
+    }
+}

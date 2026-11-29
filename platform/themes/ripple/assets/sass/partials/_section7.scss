@@ -1,0 +1,386 @@
+/* ==========================================================================
+   Section 7 — Nơi Tinh Hoa Quốc Tế Hội Tụ Cùng Tầm Nhìn Bản Địa
+   Source: LANDING PAGE copy.pdf p1, y 6609.19–7509.19 (1440×900).
+   All image URLs are managed in partials/landing/section7.blade.php.
+   ========================================================================== */
+
+.s7-partners {
+    --u: min(1px, calc(100vw / 1440));
+    position: relative;
+    width: 100%;
+    height: calc(900 * var(--u));
+    overflow: hidden;
+    /* Exact vertical golden gradient sampled from PDF y 6609.19–7509.19 */
+    background: linear-gradient(
+        180deg,
+        #eed9b6 0%,
+        #ecd2a7 10%,
+        #e9ca98 20%,
+        #e6c38a 30%,
+        #e4bc7b 40%,
+        #e1b46c 50%,
+        #dead5e 60%,
+        #dca64f 70%,
+        #d99e40 80%,
+        #d89c3d 90%,
+        #d89c3d 100%
+    );
+
+    /* Left & Right Wave Overlays (AI_Image.psd / Fm11 & Fm12 in PDF) */
+    &__wave {
+        position: absolute;
+        object-fit: fill;
+        mix-blend-mode: overlay;
+        opacity: 0.15;
+        pointer-events: none;
+        user-select: none;
+        z-index: 1;
+
+        /* Left wave: rel_y=[0.00, 584.55], x=[-95.58, 382.10] */
+        &--left {
+            top: 0;
+            left: calc(-95.58 * var(--u));
+            width: calc(477.68 * var(--u));
+            height: calc(584.55 * var(--u));
+        }
+
+        /* Right wave: rel_y=[322.72, 918.77], x=[1120.14, 1607.22] -> right=-167.22 */
+        &--right {
+            top: calc(322.72 * var(--u));
+            right: calc(-167.22 * var(--u));
+            width: calc(487.08 * var(--u));
+            height: calc(596.05 * var(--u));
+            transform: scale(-1, -1);
+        }
+    }
+
+    &__container {
+        position: relative;
+        width: calc(1440 * var(--u));
+        height: 100%;
+        margin: 0 auto;
+        z-index: 2;
+        font-family: var(--font-deck);
+        color: #a42322;
+    }
+
+    /* Top Heading:
+       Line 1: rel_y=[135.59, 178.89] (34.4px Medium)
+       Line 2: rel_y=[185.01, 228.31] (34.4px Medium) */
+    &__header {
+        position: absolute;
+        top: calc(135.59 * var(--u));
+        left: 0;
+        width: 100%;
+        text-align: center;
+    }
+
+    &__title {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(6 * var(--u));
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(34.4 * var(--u));
+        line-height: 1.28;
+        color: #a42322;
+    }
+
+    &__title-line {
+        display: block;
+    }
+
+    /* Developer Block (Phú Mỹ Hưng):
+       Logo: rel_y=[290.81, 406.81], x=[638.00, 802.00] (164 × 116px)
+       Caption Line 1: rel_y=[422.54, 444.97] (17.69px Regular)
+       Caption Line 2: rel_y=[448.21, 470.64] (17.69px Regular) */
+    &__developer {
+        position: absolute;
+        top: calc(290.81 * var(--u));
+        left: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    &__dev-logo-wrap {
+        width: calc(164 * var(--u));
+        height: calc(116 * var(--u));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__dev-logo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    &__dev-caption {
+        margin: calc(15.73 * var(--u)) 0 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(8 * var(--u));
+        font-weight: 400;
+        font-size: calc(17.69 * var(--u));
+        line-height: 1;
+        color: #a42322;
+
+        span {
+            display: block;
+            white-space: nowrap;
+        }
+    }
+}
+
+/* ==========================================================================
+   4 International Partner Columns (Exact PDF coordinates)
+   Captions share baseline: Line 1 top = 649.54px, Line 2 top = 675.21px
+   ========================================================================== */
+.s7-partner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+    &__logo-box,
+    &__caption {
+        position: absolute;
+        pointer-events: auto;
+    }
+
+    &__logo {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+    }
+
+    &__caption {
+        top: calc(649.54 * var(--u));
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: calc(7.98 * var(--u));
+        font-weight: 400;
+        font-size: calc(17.69 * var(--u));
+        line-height: 1;
+        color: #a42322;
+        text-align: center;
+        transform: translateX(-50%);
+
+        span {
+            display: block;
+            white-space: nowrap;
+        }
+    }
+
+    /* 1. Handel Architects: logo x=[120.00, 343.85] (w=223.85), rel_y=[523.16, 663.07] (h=139.91), text center x=232.92 */
+    &--handel {
+        .s7-partner__logo-box {
+            top: calc(523.16 * var(--u));
+            left: calc(120 * var(--u));
+            width: calc(223.85 * var(--u));
+            height: calc(139.91 * var(--u));
+        }
+
+        .s7-partner__caption {
+            left: calc(232.92 * var(--u));
+        }
+    }
+
+    /* 2. Matrix: logo x=[499.20, 685.17] (w=185.97), rel_y=[560.14, 608.95] (h=48.82), text center x=592.18 */
+    &--matrix {
+        .s7-partner__logo-box {
+            top: calc(560.14 * var(--u));
+            left: calc(499.2 * var(--u));
+            width: calc(185.97 * var(--u));
+            height: calc(48.82 * var(--u));
+        }
+
+        .s7-partner__caption {
+            left: calc(592.18 * var(--u));
+        }
+    }
+
+    /* 3. H&A: logo x=[721.65, 1039.74] (w=318.09), rel_y=[493.58, 692.65] (h=199.07), text center x=888.10 */
+    &--ha {
+        .s7-partner__logo-box {
+            top: calc(493.58 * var(--u));
+            left: calc(721.65 * var(--u));
+            width: calc(318.09 * var(--u));
+            height: calc(199.07 * var(--u));
+        }
+
+        .s7-partner__caption {
+            left: calc(888.1 * var(--u));
+        }
+    }
+
+    /* 4. BPI: logo x=[1179.64, 1251.79] (w=72.15), rel_y=[560.14, 620.74] (h=60.61), text center x=1206.03 */
+    &--bpi {
+        .s7-partner__logo-box {
+            top: calc(560.14 * var(--u));
+            left: calc(1179.64 * var(--u));
+            width: calc(72.15 * var(--u));
+            height: calc(60.61 * var(--u));
+        }
+
+        .s7-partner__caption {
+            left: calc(1206.03 * var(--u));
+        }
+    }
+}
+
+/* ==========================================================================
+   Responsive Design — Mobile & Small Tablet (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+    .s7-partners {
+        --u: 1px;
+        height: auto;
+        padding: 48px 20px 56px;
+
+        &__wave {
+            width: 320px;
+            height: 390px;
+
+            &--left {
+                top: 0;
+                left: -180px;
+            }
+
+            &--right {
+                top: auto;
+                bottom: 0;
+                right: -190px;
+            }
+        }
+
+        &__container {
+            width: 100%;
+            max-width: 540px;
+            height: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 36px;
+        }
+
+        &__header {
+            position: relative;
+            top: auto;
+            left: auto;
+        }
+
+        &__title {
+            font-size: clamp(21px, 5.4vw, 27px);
+            line-height: 1.3;
+            gap: 6px;
+        }
+
+        &__developer {
+            position: relative;
+            top: auto;
+            left: auto;
+        }
+
+        &__dev-logo-wrap {
+            width: 140px;
+            height: 99px;
+        }
+
+        &__dev-caption {
+            margin-top: 12px;
+            font-size: 14.5px;
+            line-height: 1.4;
+            gap: 4px;
+
+            span {
+                white-space: normal;
+            }
+        }
+
+        &__grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px 20px;
+            align-items: end;
+        }
+    }
+
+    .s7-partner {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        height: auto;
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        &__logo-box {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            height: 68px !important;
+            width: 100% !important;
+            max-width: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        &--handel .s7-partner__logo {
+            width: 180px;
+            height: auto;
+            max-height: none;
+        }
+
+        &--matrix .s7-partner__logo {
+            width: 140px;
+            height: auto;
+        }
+
+        &--ha .s7-partner__logo {
+            width: 240px;
+            height: auto;
+            max-width: none;
+            max-height: none;
+        }
+
+        &--bpi .s7-partner__logo {
+            width: 64px;
+            height: auto;
+        }
+
+        &__caption {
+            position: relative !important;
+            top: auto !important;
+            left: auto !important;
+            transform: none !important;
+            font-size: 14px;
+            line-height: 1.4;
+            gap: 4px;
+
+            span {
+                white-space: normal;
+            }
+        }
+    }
+}
