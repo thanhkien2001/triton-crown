@@ -69,11 +69,6 @@
     will-change: transform;
 }
 
-.s7-partners__dev-logo {
-    animation: tcEmblemFloat 5.6s ease-in-out infinite;
-    will-change: transform;
-}
-
 // ── Unified Luxury Sheen Sweep on Primary CTA Buttons ────────────────────────
 @keyframes tcCtaSheen {
     0% {
@@ -93,10 +88,10 @@
     }
 }
 
-.s2-btn--hotline,
+.s1-hero__btn--register,
+.s2-btn--register,
 .s5-cta-btn,
 .s5-lead__submit,
-.tc-location__btn--hotline,
 .ldp-quote-popup__submit,
 .s14-footer__submit {
     overflow: hidden;
@@ -129,13 +124,13 @@
     }
 }
 
-.s2-btn--hotline,
-.tc-location__btn--hotline {
+.s1-hero__btn--register,
+.s2-btn--register {
     position: relative;
 }
 
-.s2-btn--register,
-.tc-location__btn--register {
+.s1-hero__btn--hotline,
+.s2-btn--hotline {
     &:active {
         scale: 0.98;
     }
@@ -194,27 +189,14 @@
     }
 }
 
-// ── Smooth Hover Elevation on Partner Logos & Stats Cards ────────────────────
-.s7-partner__logo-box,
-.s8-consultant__logo-box {
-    transition: transform 0.45s var(--ease-arch), filter 0.35s ease;
-}
-
-.s7-partner:hover .s7-partner__logo-box,
-.s8-consultant:hover .s8-consultant__logo-box {
-    transform: translateY(-4px) scale(1.03);
-    filter: drop-shadow(0 8px 18px rgba(164, 35, 34, 0.14));
-}
-
 // ── Reduced Motion Safety Fallback ───────────────────────────────────────────
 @media (prefers-reduced-motion: reduce) {
     .s1-hero__emblem,
-    .s7-partners__dev-logo,
+    .s1-hero__btn--register::before,
     .ldp-float-contact__btn:first-child::after,
-    .s2-btn--hotline::before,
+    .s2-btn--register::before,
     .s5-cta-btn::before,
     .s5-lead__submit::before,
-    .tc-location__btn--hotline::before,
     .ldp-quote-popup__submit::before,
     .s14-footer__submit::before {
         animation: none !important;

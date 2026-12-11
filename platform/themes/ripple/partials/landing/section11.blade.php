@@ -63,31 +63,32 @@
     if (empty($s11Slides)) {
         $s11Slides = [
             [
-                'title'        => 'SẢNH CHUẨN KHÁCH SẠN HẠNG SANG',
+                'title'        => 'HỒ BƠI SANG TRỌNG',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-1.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-1-thumb.webp'),
             ],
             [
-                'title'        => 'SẢNH ĐÓN & LOUNGE TIẾP KHÁCH ĐẶC QUYỀN',
+                'title'        => 'PHÒNG TIỆC RIÊNG TƯ SANG TRỌNG',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-2.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-2-thumb.webp'),
             ],
             [
-                'title'        => 'HẦM ĐỖ XE ĐỊNH DANH TIÊU CHUẨN VƯỢT TỶ LỆ 1:1',
+                'title'        => 'THƯ VIỆN & KHÔNG GIAN ĐỌC SÁCH',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-3.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-3-thumb.webp'),
             ],
             [
-                'title'        => 'TỔ HỢP SAUNA & SPA NGHỈ DƯỠNG CHUẨN RESORT',
+                'title'        => 'PHÒNG GYM & YOGA TẦM NHÌN CAO',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-4.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-4-thumb.webp'),
             ],
         ];
     }
+    $s11IsRingFour = count($s11Slides) === 4;
 @endphp
 
 <section class="s11-resort" id="section-resort-amenities">
@@ -150,7 +151,7 @@
             </button>
 
             <div class="s11-resort__thumbs-viewport" id="s11-thumbs-viewport">
-                <div class="s11-resort__thumbs-track" id="s11-thumbs-track">
+                <div class="s11-resort__thumbs-track{{ $s11IsRingFour ? ' s11-resort__thumbs-track--ring' : '' }}" id="s11-thumbs-track">
                     @foreach ($s11Slides as $idx => $slide)
                         <button
                             type="button"

@@ -111,6 +111,7 @@
             var id = link.getAttribute('href').slice(1);
             var el = document.getElementById(id);
             if (!el && id === 'location') el = document.getElementById('vi-tri');
+            else if (!el && id === 'vi-tri') el = document.getElementById('location');
             return { link: link, el: el };
         }).filter(function (item) { return !!item.el; });
 
@@ -264,21 +265,19 @@
             var s1Sub1 = s1.querySelector('.s1-hero__subtitle-1');
             var s1Sub2 = s1.querySelector('.s1-hero__subtitle-2');
             var s1Badge = s1.querySelector('.s1-hero__badge');
-            var s1CardsWrap = s1.querySelector('.hero-cards-wrapper');
-            var s1Cards = s1.querySelectorAll('.hero-cards-wrapper .stat-card');
-            var s1Counters = s1.querySelectorAll('.hero-cards-wrapper .metric-number');
+            var s1CtaWrap = s1.querySelector('.s1-hero__cta');
+            var s1Btns = s1.querySelectorAll('.s1-hero__cta .s1-hero__btn');
 
-            if (s1CardsWrap) {
-                s1CardsWrap.classList.remove('js-reveal', 'is-revealed');
+            if (s1CtaWrap) {
+                s1CtaWrap.classList.remove('js-reveal', 'is-revealed');
             }
 
-            var claimedHero = claimForGsap([s1Brand, s1Sub1, s1Sub2, s1Badge].concat(Array.prototype.slice.call(s1Cards)));
+            var claimedHero = claimForGsap([s1Brand, s1Sub1, s1Sub2, s1Badge].concat(Array.prototype.slice.call(s1Btns)));
 
             var heroTl = gsap.timeline({
                 delay: 0.06,
                 onComplete: function () {
                     releaseHoverTransitions(claimedHero);
-                    if (s1Badge) gsap.set(s1Badge, { clearProps: 'clipPath,opacity' });
                 }
             });
 
@@ -295,28 +294,13 @@
                 heroTl.fromTo(s1Sub2, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 0.34);
             }
             if (s1Badge) {
-                heroTl.fromTo(
-                    s1Badge,
-                    { opacity: 0, clipPath: 'inset(0 45% 0 45% round 9999px)' },
-                    { opacity: 1, clipPath: 'inset(0 0% 0 0% round 9999px)', duration: 0.8, ease: 'power3.out' },
-                    0.48
-                );
+                heroTl.fromTo(s1Badge, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, 0.44);
             }
-            if (s1Cards.length) {
+            if (s1Btns.length) {
                 heroTl.fromTo(
-                    s1Cards,
-                    { opacity: 0, y: 30, scale: 0.96 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                        duration: 0.78,
-                        stagger: 0.08,
-                        ease: 'power3.out',
-                        onStart: function () {
-                            s1Counters.forEach(function (numEl) { animateCounter(numEl, 1.3); });
-                        }
-                    },
+                    s1Btns,
+                    { opacity: 0, y: 20, scale: 0.96 },
+                    { opacity: 1, y: 0, scale: 1, duration: 0.72, stagger: 0.1, ease: 'power3.out' },
                     0.54
                 );
             }
@@ -350,14 +334,14 @@
             var s2CtaWrap = s2.querySelector('.s2-cta');
             var s2Btns = s2.querySelectorAll('.s2-btn');
             var s2BldgReveal = s2.querySelector('.s2-building__reveal');
-            var s2BldgImg = s2.querySelector('.s2-building__img');
             var s2TowerB = s2.querySelector('.s2-tower--b');
             var s2TowerA = s2.querySelector('.s2-tower--a');
+            var s2Overview = s2.querySelector('.s2-overview');
 
             if (s2Headings) s2Headings.classList.remove('js-reveal', 'is-revealed');
             if (s2CtaWrap) s2CtaWrap.classList.remove('js-reveal', 'is-revealed');
 
-            var claimedS2 = claimForGsap([s2Sub, s2Title, s2TowerB, s2TowerA].concat(Array.prototype.slice.call(s2Btns)));
+            var claimedS2 = claimForGsap([s2Sub, s2Title, s2TowerB, s2TowerA, s2Overview].concat(Array.prototype.slice.call(s2Btns)));
             var s2Start = [s2Sub, s2Title].filter(Boolean);
 
             var s2Tl = gsap.timeline({
@@ -377,7 +361,10 @@
                 s2Tl.fromTo(s2TowerB, { opacity: 0, x: -s2SideX, y: s2SideY }, { opacity: 1, x: 0, y: 0, duration: 0.85, ease: 'power3.out' }, 0.28);
             }
             if (s2TowerA) {
-                s2Tl.fromTo(s2TowerA, { opacity: 0, x: s2SideX, y: s2SideY }, { opacity: 1, x: 0, y: 0, duration: 0.85, ease: 'power3.out' }, 0.28);
+                s2Tl.fromTo(s2TowerA, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 0.32);
+            }
+            if (s2Overview) {
+                s2Tl.fromTo(s2Overview, { opacity: 0, x: s2SideX, y: s2SideY }, { opacity: 1, x: 0, y: 0, duration: 0.85, ease: 'power3.out' }, 0.3);
             }
 
             // Tòa nhà Section 2 đi dần từ dưới lên theo đúng nhịp scroll của người dùng
@@ -401,70 +388,13 @@
             createWaveParallax(s2.querySelector('.s2-wave--left'), s2.querySelector('.s2-wave--right'), s2, priority);
         }
 
-        // ── SECTION 3: TÀI SẢN TRUYỀN ĐỜI BÊN HỒ BÁN NGUYỆT ──────────────────
-        var s3 = document.getElementById('heritage');
-        if (s3) {
-            var s3TitleWrap = s3.querySelector('.heritage-title');
-            var s3Lines = s3.querySelectorAll('.heritage-title__line');
-            if (s3TitleWrap) s3TitleWrap.classList.remove('js-reveal', 'is-revealed');
-            var claimedS3 = claimForGsap(s3Lines);
-
-            if (s3Lines.length) {
-                gsap.timeline({
-                    scrollTrigger: {
-                        trigger: s3,
-                        start: 'top 74%',
-                        toggleActions: 'play none none reverse',
-                        onEnter: function () { claimForGsap(s3Lines); },
-                        onLeaveBack: function () { claimForGsap(s3Lines); },
-                        refreshPriority: priority
-                    },
-                    onComplete: function () { releaseHoverTransitions(claimedS3); }
-                }).fromTo(
-                    s3Lines,
-                    {
-                        opacity: 0,
-                        x: -36,
-                        y: 24,
-                        clipPath: 'inset(-20% -5% 105% -5%)'
-                    },
-                    {
-                        opacity: 1,
-                        x: 0,
-                        y: 0,
-                        clipPath: 'inset(-20% -5% -20% -5%)',
-                        duration: 0.95,
-                        stagger: 0.16,
-                        ease: 'power3.out'
-                    }
-                );
-            }
-
-            if (s3TitleWrap && window.innerWidth > 768) {
-                gsap.fromTo(
-                    s3TitleWrap,
-                    { y: -14 },
-                    {
-                        y: 16,
-                        ease: 'none',
-                        scrollTrigger: {
-                            trigger: s3,
-                            start: 'top bottom',
-                            end: 'bottom top',
-                            scrub: 0.6,
-                            refreshPriority: priority
-                        }
-                    }
-                );
-            }
-        }
-
         // ── SECTION 4: CHỈ 297 CĂN HỘ TINH TUYỂN ──────────────────────────────
         var s4 = document.getElementById('location');
         if (s4) {
             var s4Header = s4.querySelector('.s4-header');
             var s4TitleLines = s4.querySelectorAll('.s4-title__line1, .s4-title__line2');
             var s4Stats = s4.querySelectorAll('.s4-stat');
+            var s4StatSep = s4.querySelector('.s4-stats__sep');
             var s4SpecsWrap = s4.querySelector('.s4-specs');
             var s4SpecDividers = s4.querySelectorAll('.s4-specs__divider');
             var s4SpecRows = s4.querySelectorAll('.s4-specs__row');
@@ -478,6 +408,7 @@
             var claimedS4 = claimForGsap(
                 Array.prototype.slice.call(s4TitleLines)
                     .concat(Array.prototype.slice.call(s4Stats))
+                    .concat(s4StatSep ? [s4StatSep] : [])
                     .concat(Array.prototype.slice.call(s4SpecRows))
                     .concat(Array.prototype.slice.call(s4SpecDividers))
             );
@@ -498,7 +429,7 @@
                         opacity: 1,
                         y: 0,
                         duration: 0.8,
-                        stagger: 0.11,
+                        stagger: 0.14,
                         ease: 'power3.out',
                         onStart: function () {
                             s4CountTargets.forEach(function (el) { animateCounter(el, 1.3); });
@@ -506,6 +437,9 @@
                     },
                     0.16
                 );
+            }
+            if (s4StatSep) {
+                s4Tl.fromTo(s4StatSep, { scaleY: 0, opacity: 0, transformOrigin: 'top center' }, { scaleY: 1, opacity: 0.88, duration: 0.65, ease: 'power2.out' }, 0.22);
             }
             if (s4SpecRows.length) {
                 s4Tl.fromTo(s4SpecRows, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' }, 0.25);
@@ -540,13 +474,10 @@
             createWaveParallax(s4.querySelector('.s4-wave--left'), s4.querySelector('.s4-wave--right'), s4, priority);
         }
 
-        // ── SECTION 5: 4 CHỈ SỐ QUY MÔ & 4 LÝ DO NÊN SỞ HỮU ──────────────────
+        // ── SECTION 5: 4 LÝ DO NÊN SỞ HỮU PHÚ MỸ HƯNG TRITON CROWN ──────────
         var s5 = document.getElementById('amenities');
         if (s5) {
-            var s5Kpis = s5.querySelectorAll('.s5-kpi');
-            var s5KpiNums = s5.querySelectorAll('.s5-kpi__num');
             var s5Left = s5.querySelector('.s5-left');
-            var s5MiniSpecs = s5.querySelectorAll('.s5-minispec');
             var s5Big4 = s5.querySelector('.s5-headline__big4');
             var s5HeadlineRows = s5.querySelectorAll('.s5-headline__row1, .s5-headline__row2, .s5-headline__row3, .s5-headline__row4');
             var s5CtaBtn = s5.querySelector('.s5-cta-btn');
@@ -554,15 +485,16 @@
             var s5Viewport = s5.querySelector('.s5-slider__viewport');
             var s5Caption = s5.querySelector('.s5-slider__caption');
             var s5Nav = s5.querySelector('.s5-slider__nav');
+            var s5Cards = s5.querySelectorAll('.s5-card');
 
             if (s5Left) s5Left.classList.remove('js-reveal', 'is-revealed');
             if (s5Slider) s5Slider.classList.remove('js-reveal', 'is-revealed');
+            s5Cards.forEach(function (c) { c.classList.remove('js-reveal', 'is-revealed'); });
 
             var claimedS5 = claimForGsap(
-                Array.prototype.slice.call(s5Kpis)
-                    .concat(Array.prototype.slice.call(s5MiniSpecs))
-                    .concat([s5Big4, s5CtaBtn, s5Viewport, s5Caption, s5Nav])
+                [s5Big4, s5CtaBtn, s5Viewport, s5Caption, s5Nav]
                     .concat(Array.prototype.slice.call(s5HeadlineRows))
+                    .concat(Array.prototype.slice.call(s5Cards))
             );
 
             var s5Tl = gsap.timeline({
@@ -573,60 +505,42 @@
                 }
             });
 
-            if (s5Kpis.length) {
-                s5Tl.fromTo(
-                    s5Kpis,
-                    { opacity: 0, y: 26 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.78,
-                        stagger: 0.09,
-                        ease: 'power3.out',
-                        onStart: function () {
-                            s5KpiNums.forEach(function (el) { animateCounter(el, 1.35); });
-                        }
-                    },
-                    0
-                );
-            }
-            if (s5MiniSpecs.length) {
-                s5Tl.fromTo(s5MiniSpecs, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: 'power3.out' }, 0.16);
-            }
             if (s5Big4) {
-                s5Tl.fromTo(s5Big4, { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 0.2);
+                s5Tl.fromTo(s5Big4, { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 0);
             }
             if (s5HeadlineRows.length) {
-                s5Tl.fromTo(s5HeadlineRows, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.07, ease: 'power3.out' }, 0.26);
+                s5Tl.fromTo(s5HeadlineRows, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.07, ease: 'power3.out' }, 0.08);
             }
             if (s5CtaBtn) {
-                s5Tl.fromTo(s5CtaBtn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.42);
+                s5Tl.fromTo(s5CtaBtn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.25);
             }
             if (s5Viewport) {
                 s5Tl.fromTo(
                     s5Viewport,
                     { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
                     { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.95, ease: 'power3.out' },
-                    0.22
+                    0.12
                 );
             }
             if (s5Caption) {
-                s5Tl.fromTo(s5Caption, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, 0.45);
+                s5Tl.fromTo(s5Caption, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, 0.34);
             }
             if (s5Nav) {
-                s5Tl.fromTo(s5Nav, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 0.52);
+                s5Tl.fromTo(s5Nav, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 0.42);
+            }
+            if (s5Cards.length) {
+                s5Tl.fromTo(s5Cards, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 0.3);
             }
         }
     }
 
-    // ── GSAP Choreography BELOW Section 6 (Lead Forms, S7..S14) ──────────────
+    // ── GSAP Choreography Below Section 5 (S9, S11..S14 & Lead Form) ───────
     function initMotionBelowMap() {
         var gsap = window.gsap;
 
-        // ── ALL 4 REUSABLE LEAD FORMS ('.s5-lead') ────────────────────────────
+        // ── REUSABLE LEAD FORMS ('.s5-lead') ─────────────────────────────────
         document.querySelectorAll('.s5-lead').forEach(function (leadSec) {
-            var isAboveMap = leadSec.id === 'section-lead-form' || leadSec.id === 'section-lead-form-2';
-            var priority = isAboveMap ? 2 : -2;
+            var priority = -2;
 
             var container = leadSec.querySelector('.s5-lead__container');
             var badge = leadSec.querySelector('.s5-lead__badge');
@@ -683,139 +597,6 @@
 
         var belowPriority = -2;
 
-        // ── SECTION 7: ĐỐI TÁC QUỐC TẾ ────────────────────────────────────────
-        var s7 = document.getElementById('section-international-partners');
-        if (s7) {
-            var s7Header = s7.querySelector('.s7-partners__header');
-            var s7TitleLines = s7.querySelectorAll('.s7-partners__title-line');
-            var s7Dev = s7.querySelector('.s7-partners__developer');
-            var s7Partners = s7.querySelectorAll('.s7-partner');
-            var s7LogoBoxes = s7.querySelectorAll('.s7-partner__logo-box');
-            var s7CapSpans = s7.querySelectorAll('.s7-partner__caption span');
-            var s7PartnerAnchor = s7.querySelector('.s7-partner--handel .s7-partner__logo-box') || s7.querySelector('.s7-partners__grid');
-
-            if (s7Header) s7Header.classList.remove('js-reveal', 'is-revealed');
-            s7Partners.forEach(function (p) { p.classList.remove('js-reveal', 'is-revealed'); });
-
-            var claimedS7Head = claimForGsap(s7TitleLines);
-            var claimedS7Dev = claimForGsap(s7Dev);
-            var claimedS7Partners = claimForGsap(
-                Array.prototype.slice.call(s7LogoBoxes)
-                    .concat(Array.prototype.slice.call(s7CapSpans))
-            );
-
-            if (s7TitleLines.length) {
-                gsap.timeline({
-                    scrollTrigger: {
-                        trigger: s7Header || s7,
-                        start: 'top 86%',
-                        toggleActions: 'play none none reverse',
-                        refreshPriority: belowPriority
-                    },
-                    onComplete: function () { releaseHoverTransitions(claimedS7Head); }
-                }).fromTo(
-                    s7TitleLines,
-                    { opacity: 0, y: 34 },
-                    { opacity: 1, y: 0, duration: 0.85, stagger: 0.14, ease: 'power3.out' }
-                );
-            }
-
-            if (s7Dev) {
-                gsap.timeline({
-                    scrollTrigger: {
-                        trigger: s7Dev,
-                        start: 'top 84%',
-                        toggleActions: 'play none none reverse',
-                        refreshPriority: belowPriority
-                    },
-                    onComplete: function () { releaseHoverTransitions(claimedS7Dev); }
-                }).fromTo(
-                    s7Dev,
-                    { opacity: 0, y: 34, scale: 0.88 },
-                    { opacity: 1, y: 0, scale: 1, duration: 0.9, ease: 'power3.out' }
-                );
-            }
-
-            if (s7LogoBoxes.length || s7CapSpans.length) {
-                var s7PartnersTl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: s7PartnerAnchor || s7,
-                        start: 'top 88%',
-                        toggleActions: 'play none none reverse',
-                        onEnter: function () { claimForGsap(claimedS7Partners); },
-                        onLeaveBack: function () { claimForGsap(claimedS7Partners); },
-                        refreshPriority: belowPriority
-                    },
-                    onComplete: function () { releaseHoverTransitions(claimedS7Partners); }
-                });
-                if (s7LogoBoxes.length) {
-                    s7PartnersTl.fromTo(
-                        s7LogoBoxes,
-                        { opacity: 0, y: 44, scale: 0.86 },
-                        { opacity: 1, y: 0, scale: 1, duration: 0.85, stagger: 0.11, ease: 'power3.out' },
-                        0
-                    );
-                }
-                if (s7CapSpans.length) {
-                    s7PartnersTl.fromTo(
-                        s7CapSpans,
-                        { opacity: 0, y: 18 },
-                        { opacity: 1, y: 0, duration: 0.72, stagger: 0.055, ease: 'power2.out' },
-                        0.16
-                    );
-                }
-            }
-
-            createWaveParallax(s7.querySelector('.s7-partners__wave--left'), s7.querySelector('.s7-partners__wave--right'), s7, belowPriority);
-        }
-
-        // ── SECTION 8: ĐỐI TÁC TƯ VẤN & BẢO CHỨNG EDGE ──────────────────────
-        var s8 = document.getElementById('section-consulting-partners');
-        if (s8) {
-            var s8Header = s8.querySelector('.s8-consultants__header');
-            var s8TitleLines = s8.querySelectorAll('.s8-consultants__title-line');
-            var s8Items = s8.querySelectorAll('.s8-consultant');
-            var s8Logos = s8.querySelectorAll('.s8-consultant__logo-box');
-            var s8CapSpans = s8.querySelectorAll('.s8-consultant__caption span');
-            var s8Diamonds = s8.querySelectorAll('.s8-consultants__diamond');
-            var s8Edge = s8.querySelector('.s8-consultants__edge');
-
-            if (s8Header) s8Header.classList.remove('js-reveal', 'is-revealed');
-            s8Items.forEach(function (c) { c.classList.remove('js-reveal', 'is-revealed'); });
-
-            var claimedS8 = claimForGsap(
-                Array.prototype.slice.call(s8TitleLines)
-                    .concat(Array.prototype.slice.call(s8Logos))
-                    .concat(Array.prototype.slice.call(s8CapSpans))
-                    .concat(Array.prototype.slice.call(s8Diamonds))
-                    .concat([s8Edge])
-            );
-
-            var s8Tl = gsap.timeline({
-                scrollTrigger: { trigger: s8, start: 'top 78%', once: true, refreshPriority: belowPriority },
-                onComplete: function () {
-                    releaseHoverTransitions(claimedS8);
-                    s8Diamonds.forEach(function (d) { gsap.set(d, { clearProps: 'transform,opacity' }); });
-                }
-            });
-
-            if (s8TitleLines.length) {
-                s8Tl.fromTo(s8TitleLines, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.11, ease: 'power3.out' }, 0);
-            }
-            if (s8Logos.length) {
-                s8Tl.fromTo(s8Logos, { opacity: 0, y: 20, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.72, stagger: 0.08, ease: 'power3.out' }, 0.2);
-            }
-            if (s8CapSpans.length) {
-                s8Tl.fromTo(s8CapSpans, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.035, ease: 'power2.out' }, 0.28);
-            }
-            if (s8Diamonds.length) {
-                s8Tl.fromTo(s8Diamonds, { opacity: 0, scale: 0, rotation: 45 }, { opacity: 1, scale: 1, rotation: 45, duration: 0.5, stagger: 0.08, ease: 'back.out(1.7)' }, 0.34);
-            }
-            if (s8Edge) {
-                s8Tl.fromTo(s8Edge, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.82, ease: 'power3.out' }, 0.44);
-            }
-        }
-
         // ── SECTION 9: ĐA DẠNG SẢN PHẨM CHO MỌI NHU CẦU ──────────────────────
         var s9 = document.getElementById('products');
         if (s9) {
@@ -838,73 +619,6 @@
                     { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' },
                     0.16
                 );
-            }
-        }
-
-        // ── SECTION 10: MẶT BẰNG TỔNG THỂ & QUY MÔ MỘT BIỂU TƯỢNG ────────────
-        var s10 = document.getElementById('section-master-plan');
-        if (s10) {
-            var s10MapPanel = s10.querySelector('.s10-masterplan__map-panel');
-            var s10MapImg = s10.querySelector('.s10-masterplan__map-img');
-            var s10MapTitle = s10.querySelector('.s10-masterplan__map-title');
-            var s10Info = s10.querySelector('.s10-info');
-            var s10InfoHead = s10.querySelector('.s10-info__header');
-            var s10Kpis = s10.querySelectorAll('.s10-kpi');
-            var s10KpiNums = s10.querySelectorAll('.s10-kpi__num');
-            var s10Dividers = s10.querySelectorAll('.s10-info__divider');
-            var s10Blocks = s10.querySelectorAll('.s10-info__general, .s10-tower, .s10-info__note');
-
-            if (s10MapPanel) s10MapPanel.classList.remove('js-reveal', 'is-revealed');
-            if (s10Info) s10Info.classList.remove('js-reveal', 'is-revealed');
-
-            var claimedS10 = claimForGsap(
-                [s10MapImg, s10MapTitle, s10InfoHead]
-                    .concat(Array.prototype.slice.call(s10Kpis))
-                    .concat(Array.prototype.slice.call(s10Dividers))
-                    .concat(Array.prototype.slice.call(s10Blocks))
-            );
-
-            var s10Tl = gsap.timeline({
-                scrollTrigger: { trigger: s10, start: 'top 76%', once: true, refreshPriority: belowPriority },
-                onComplete: function () { releaseHoverTransitions(claimedS10); }
-            });
-
-            if (s10MapImg) {
-                s10Tl.fromTo(s10MapImg, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 1.05, ease: 'power3.out' }, 0);
-            }
-            if (s10MapTitle) {
-                s10Tl.fromTo(s10MapTitle, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 0.08);
-            }
-            if (s10InfoHead) {
-                s10Tl.fromTo(s10InfoHead, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.78, ease: 'power3.out' }, 0.14);
-            }
-            if (s10Kpis.length) {
-                s10Tl.fromTo(
-                    s10Kpis,
-                    { opacity: 0, y: 22 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        duration: 0.75,
-                        stagger: 0.08,
-                        ease: 'power3.out',
-                        onStart: function () {
-                            s10KpiNums.forEach(function (el) { animateCounter(el, 1.3); });
-                        }
-                    },
-                    0.22
-                );
-            }
-            if (s10Dividers.length) {
-                s10Tl.fromTo(
-                    s10Dividers,
-                    { scaleX: 0, transformOrigin: 'left center' },
-                    { scaleX: 1, duration: 0.7, stagger: 0.1, ease: 'power2.out' },
-                    0.32
-                );
-            }
-            if (s10Blocks.length) {
-                s10Tl.fromTo(s10Blocks, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.78, stagger: 0.1, ease: 'power3.out' }, 0.36);
             }
         }
 
@@ -949,7 +663,7 @@
                     s11Thumbs,
                     { opacity: 0, y: 22, scale: 0.95 },
                     {
-                        opacity: function (i, target) { return target.classList.contains('is-active') ? 1 : 0.72; },
+                        opacity: 1,
                         y: 0,
                         scale: 1,
                         duration: 0.72,
@@ -1069,6 +783,8 @@
                 var target = document.getElementById(targetId);
                 if (!target && targetId === 'location') {
                     target = document.getElementById('vi-tri');
+                } else if (!target && targetId === 'vi-tri') {
+                    target = document.getElementById('location');
                 }
                 if (target) {
                     e.preventDefault();
@@ -1097,464 +813,117 @@
         });
     }
 
-    // ── Section 5: 4 Reasons Carousel / Slider ─────────────────────────────────
+    // ── Section 5: 4 Reasons Interactive Featured Showcase + 3 Cards ──────────
     function initReasonsSlider() {
-        var viewport = document.querySelector('.s5-slider__viewport');
-        var track = document.getElementById('s5-slider-track');
+        var root = document.getElementById('s5-reasons-slider');
+        var stage = document.getElementById('s5-featured-stage');
+        var srcMob = document.getElementById('s5-featured-src-mobile');
+        var srcDesk = document.getElementById('s5-featured-src-desktop');
+        var featImg = document.getElementById('s5-featured-img');
         var numEl = document.getElementById('s5-slider-num');
         var descEl = document.getElementById('s5-slider-desc');
         var prevBtn = document.getElementById('s5-slider-prev');
         var nextBtn = document.getElementById('s5-slider-next');
-        if (!track || !prevBtn || !nextBtn) return;
+        var cardsWrap = document.getElementById('s5-bottom-cards');
+        if (!root || !prevBtn || !nextBtn) return;
 
-        var slides = Array.prototype.slice.call(track.querySelectorAll('.s5-slider__slide'));
-        var total = slides.length;
+        var reasons = [];
+        try {
+            reasons = JSON.parse(root.getAttribute('data-reasons') || '[]');
+        } catch (e) {
+            reasons = [];
+        }
+        var total = reasons.length;
         if (!total) return;
+
         var current = 0;
 
-        function updateSlider(index) {
+        function applyPicture(picEl, item) {
+            if (!picEl || !item) return;
+            var sMob = picEl.querySelector('source[media]');
+            var sDesk = picEl.querySelector('source:not([media])');
+            var img = picEl.querySelector('img');
+            var img1x = item.img_1x || '';
+            var img2x = item.img_2x || img1x;
+            var imgMob = item.img_mobile || img1x;
+            if (sMob) sMob.setAttribute('srcset', imgMob);
+            if (sDesk) sDesk.setAttribute('srcset', img1x + ' 1x, ' + img2x + ' 2x');
+            if (img) {
+                img.src = img1x;
+                img.alt = item.alt || item.desc || '';
+            }
+        }
+
+        function renderState(index) {
             current = (index + total) % total;
-            var slideEl = slides[current];
-            var slideWidth = slideEl.getBoundingClientRect().width;
-            var trackStyle = window.getComputedStyle(track);
-            var gap = parseFloat(trackStyle.columnGap || trackStyle.gap || 0) || 0;
-            var offset = current * (slideWidth + gap);
-            track.style.transform = 'translate3d(' + (-offset) + 'px, 0, 0)';
+            var active = reasons[current];
 
-            slides.forEach(function (s, i) {
-                s.classList.toggle('is-active', i === current);
-            });
+            if (featImg && active) {
+                featImg.style.opacity = '0.35';
+                window.setTimeout(function () {
+                    if (srcMob) srcMob.setAttribute('srcset', active.img_mobile || active.img_1x || '');
+                    if (srcDesk) srcDesk.setAttribute('srcset', (active.img_1x || '') + ' 1x, ' + (active.img_2x || active.img_1x || '') + ' 2x');
+                    featImg.src = active.img_1x || '';
+                    featImg.alt = active.alt || active.desc || '';
+                    featImg.style.opacity = '1';
+                }, 120);
+            }
 
-            if (numEl && descEl) {
-                numEl.textContent = slideEl.getAttribute('data-num') || ('0' + (current + 1));
-                descEl.textContent = slideEl.getAttribute('data-desc') || '';
+            if (numEl && descEl && active) {
+                numEl.textContent = active.num || ('0' + (current + 1));
+                descEl.textContent = active.desc || '';
                 animateCaptionSwap([numEl, descEl]);
+            }
+
+            if (cardsWrap) {
+                var cardEls = cardsWrap.querySelectorAll('.s5-card');
+                cardEls.forEach(function (cardEl, slotIdx) {
+                    var rIdx = (current + 1 + slotIdx) % total;
+                    var item = reasons[rIdx];
+                    if (!item) return;
+                    cardEl.setAttribute('data-reason-index', String(rIdx));
+                    cardEl.setAttribute('aria-label', 'Xem lý do ' + (item.num || ('0' + (rIdx + 1))));
+                    applyPicture(cardEl.querySelector('picture'), item);
+                    var cNum = cardEl.querySelector('.s5-card__num');
+                    var cDesc = cardEl.querySelector('.s5-card__desc');
+                    if (cNum) cNum.textContent = item.num || ('0' + (rIdx + 1));
+                    if (cDesc) cDesc.textContent = item.desc || '';
+                });
             }
         }
 
         prevBtn.addEventListener('click', function () {
-            updateSlider(current - 1);
+            renderState(current - 1);
         });
 
         nextBtn.addEventListener('click', function () {
-            updateSlider(current + 1);
+            renderState(current + 1);
         });
 
-        attachSwipeHandler(
-            viewport,
-            function () { updateSlider(current - 1); },
-            function () { updateSlider(current + 1); }
-        );
-
-        window.addEventListener('resize', function () {
-            updateSlider(current);
-        });
-    }
-
-    // ── Section 6: 3D Location Map GSAP ScrollTrigger & Mobile Touch Zoom ──────
-    function initLocationScrollReveal() {
-        var section = document.getElementById('vi-tri');
-        if (!section) return;
-
-        var svgEl = section.querySelector('#tc-location-svg');
-        var mapImg = section.querySelector('#tc-location-map');
-        var circleEl = section.querySelector('#tc-location-circle');
-        var circleRing = section.querySelector('#tc-location-circle-ring');
-        var pinGroup = section.querySelector('#tc-location-pin');
-        var mapWrap = section.querySelector('.tc-location__map-wrap');
-        var mapBox = section.querySelector('.tc-location__map-box');
-        var mapCanvas = section.querySelector('.tc-location__map-canvas');
-        var title = section.querySelector('.tc-location__title');
-        var ctaWrap = section.querySelector('.tc-location__cta');
-
-        var roadTranVanTra = section.querySelector('#tc-road-tranvantra');
-        var roadLutherKing = section.querySelector('#tc-road-lutherking');
-        var roadNguyenKhacVien = section.querySelector('#tc-road-nguyenkhacvien');
-        var roadPhamThieu = section.querySelector('#tc-road-phamthieu');
-
-        var swapMapHref = function (isMobile) {
-            if (!mapImg) return;
-            var desktopHref = mapImg.getAttribute('data-desktop-href');
-            var mobileHref = mapImg.getAttribute('data-mobile-href');
-            var nextHref = isMobile && mobileHref ? mobileHref : desktopHref;
-            if (nextHref) {
-                mapImg.setAttribute('href', nextHref);
-                mapImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', nextHref);
-                mapImg.setAttribute('preserveAspectRatio', isMobile && mobileHref ? 'xMidYMid slice' : 'xMidYMid meet');
-            }
-        };
-
-        swapMapHref(window.matchMedia('(max-width: 991px)').matches);
-
-        if (typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') {
-            if (circleEl) circleEl.setAttribute('r', '1650');
-            return;
+        if (cardsWrap) {
+            cardsWrap.addEventListener('click', function (e) {
+                var card = e.target.closest('.s5-card');
+                if (!card) return;
+                var idx = parseInt(card.getAttribute('data-reason-index') || '', 10);
+                if (!isNaN(idx)) renderState(idx);
+            });
+            cardsWrap.addEventListener('keydown', function (e) {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                var card = e.target.closest('.s5-card');
+                if (!card) return;
+                e.preventDefault();
+                var idx = parseInt(card.getAttribute('data-reason-index') || '', 10);
+                if (!isNaN(idx)) renderState(idx);
+            });
         }
 
-        window.gsap.registerPlugin(window.ScrollTrigger);
-        var gsap = window.gsap;
-        var ScrollTrigger = window.ScrollTrigger;
-
-        ScrollTrigger.matchMedia({
-            '(min-width: 992px)': function () {
-                swapMapHref(false);
-                if (svgEl) {
-                    svgEl.setAttribute('viewBox', '0 374 2560 1066');
-                    svgEl.setAttribute('preserveAspectRatio', 'none');
-                }
-                if (circleEl) gsap.set(circleEl, { attr: { cx: 1280, cy: 907, r: 0 } });
-                if (circleRing) gsap.set(circleRing, { attr: { cx: 1280, cy: 907, r: 0 }, opacity: 0 });
-                if (mapImg) gsap.set(mapImg, { opacity: 0 });
-                if (pinGroup) gsap.set(pinGroup, { opacity: 0, y: 35 });
-                if (title) gsap.set(title, { opacity: 0, y: 28 });
-                if (ctaWrap) gsap.set(ctaWrap, { opacity: 0, y: 24 });
-                if (roadTranVanTra) gsap.set(roadTranVanTra, { opacity: 0, y: 30 });
-                if (roadLutherKing) gsap.set(roadLutherKing, { opacity: 0, y: 30 });
-                if (roadNguyenKhacVien) gsap.set(roadNguyenKhacVien, { opacity: 0, y: 30 });
-                if (roadPhamThieu) gsap.set(roadPhamThieu, { opacity: 0, y: 30 });
-
-                var tl = gsap.timeline();
-
-                // GIAI ĐOẠN 1 (0.0s -> 3.0s): Hình tròn bung ra từ tâm
-                if (mapImg) {
-                    tl.to(mapImg, { opacity: 1, duration: 0.3 }, 0);
-                }
-                if (circleEl) {
-                    tl.fromTo(circleEl,
-                        { attr: { r: 0 } },
-                        { attr: { r: 1650 }, duration: 3.0, ease: 'power1.inOut' },
-                        0
-                    );
-                }
-                if (circleRing) {
-                    tl.fromTo(circleRing,
-                        { attr: { r: 0 }, opacity: 0.95 },
-                        { attr: { r: 1650 }, opacity: 0, duration: 3.0, ease: 'power1.inOut' },
-                        0
-                    );
-                }
-
-                // GIAI ĐOẠN 2 (3.0s -> 4.0s): Tiêu đề & 2 nút CTA xuất hiện
-                if (title) {
-                    tl.fromTo(title,
-                        { opacity: 0, y: 28 },
-                        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
-                        3.0
-                    );
-                }
-                if (ctaWrap) {
-                    tl.fromTo(ctaWrap,
-                        { opacity: 0, y: 24 },
-                        { opacity: 1, y: 0, duration: 0.75, ease: 'power2.out' },
-                        3.2
-                    );
-                }
-
-                // GIAI ĐOẠN 3 (4.0s -> 5.0s): Mô hình 3D Triton Crown xuất hiện tại ô đất trung tâm
-                if (pinGroup) {
-                    tl.fromTo(pinGroup,
-                        { opacity: 0, y: 35 },
-                        { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
-                        4.0
-                    );
-                }
-
-                // GIAI ĐOẠN 4 (5.0s -> 6.0s): 4 Tuyến đường lần lượt mọc lên
-                if (roadTranVanTra) {
-                    tl.fromTo(roadTranVanTra,
-                        { opacity: 0, y: 30 },
-                        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-                        5.0
-                    );
-                }
-                if (roadLutherKing) {
-                    tl.fromTo(roadLutherKing,
-                        { opacity: 0, y: 30 },
-                        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-                        5.2
-                    );
-                }
-                if (roadNguyenKhacVien) {
-                    tl.fromTo(roadNguyenKhacVien,
-                        { opacity: 0, y: 30 },
-                        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-                        5.4
-                    );
-                }
-                if (roadPhamThieu) {
-                    tl.fromTo(roadPhamThieu,
-                        { opacity: 0, y: 30 },
-                        { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
-                        5.6
-                    );
-                }
-
-                // GIAI ĐOẠN 5 (6.0s -> 6.4s): Đệm hoàn tất trước khi thoát ghim
-                tl.to({}, { duration: 0.4 }, 6.0);
-
-                var st = ScrollTrigger.create({
-                    trigger: section,
-                    start: 'top top',
-                    end: '+=180%',
-                    pin: true,
-                    pinSpacing: true,
-                    anticipatePin: 1,
-                    invalidateOnRefresh: true,
-                    scrub: 0.8,
-                    animation: tl
-                });
-
-                return function () {
-                    if (st) st.kill();
-                    tl.kill();
-                    if (circleEl) gsap.set(circleEl, { clearProps: 'all' });
-                    if (circleRing) gsap.set(circleRing, { clearProps: 'all' });
-                    if (mapImg) gsap.set(mapImg, { clearProps: 'all' });
-                    if (pinGroup) gsap.set(pinGroup, { clearProps: 'all' });
-                    if (title) gsap.set(title, { clearProps: 'all' });
-                    if (ctaWrap) gsap.set(ctaWrap, { clearProps: 'all' });
-                    if (roadTranVanTra) gsap.set(roadTranVanTra, { clearProps: 'all' });
-                    if (roadLutherKing) gsap.set(roadLutherKing, { clearProps: 'all' });
-                    if (roadNguyenKhacVien) gsap.set(roadNguyenKhacVien, { clearProps: 'all' });
-                    if (roadPhamThieu) gsap.set(roadPhamThieu, { clearProps: 'all' });
-                };
-            },
-
-            '(max-width: 991px)': function () {
-                swapMapHref(true);
-                if (svgEl) {
-                    svgEl.setAttribute('viewBox', '0 0 2560 1440');
-                    svgEl.setAttribute('preserveAspectRatio', 'xMidYMid slice');
-                }
-                if (circleEl) gsap.set(circleEl, { attr: { cx: 1280, cy: 720, r: 0 } });
-                if (circleRing) gsap.set(circleRing, { attr: { cx: 1280, cy: 720, r: 0 }, opacity: 0 });
-                var SVG_W = 2560;
-                var SVG_H = 1440;
-                var currentScale = 0.44;
-                var currentX = 0;
-                var currentY = 0;
-                var hasUserScrolled = false;
-
-                var hintEl = (mapBox || section).querySelector('.tc-location__map-hint');
-                var toastEl = (mapBox || section).querySelector('.tc-location__map-two-finger-toast');
-                var btnZoomIn = (mapBox || section).querySelector('.tc-location__zoom-btn--in');
-                var btnZoomOut = (mapBox || section).querySelector('.tc-location__zoom-btn--out');
-                var btnReset = (mapBox || section).querySelector('.tc-location__zoom-btn--reset');
-                var toastTimer = null;
-
-                var hideHint = function () {
-                    if (hintEl && !hintEl.classList.contains('is-hidden')) {
-                        hintEl.classList.add('is-hidden');
-                    }
-                };
-
-                var showToast = function () {
-                    if (!toastEl) return;
-                    toastEl.classList.add('is-visible');
-                    clearTimeout(toastTimer);
-                    toastTimer = setTimeout(function () {
-                        if (toastEl) toastEl.classList.remove('is-visible');
-                    }, 1600);
-                };
-
-                var clampAndApply = function (isAnimated) {
-                    if (!mapCanvas || !mapWrap) return;
-                    var wrapW = mapWrap.clientWidth || 390;
-                    var wrapH = mapWrap.clientHeight || 480;
-                    var renderedW = SVG_W * currentScale;
-                    var renderedH = SVG_H * currentScale;
-
-                    if (renderedW > wrapW) {
-                        currentX = Math.min(0, Math.max(wrapW - renderedW, currentX));
-                    } else {
-                        currentX = (wrapW - renderedW) / 2;
-                    }
-
-                    if (renderedH > wrapH) {
-                        currentY = Math.min(0, Math.max(wrapH - renderedH, currentY));
-                    } else {
-                        currentY = (wrapH - renderedH) / 2;
-                    }
-
-                    if (isAnimated) {
-                        mapCanvas.style.transition = 'transform 0.32s cubic-bezier(0.25, 1, 0.5, 1)';
-                        setTimeout(function () {
-                            if (mapCanvas) mapCanvas.style.transition = '';
-                        }, 330);
-                    } else {
-                        mapCanvas.style.transition = '';
-                    }
-
-                    mapCanvas.style.transform = 'translate3d(' + currentX.toFixed(2) + 'px, ' + currentY.toFixed(2) + 'px, 0) scale(' + currentScale.toFixed(4) + ')';
-                };
-
-                var centerOnFocus = function (scale, isAnimated) {
-                    if (!mapWrap) return;
-                    var wrapW = mapWrap.clientWidth || 390;
-                    var wrapH = mapWrap.clientHeight || 480;
-
-                    var minScale = Math.max(0.15, wrapW / SVG_W);
-                    var maxScale = 0.85;
-                    var defaultScale = Math.max(0.42, wrapW / 910);
-
-                    currentScale = scale || defaultScale;
-                    currentScale = Math.min(maxScale, Math.max(minScale, currentScale));
-
-                    currentX = (wrapW / 2) - (1360 * currentScale);
-                    currentY = (wrapH / 2) - (860 * currentScale);
-
-                    clampAndApply(isAnimated);
-                };
-
-                centerOnFocus(null, false);
-                setTimeout(function () { centerOnFocus(null, false); }, 80);
-                setTimeout(function () { centerOnFocus(null, false); }, 250);
-                setTimeout(function () { centerOnFocus(null, false); }, 600);
-
-                var touchMode = 'none';
-                var startDist = 0;
-                var startScale = 1;
-                var startMidX = 0, startMidY = 0;
-                var startPanX = 0, startPanY = 0;
-                var singleTouchStartX = 0, singleTouchStartY = 0;
-
-                var getTouchDist = function (t1, t2) {
-                    return Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
-                };
-
-                var getTouchMid = function (t1, t2, rect) {
-                    return {
-                        x: ((t1.clientX + t2.clientX) / 2) - rect.left,
-                        y: ((t1.clientY + t2.clientY) / 2) - rect.top
-                    };
-                };
-
-                var onTouchStart = function (e) {
-                    if (e.touches.length === 2) {
-                        touchMode = 'pinch';
-                        hasUserScrolled = true;
-                        hideHint();
-                        if (toastEl) toastEl.classList.remove('is-visible');
-
-                        var rect = mapWrap.getBoundingClientRect();
-                        startDist = getTouchDist(e.touches[0], e.touches[1]);
-                        var mid = getTouchMid(e.touches[0], e.touches[1], rect);
-                        startMidX = mid.x;
-                        startMidY = mid.y;
-                        startScale = currentScale;
-                        startPanX = currentX;
-                        startPanY = currentY;
-
-                        if (e.cancelable) e.preventDefault();
-                    } else if (e.touches.length === 1) {
-                        touchMode = 'single';
-                        singleTouchStartX = e.touches[0].clientX;
-                        singleTouchStartY = e.touches[0].clientY;
-                    }
-                };
-
-                var onTouchMove = function (e) {
-                    if (touchMode === 'pinch' && e.touches.length === 2) {
-                        if (e.cancelable) e.preventDefault();
-
-                        var rect = mapWrap.getBoundingClientRect();
-                        var newDist = getTouchDist(e.touches[0], e.touches[1]);
-                        var newMid = getTouchMid(e.touches[0], e.touches[1], rect);
-
-                        var wrapW = mapWrap.clientWidth || 390;
-                        var minS = Math.max(0.15, wrapW / SVG_W);
-                        var maxS = 0.85;
-
-                        var scaleRatio = newDist / (startDist || 1);
-                        var newScale = Math.min(maxS, Math.max(minS, startScale * scaleRatio));
-
-                        var factor = newScale / startScale;
-                        var dx = newMid.x - startMidX;
-                        var dy = newMid.y - startMidY;
-
-                        currentX = startMidX - ((startMidX - startPanX) * factor) + dx;
-                        currentY = startMidY - ((startMidY - startPanY) * factor) + dy;
-                        currentScale = newScale;
-
-                        clampAndApply(false);
-                    } else if (touchMode === 'single' && e.touches.length === 1) {
-                        var diffX = Math.abs(e.touches[0].clientX - singleTouchStartX);
-                        var diffY = Math.abs(e.touches[0].clientY - singleTouchStartY);
-                        if (diffX > 30 && diffX > diffY * 1.5) {
-                            showToast();
-                        }
-                    }
-                };
-
-                var onTouchEnd = function (e) {
-                    if (e.touches.length < 2 && touchMode === 'pinch') {
-                        touchMode = 'none';
-                    }
-                    if (e.touches.length === 0) {
-                        touchMode = 'none';
-                    }
-                };
-
-                if (mapWrap) {
-                    mapWrap.addEventListener('touchstart', onTouchStart, { passive: false });
-                    mapWrap.addEventListener('touchmove', onTouchMove, { passive: false });
-                    mapWrap.addEventListener('touchend', onTouchEnd, { passive: true });
-                    mapWrap.addEventListener('touchcancel', onTouchEnd, { passive: true });
-                }
-
-                var zoomByFactor = function (factor) {
-                    hasUserScrolled = true;
-                    hideHint();
-                    var wrapW = mapWrap.clientWidth || 390;
-                    var centerX = wrapW / 2;
-                    var centerY = (mapWrap.clientHeight || 480) / 2;
-
-                    var minS = Math.max(0.15, wrapW / SVG_W);
-                    var maxS = 0.85;
-                    var newScale = Math.min(maxS, Math.max(minS, currentScale * factor));
-                    var f = newScale / currentScale;
-
-                    currentX = centerX - ((centerX - currentX) * f);
-                    currentY = centerY - ((centerY - currentY) * f);
-                    currentScale = newScale;
-
-                    clampAndApply(true);
-                };
-
-                if (btnZoomIn) btnZoomIn.addEventListener('click', function (e) { e.stopPropagation(); zoomByFactor(1.25); });
-                if (btnZoomOut) btnZoomOut.addEventListener('click', function (e) { e.stopPropagation(); zoomByFactor(0.8); });
-                if (btnReset) btnReset.addEventListener('click', function (e) { e.stopPropagation(); centerOnFocus(null, true); });
-
-                if (circleEl) gsap.set(circleEl, { attr: { r: 0 } });
-                if (circleRing) gsap.set(circleRing, { attr: { r: 0 }, opacity: 0 });
-                if (mapImg) gsap.set(mapImg, { opacity: 0 });
-                if (pinGroup) gsap.set(pinGroup, { opacity: 0, y: 25 });
-                if (roadTranVanTra) gsap.set(roadTranVanTra, { opacity: 0, y: 20 });
-                if (roadLutherKing) gsap.set(roadLutherKing, { opacity: 0, y: 20 });
-                if (roadNguyenKhacVien) gsap.set(roadNguyenKhacVien, { opacity: 0, y: 20 });
-                if (roadPhamThieu) gsap.set(roadPhamThieu, { opacity: 0, y: 20 });
-
-                var mobMapTl = gsap.timeline({
-                    scrollTrigger: {
-                        trigger: mapBox || mapWrap || section,
-                        start: 'top 80%',
-                        toggleActions: 'play reverse play reverse',
-                        onEnter: function () {
-                            if (!hasUserScrolled) centerOnFocus(null, true);
-                        }
-                    }
-                });
-
-                if (mapImg) mobMapTl.to(mapImg, { opacity: 1, duration: 0.25 }, 0);
-                if (circleEl) mobMapTl.fromTo(circleEl, { attr: { r: 0 } }, { attr: { r: 1650 }, duration: 1.0, ease: 'power1.inOut' }, 0);
-                if (circleRing) mobMapTl.fromTo(circleRing, { attr: { r: 0 }, opacity: 0.9 }, { attr: { r: 1650 }, opacity: 0, duration: 1.0, ease: 'power1.inOut' }, 0);
-                if (pinGroup) mobMapTl.fromTo(pinGroup, { opacity: 0, y: 25 }, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out' }, 0.6);
-                if (roadTranVanTra) mobMapTl.fromTo(roadTranVanTra, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.8);
-                if (roadLutherKing) mobMapTl.fromTo(roadLutherKing, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 0.95);
-                if (roadNguyenKhacVien) mobMapTl.fromTo(roadNguyenKhacVien, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.1);
-                if (roadPhamThieu) mobMapTl.fromTo(roadPhamThieu, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' }, 1.25);
-            }
-        });
+        if (stage) {
+            attachSwipeHandler(
+                stage,
+                function () { renderState(current - 1); },
+                function () { renderState(current + 1); }
+            );
+        }
     }
 
     // ── Section 9: 3-Card Product Lines Interactive Accordion ──────────────────
@@ -1607,7 +976,18 @@
         var total = thumbs.length;
         if (!total) return;
 
+        var isRingFour = total === 4;
+        track.classList.toggle('s11-resort__thumbs-track--ring', isRingFour);
+
         var current = 0;
+
+        if (isRingFour) {
+            thumbs.forEach(function (th, i) {
+                var relOrder = (i - current + total) % total;
+                th.style.order = relOrder === 0 ? 99 : relOrder;
+            });
+            track.style.transform = 'translate3d(0, 0, 0)';
+        }
 
         function goToSlide(index) {
             current = (index + total) % total;
@@ -1624,6 +1004,19 @@
                 captionEl.textContent = thumbs[current].getAttribute('data-title') || '';
                 animateCaptionSwap([captionEl]);
             }
+
+            if (isRingFour) {
+                thumbs.forEach(function (th, i) {
+                    var relOrder = (i - current + total) % total;
+                    th.style.order = relOrder === 0 ? 99 : relOrder;
+                });
+                track.style.transform = 'translate3d(0, 0, 0)';
+                return;
+            }
+
+            thumbs.forEach(function (th) {
+                th.style.order = '';
+            });
 
             var visibleCount = window.innerWidth <= 768 ? 2 : 3;
             if (total > visibleCount) {
@@ -2012,7 +1405,7 @@
         });
     }
 
-    // ── Init all in exact DOM order around pinned Section 6 ───────────────────
+    // ── Init all sections cleanly ────────────────────────────────────────────
     document.addEventListener('DOMContentLoaded', function () {
         initNavbarAndProgress();
         initSmoothScroll();
@@ -2025,11 +1418,9 @@
             window.gsap.registerPlugin(window.ScrollTrigger);
             document.body.classList.add('is-gsap-ready');
             initMotionAboveMap();
-            initLocationScrollReveal();
             initMotionBelowMap();
         } else {
             initScrollRevealFallback();
-            initLocationScrollReveal();
         }
 
         initReasonsSlider();

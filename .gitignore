@@ -29,5 +29,9 @@ yarn-error.log
 *.psd
 /static-export/
 /tritoncrown-static.zip
+/LANDING PAGE op2.pdf
+/drive-download-*.zip
+/triton-v2-img/
+*:Zone.Identifier
 
 

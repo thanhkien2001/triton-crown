@@ -1,6 +1,6 @@
 @php
     $floatHotline = theme_option('ldp_hotline') ?: '0123456789';
-    $floatTarget  = theme_option('ldp_float_target') ?: '#section-lead-form';
+    $floatTarget  = theme_option('ldp_float_target') ?: '#section-lead-form-4';
 @endphp
 
 <div class="ldp-float-contact" aria-label="Liên hệ nhanh">

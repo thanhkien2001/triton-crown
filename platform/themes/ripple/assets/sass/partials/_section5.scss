@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Section 5 — 4 Chỉ Số Quy Mô & 4 Lý Do Nên Sở Hữu
-   Source: LANDING PAGE copy.pdf p1, y 4359.2–5259.2 (1440×900).
-   All image URLs are managed in partials/landing/section5.blade.php.
+   Section 5 — 4 Lý Do Nên Sở Hữu Phú Mỹ Hưng Triton Crown (Option 2)
+   Source: LANDING PAGE op2.pdf p1, y 3009.19–4245.80 (1440×1236.6).
+   All images are compressed WebP and managed via Theme Options in section5.blade.php.
    ========================================================================== */
 
 .s5-reasons {
     --u: min(1px, calc(100vw / 1440));
     position: relative;
     width: 100%;
-    height: calc(900 * var(--u));
+    height: calc(1236.6 * var(--u));
     background-color: #f7f0e2;
     overflow: hidden;
 
@@ -21,97 +21,25 @@
     }
 }
 
-/* Top Row: 4 KPI Counters (ref_top = 4359.2) */
-.s5-kpi {
-    position: absolute;
-    top: calc(80 * var(--u));
-
-    &--1 {
-        left: calc(120 * var(--u));
-    }
-
-    &--2 {
-        left: calc(390.54 * var(--u));
-    }
-
-    &--3 {
-        left: calc(682.97 * var(--u));
-    }
-
-    &--4 {
-        left: calc(1084.29 * var(--u));
-    }
-
-    &__num {
-        font-weight: 400;
-        font-size: calc(73.71 * var(--u));
-        line-height: 1.2;
-        padding: 0.16em 0.05em 0.12em;
-        margin: -0.16em -0.05em -0.12em;
-        background-image: linear-gradient(180deg, #681c1a 0%, #9b3528 50%, #cc592c 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        -webkit-text-fill-color: transparent;
-        color: transparent;
-        white-space: nowrap;
-    }
-
-    &__label {
-        margin-top: calc(3.29 * var(--u));
-        display: flex;
-        flex-direction: column;
-        gap: calc(4 * var(--u));
-        font-weight: 500;
-        font-size: calc(22.6 * var(--u));
-        line-height: 1.25;
-        color: #a4231e;
-        white-space: nowrap;
-    }
-}
-
-/* Left Column: 3 Mini Specs (top = 303.39px) */
-.s5-minispec {
-    position: absolute;
-    top: calc(303.39 * var(--u));
-    display: flex;
-    flex-direction: column;
-    gap: calc(4.55 * var(--u));
-    font-size: calc(17.2 * var(--u));
-    line-height: 1.18;
-    color: #a4231e;
-    white-space: nowrap;
-
-    &--1 {
-        left: calc(120.26 * var(--u));
-    }
-
-    &--2 {
-        left: calc(366.91 * var(--u));
-    }
-
-    &--3 {
-        left: calc(534.78 * var(--u));
-    }
-
-    &__light {
-        font-weight: 500;
-    }
-
-    &__bold {
-        font-weight: 700;
-    }
-}
-
-/* Left Column: Giant "4" + "LÝ DO nên sở hữu PHÚ MỸ HƯNG TRITON CROWN ngay hôm nay" */
+/* ── Top-Left Headline Block: Giant "4" + Title Lines + Wide CTA Pill ─────── */
 .s5-headline {
     &__big4 {
         position: absolute;
-        top: calc(400.55 * var(--u));
-        left: calc(122.75 * var(--u));
+        top: calc(88.41 * var(--u));
+        left: calc(123.25 * var(--u));
         font-weight: 400;
         font-size: calc(245.85 * var(--u));
         line-height: 1;
-        background-image: linear-gradient(35deg, #ef8426 0%, #d45522 38%, #a52820 75%, #8a1b1b 100%);
+        padding: 0.04em 0.02em;
+        margin: -0.04em 0;
+        background-image: linear-gradient(
+            38deg,
+            #ef8426 0%,
+            #e56e1d 18%,
+            #c2461d 45%,
+            #a4231d 72%,
+            #8f1a19 100%
+        );
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -128,10 +56,20 @@
         display: inline-block;
         font-weight: 500;
         font-size: calc(47.18 * var(--u));
-        line-height: 1.32;
-        padding: 0.24em 0.08em 0.16em;
-        margin: -0.24em -0.08em -0.16em;
-        background-image: linear-gradient(90deg, #b3422c 0%, #872c25 55%, #5c1c1e 100%);
+        line-height: 1.24;
+        padding: 0.04em 0.04em;
+        margin: -0.04em 0;
+        background-image: linear-gradient(
+            72deg,
+            #c84b1d 0%,
+            #ad301d 25%,
+            #861a17 50%,
+            #5b1011 75%,
+            #3f0a0c 100%
+        );
+        background-size: calc(348 * var(--u)) calc(170 * var(--u));
+        background-position: 0 0;
+        background-repeat: no-repeat;
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -149,46 +87,66 @@
 
     &__row1 {
         position: absolute;
-        top: calc(422.24 * var(--u));
-        left: calc(279.74 * var(--u));
+        top: calc(155.54 * var(--u));
+        left: calc(280.24 * var(--u));
         display: flex;
         align-items: baseline;
         gap: calc(10.9 * var(--u));
+
+        .s5-headline__grad {
+            background-position: 0 0;
+        }
     }
 
     &__row2 {
         position: absolute;
-        top: calc(478.44 * var(--u));
-        left: calc(279.74 * var(--u));
+        top: calc(211.73 * var(--u));
+        left: calc(280.24 * var(--u));
+        background-position: 0 calc(-56.19 * var(--u));
     }
 
     &__row3 {
         position: absolute;
-        top: calc(531.96 * var(--u));
-        left: calc(279.74 * var(--u));
+        top: calc(265.25 * var(--u));
+        left: calc(280.24 * var(--u));
+        background-position: 0 calc(-109.71 * var(--u));
     }
 
     &__row4 {
         position: absolute;
-        top: calc(576.91 * var(--u));
-        left: calc(282.82 * var(--u));
+        top: calc(314.93 * var(--u));
+        left: calc(283.32 * var(--u));
     }
 }
 
-/* CTA Pill: rect=[278.0, 625.8, 505.0, 671.8] (227 × 46px) */
+/* Wide CTA Pill: PDF rect=(150.00, rel=401.81, 633.00, 447.81) -> 483 × 46px */
 .s5-cta-btn {
     position: absolute;
-    top: calc(625.8 * var(--u));
-    left: calc(278 * var(--u));
-    width: calc(227 * var(--u));
+    top: calc(401.81 * var(--u));
+    left: calc(150 * var(--u));
+    width: calc(483 * var(--u));
     height: calc(46 * var(--u));
     border-radius: 9999px;
-    background: linear-gradient(90deg, #ef8326 0%, #ba4420 42%, #7d1a17 80%, #5e1113 100%);
+    background: linear-gradient(
+        90deg,
+        #ee8b3c 0%,
+        #e7711d 12%,
+        #d35a1d 21%,
+        #c1451d 31%,
+        #b3341d 40%,
+        #a7261d 50%,
+        #9a1f1b 60%,
+        #891816 69%,
+        #781211 79%,
+        #691011 88%,
+        #590f12 100%
+    );
     display: flex;
     align-items: center;
     justify-content: center;
     text-decoration: none;
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    box-shadow: 0 6px 18px rgba(120, 22, 18, 0.22);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
 
     span {
         font-family: var(--font-deck);
@@ -201,36 +159,19 @@
 
     &:hover {
         transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(140, 28, 24, 0.3);
+        filter: brightness(1.06);
+        box-shadow: 0 10px 24px rgba(120, 22, 18, 0.3);
     }
 }
 
-/* ==========================================================================
-   Right Column: 4-Reasons Slider / Carousel
-   ========================================================================== */
+/* ── Top-Right Featured Stage (Reason 01 + Arrows) ──────────────────────────── */
 .s5-slider {
     &__viewport {
         position: absolute;
-        top: calc(302.41 * var(--u));
-        left: calc(672.48 * var(--u));
-        width: calc(1400 * var(--u));
-        height: calc(368.91 * var(--u));
-        overflow: hidden;
-    }
-
-    &__track {
-        display: flex;
-        align-items: stretch;
-        gap: calc(23.31 * var(--u));
-        height: 100%;
-        transition: transform 0.55s var(--ease-luxury);
-        will-change: transform;
-    }
-
-    &__slide {
-        flex: 0 0 calc(646.79 * var(--u));
-        width: calc(646.79 * var(--u));
-        height: calc(368.91 * var(--u));
+        top: calc(110.16 * var(--u));
+        left: calc(648.18 * var(--u));
+        width: calc(675.14 * var(--u));
+        height: calc(379.88 * var(--u));
         overflow: hidden;
 
         picture,
@@ -239,28 +180,29 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: opacity 0.28s ease;
         }
     }
 
     &__num {
         position: absolute;
-        top: calc(702.63 * var(--u));
+        top: calc(505.21 * var(--u));
         left: calc(670.04 * var(--u));
         font-weight: 400;
-        font-size: calc(56.12 * var(--u));
-        line-height: 1;
+        font-size: calc(73.71 * var(--u));
+        line-height: 1.05;
         color: #a4231e;
         transition: opacity 0.25s ease;
     }
 
     &__desc {
         position: absolute;
-        top: calc(705.2 * var(--u));
+        top: calc(519.61 * var(--u));
         left: calc(750.11 * var(--u));
-        width: calc(590 * var(--u));
+        width: calc(575 * var(--u));
         margin: 0;
         font-weight: 600;
-        font-size: calc(17.2 * var(--u));
+        font-size: calc(16.71 * var(--u));
         line-height: calc(27.16 * var(--u));
         color: #a4231e;
         transition: opacity 0.25s ease;
@@ -268,7 +210,7 @@
 
     &__nav {
         position: absolute;
-        top: calc(803.59 * var(--u));
+        top: calc(652.02 * var(--u));
         left: calc(672.49 * var(--u));
         display: flex;
         align-items: center;
@@ -276,8 +218,8 @@
     }
 
     &__btn {
-        width: calc(36 * var(--u));
-        height: calc(36 * var(--u));
+        width: calc(35.94 * var(--u));
+        height: calc(35.94 * var(--u));
         padding: 0;
         background: transparent;
         border: none;
@@ -303,78 +245,91 @@
     }
 }
 
-/* ==========================================================================
-   Responsive Design — Mobile & Small Tablet (<= 768px)
-   ========================================================================== */
+/* ── Bottom 3 Reason Cards Grid (02, 03, 04) ────────────────────────────────── */
+.s5-cards {
+    position: absolute;
+    top: calc(745 * var(--u));
+    left: calc(124 * var(--u));
+    width: calc(1192 * var(--u));
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: calc(18 * var(--u));
+}
+
+.s5-card {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    outline: none;
+
+    &__media {
+        width: 100%;
+        height: calc(223 * var(--u));
+        overflow: hidden;
+
+        picture,
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.45s var(--ease-luxury);
+        }
+    }
+
+    &:hover .s5-card__img,
+    &:focus-visible .s5-card__img {
+        transform: scale(1.04);
+    }
+
+    &__body {
+        margin-top: calc(18 * var(--u));
+        display: flex;
+        align-items: flex-start;
+        gap: calc(14 * var(--u));
+    }
+
+    &__num {
+        font-weight: 400;
+        font-size: calc(73.71 * var(--u));
+        line-height: 0.94;
+        color: #a4231e;
+        flex-shrink: 0;
+        min-width: calc(82 * var(--u));
+    }
+
+    &__desc {
+        margin: calc(12 * var(--u)) 0 0;
+        font-weight: 600;
+        font-size: calc(16.71 * var(--u));
+        line-height: calc(27.16 * var(--u));
+        color: #a4231e;
+    }
+}
+
+/* ── Mobile & Small Tablet Responsive Layout (<= 768px) ─────────────────────── */
 @media (max-width: 768px) {
     .s5-reasons {
         --u: 1px;
         height: auto;
-        padding: 40px 20px 56px;
+        padding: 44px 16px 56px;
 
         &__container {
-            position: relative;
-            top: auto;
-            left: auto;
-            transform: none;
             width: 100%;
             max-width: 540px;
             height: auto;
             margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: 32px;
-        }
-    }
-
-    .s5-kpis {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 24px 16px;
-    }
-
-    .s5-kpi {
-        position: relative;
-        top: auto !important;
-        left: auto !important;
-
-        &__num {
-            font-size: 48px;
-        }
-
-        &__label {
-            font-size: 15px;
-            gap: 4px;
-            white-space: normal;
+            gap: 28px;
         }
     }
 
     .s5-left {
         display: flex;
         flex-direction: column;
-        gap: 24px;
-    }
-
-    .s5-minispecs {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
-        padding: 16px;
-        background: rgba(164, 35, 30, 0.05);
-        border-radius: 10px;
-    }
-
-    .s5-minispec {
-        position: relative;
-        top: auto !important;
-        left: auto !important;
-        font-size: 15px;
-        line-height: 1.35;
-        white-space: normal;
-
-        &--1 {
-            grid-column: 1 / -1;
-        }
+        gap: 20px;
     }
 
     .s5-headline {
@@ -386,15 +341,15 @@
             position: relative;
             top: auto;
             left: auto;
-            font-size: 148px;
-            line-height: 0.85;
+            font-size: 142px;
+            line-height: 0.86;
             flex-shrink: 0;
         }
 
         &__title {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 5px;
         }
 
         &__row1,
@@ -408,11 +363,15 @@
         }
 
         &__grad {
-            font-size: clamp(24px, 6.5vw, 32px);
+            font-size: clamp(23px, 6.2vw, 31px);
+            white-space: normal;
+            background-size: 100% 100%;
+            background-position: 0 0 !important;
         }
 
         &__small {
-            font-size: clamp(16px, 4.5vw, 20px);
+            font-size: clamp(16px, 4.4vw, 20px);
+            white-space: normal;
         }
     }
 
@@ -420,7 +379,8 @@
         position: relative;
         top: auto;
         left: auto;
-        width: 210px;
+        width: 100%;
+        max-width: 340px;
         height: 44px;
 
         span {
@@ -439,18 +399,8 @@
             left: auto;
             width: 100%;
             height: auto;
-            aspect-ratio: 647 / 369;
+            aspect-ratio: 16 / 9;
             border-radius: 8px;
-        }
-
-        &__track {
-            gap: 12px;
-        }
-
-        &__slide {
-            flex: 0 0 100%;
-            width: 100%;
-            height: 100%;
         }
 
         &__caption {
@@ -463,7 +413,8 @@
             position: relative;
             top: auto;
             left: auto;
-            font-size: 40px;
+            font-size: 46px;
+            line-height: 0.95;
             flex-shrink: 0;
         }
 
@@ -486,6 +437,39 @@
         &__btn {
             width: 38px;
             height: 38px;
+        }
+    }
+
+    .s5-cards {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 100%;
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .s5-card {
+        &__media {
+            height: auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 8px;
+        }
+
+        &__body {
+            margin-top: 12px;
+            gap: 12px;
+        }
+
+        &__num {
+            font-size: 42px;
+            min-width: 52px;
+        }
+
+        &__desc {
+            margin-top: 2px;
+            font-size: 15px;
+            line-height: 1.5;
         }
     }
 }

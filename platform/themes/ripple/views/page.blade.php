@@ -1,17 +1,9 @@
 @if ($page->template == 'landing-page')
     {!! Theme::partial('landing.section1') !!}
     {!! Theme::partial('landing.section2') !!}
-    {!! Theme::partial('landing.section3') !!}
     {!! Theme::partial('landing.section4') !!}
-    {!! Theme::partial('landing.lead-form', ['formId' => 'section-lead-form']) !!}
     {!! Theme::partial('landing.section5') !!}
-    {!! Theme::partial('landing.lead-form', ['formId' => 'section-lead-form-2']) !!}
-    {!! Theme::partial('landing.section6') !!}
-    {!! Theme::partial('landing.section7') !!}
-    {!! Theme::partial('landing.section8') !!}
-    {!! Theme::partial('landing.lead-form', ['formId' => 'section-lead-form-3']) !!}
     {!! Theme::partial('landing.section9') !!}
-    {!! Theme::partial('landing.section10') !!}
     {!! Theme::partial('landing.section11') !!}
     {!! Theme::partial('landing.section12') !!}
     {!! Theme::partial('landing.lead-form', ['formId' => 'section-lead-form-4']) !!}

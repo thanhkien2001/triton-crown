@@ -1,6 +1,6 @@
-<!-- Section 2: Tuyệt Tác Ngay Trung Tâm Hồ Bán Nguyệt — 2 Tòa Tháp A & B (design: PDF y 900–1800, 1440×900) -->
+<!-- SECTION 2: 2 TÒA THÁP HỒ BÁN NGUYỆT (Option 2: LANDING PAGE op2.pdf p1, y 900–1800, 1440×900) -->
 @php
-    // Helper đọc ảnh từ Theme Options, fallback về ảnh trong assets và làm sạch URL tương thích ngrok/local IP
+    // Helper đọc ảnh từ Theme Options, fallback về ảnh trong assets và làm sạch URL
     $resolveLdpImg = function (string $optionKey, string $fallbackAsset): string {
         $raw = theme_option($optionKey);
         if (!empty($raw) && $raw != '0' && $raw != 'null') {
@@ -24,69 +24,42 @@
         return $img;
     };
 
-    // Helper tách danh sách dòng theo ký tự '|'
-    $parsePipeLines = function (?string $raw, array $defaultRows): array {
-        $rows = [];
-        if (!empty($raw)) {
-            foreach (preg_split('/\r\n|\r|\n/', $raw) as $line) {
-                $trimmed = trim($line);
-                if ($trimmed !== '') {
-                    $rows[] = array_map('trim', explode('|', $trimmed));
-                }
-            }
-        }
-
-        return !empty($rows) ? $rows : $defaultRows;
-    };
-
-    // 1. Đọc hình ảnh 2 Tòa Tháp tách nền trong suốt (anh 1.psd -> WebP 1x & 2x) + họa tiết sóng từ Theme Options
+    // 1. Hình ảnh 2 tòa tháp (WebP 1x/2x + Mobile tùy chọn) & họa tiết sóng
     $s2Building1x     = $resolveLdpImg('ldp_s2_building_1x', 'themes/ripple/images/landing/sec2-building.webp');
     $s2Building2x     = $resolveLdpImg('ldp_s2_building_2x', 'themes/ripple/images/landing/sec2-building-2x.webp');
     $s2BuildingMobile = $resolveLdpImg('ldp_s2_building_mobile', '');
-    $s2Wave           = $resolveLdpImg('ldp_s2_wave_img', 'themes/ripple/images/landing/sec3-wave-pattern.png');
+    $s2WaveImg        = $resolveLdpImg('ldp_s2_wave_img', 'themes/ripple/images/landing/sec3-wave-pattern.png');
 
-    // 2. Đọc tiêu đề & CTA từ Theme Options
+    // 2. Tiêu đề & 2 nút CTA
     $s2Subtitle = theme_option('ldp_s2_subtitle') ?: 'Tuyệt tác ngay trung tâm';
     $s2Title    = theme_option('ldp_s2_title') ?: 'Hồ Bán Nguyệt';
-    $s2Hotline  = theme_option('ldp_s2_hotline') ?: (theme_option('ldp_hotline') ?: '0123456789');
-    $s2BtnText  = theme_option('ldp_s2_btn_text') ?: 'ĐĂNG KÝ TƯ VẤN';
-    $s2BtnLink  = theme_option('ldp_s2_btn_link') ?: '#section-lead-form';
+    $s2BtnText  = theme_option('ldp_s2_btn_text') ?: 'Nhận đặc quyền & báo giá';
+    $s2BtnLink  = theme_option('ldp_s2_btn_link') ?: '#section-lead-form-4';
+    $s2Hotline  = theme_option('ldp_s2_hotline') ?: (theme_option('ldp_hotline') ?: '028 5411 8888');
 
-    // 3. Đọc dữ liệu Tháp B (Cột trái)
-    $tbHeaderParts = array_map('trim', explode('|', theme_option('ldp_s2_tb_header') ?: 'THÁP B|/ TOWER B|-|CAO 18 TẦNG|/ 18 floors'));
-    $tbSigTitle    = theme_option('ldp_s2_tb_sig_title') ?: 'Dòng sản phẩm chủ đạo / Signature Collection:';
-    $tbSigCount    = theme_option('ldp_s2_tb_sig_count') ?: '142 căn / Units';
-    $tbSigItems    = $parsePipeLines(theme_option('ldp_s2_tb_sig_items'), [
-        ['1 PN / Bedroom',  '13 căn / Units', '64.46 - 66.36 m²'],
-        ['2 PN / Bedrooms', '45 căn / Units', '83.39 - 89.99 m²'],
-        ['3 PN / Bedrooms', '76 căn / Units', '134.49 - 222.92 m²'],
-        ['4 PN / Bedrooms', '8 căn / Units',  '225.66 m²'],
-    ]);
-    $tbTophouse = array_map('trim', explode('|', theme_option('ldp_s2_tb_tophouse') ?: 'Tophouses|5 căn / Units|215.70 - 385.92 m²'));
-    $tbShops    = array_map('trim', explode('|', theme_option('ldp_s2_tb_shops') ?: 'Sản phẩm TMDV / Shops:|8 Cửa hàng / Units'));
+    // 3. Nhãn ghim Tháp B / Tháp A & nội dung cột Tổng quan bên phải
+    $s2PinBLabel = theme_option('ldp_s2_pin_b_label') ?: 'THÁP B';
+    $s2PinALabel = theme_option('ldp_s2_pin_a_label') ?: 'THÁP A';
 
-    // 4. Đọc dữ liệu Tháp A (Cột phải)
-    $taHeaderParts = array_map('trim', explode('|', theme_option('ldp_s2_ta_header') ?: 'THÁP A|/ TOWER A|-|CAO 16 TẦNG|/ 16 floors'));
-    $taSigTitle    = theme_option('ldp_s2_ta_sig_title') ?: 'Dòng sản phẩm chủ đạo / Signature Collection:';
-    $taSigCount    = theme_option('ldp_s2_ta_sig_count') ?: '148 căn / Units';
-    $taSigItems    = $parsePipeLines(theme_option('ldp_s2_ta_sig_items'), [
-        ['1 PN / Bedroom',  '16 căn / Units', '59.15 - 67.65 m²'],
-        ['2 PN / Bedrooms', '82 căn / Units', '86.63 - 121.01 m²'],
-        ['3 PN / Bedrooms', '46 căn / Units', '120.96 - 168.51 m²'],
-        ['4 PN / Bedrooms', '4 căn / Units',  '168.55 - 290.41 m²'],
-    ]);
-    $taTophouse     = array_map('trim', explode('|', theme_option('ldp_s2_ta_tophouse') ?: 'Tophouses|2 căn / Units|249.57 - 361.17 m²'));
-    $taLimitedTitle = theme_option('ldp_s2_ta_limited_title') ?: 'Bộ sưu tập giới hạn / Limited Edition Collection';
-    $taLimitedRow   = array_map('trim', explode('|', theme_option('ldp_s2_ta_limited_row') ?: 'Shophouses|4 căn / Units|678.93 - 772.63 m²'));
-    $taShops        = array_map('trim', explode('|', theme_option('ldp_s2_ta_shops') ?: 'Sản phẩm TMDV / Shops:|17 Cửa hàng / Units'));
+    $s2OverviewEyebrow = theme_option('ldp_s2_overview_eyebrow') ?: 'Tổng quan dự án';
+    $s2OverviewTitle1  = theme_option('ldp_s2_overview_title_1') ?: 'TUYỆT TÁC NGAY TRUNG TÂM';
+    $s2OverviewTitle2  = theme_option('ldp_s2_overview_title_2') ?: 'HỒ BÁN NGUYỆT';
 
-    $s2Disclaimer   = theme_option('ldp_s2_disclaimer') ?: 'Hình phối cảnh tham khảo - Perspective for reference';
+    $s2TaSubtitle = theme_option('ldp_s2_ta_subtitle') ?: 'Tháp A · 16 tầng';
+    $s2TaTitle    = theme_option('ldp_s2_ta_title') ?: 'SKY YACHT - DU THUYỀN GIỮA TẦNG KHÔNG';
+    $s2TaDesc     = theme_option('ldp_s2_ta_desc') ?: 'Kiến trúc du thuyền độc bản giữa tầng không, ôm trọn sắc xanh hồ Bán Nguyệt.';
+
+    $s2TbSubtitle = theme_option('ldp_s2_tb_subtitle') ?: 'Tháp B · 18 tầng';
+    $s2TbTitle    = theme_option('ldp_s2_tb_title') ?: 'WAVE HORIZON - VŨ ĐIỆU CỦA SÓNG';
+    $s2TbDesc     = theme_option('ldp_s2_tb_desc') ?: 'Kính cong chạm trần đẳng cấp, mở rộng tầm nhìn panorama không giới hạn.';
+
+    $s2Disclaimer = theme_option('ldp_s2_disclaimer') ?: 'Hình phối cảnh tham khảo - Perspective for reference';
 @endphp
 
-<section class="s2-towers" id="section-towers">
-    {{-- Left & Right Wave Overlays (AI_Image.psd / xref=195) --}}
+<section class="s2-section" id="section-towers" aria-label="{{ $s2Subtitle }} {{ $s2Title }}">
+    {{-- Gợn sóng trang trí hai bên (đồng bộ mix-blend-mode: overlay & opacity: 0.15 như các section khác) --}}
     <img
-        src="{{ $s2Wave }}"
+        src="{{ $s2WaveImg }}"
         alt=""
         class="s2-wave s2-wave--left"
         aria-hidden="true"
@@ -94,7 +67,7 @@
         decoding="async"
     />
     <img
-        src="{{ $s2Wave }}"
+        src="{{ $s2WaveImg }}"
         alt=""
         class="s2-wave s2-wave--right"
         aria-hidden="true"
@@ -102,52 +75,18 @@
         decoding="async"
     />
 
-    {{-- Lớp Tòa Nhà Đôi & Đại Lộ Tách Nền (anh 1.psd — hiệu ứng trồi lên độc lập như Section 4) --}}
-    <div class="s2-building" aria-hidden="true">
-        <div class="s2-building__reveal js-reveal">
-            <picture>
-                @if (!empty($s2BuildingMobile))
-                    <source media="(max-width: 768px)" srcset="{{ $s2BuildingMobile }}" />
-                @endif
-                <source
-                    srcset="{{ $s2Building1x }} 1x, {{ $s2Building2x }} 2x"
-                    type="image/webp"
-                />
-                <img
-                    src="{{ $s2Building1x }}"
-                    alt="{{ $s2Subtitle }} {{ $s2Title }}"
-                    class="s2-building__img"
-                    width="1504"
-                    height="785"
-                    loading="lazy"
-                    decoding="async"
-                />
-            </picture>
-        </div>
-    </div>
-
-    {{-- 1440×900 Artboard Container --}}
     <div class="s2-container">
-        {{-- Center Headings (rel_y = 124.38 & 176.55) --}}
-        <header class="s2-headings js-reveal">
-            <h2 class="s2-subtitle">{{ $s2Subtitle }}</h2>
-            <h3 class="s2-title">{{ $s2Title }}</h3>
-        </header>
+        {{-- Center Headings (rel_y = 44.17..180.42) --}}
+        <div class="s2-headings js-reveal">
+            <p class="s2-subtitle"><span>{{ $s2Subtitle }}</span></p>
+            <h2 class="s2-title">
+                <span class="s2-title__glow" aria-hidden="true"></span>
+                <span class="s2-title__text">{{ $s2Title }}</span>
+            </h2>
+        </div>
 
-        {{-- Center Action CTA: 2 Luxury Pills (rel_y = 310.48, gap = 36px) --}}
-        <div class="s2-cta js-reveal" style="transition-delay: 0.12s;">
-            <a
-                href="tel:{{ preg_replace('/[^0-9+]/', '', $s2Hotline) }}"
-                class="s2-btn s2-btn--hotline"
-                aria-label="Hotline tư vấn: {{ $s2Hotline }}"
-            >
-                <svg class="s2-btn__icon" viewBox="0 0 19.4 19.4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="9.7" cy="9.7" r="9.7" fill="#ffffff"/>
-                    <path d="M13.5 12.15c-.48-.4-1.08-.85-1.62-.54-.38.22-.62.66-.96.62-.72-.1-1.56-.72-2.22-1.38-.66-.66-1.28-1.5-1.38-2.22-.04-.34.4-.58.62-.96.31-.54-.14-1.14-.54-1.62-.42-.5-.94-.92-1.52-.54-.68.44-1.14 1.24-1.02 2.1.18 1.34 1.16 2.86 2.38 4.08 1.22 1.22 2.74 2.2 4.08 2.38.86.12 1.66-.34 2.1-1.02.38-.58-.04-1.1-.54-1.52z" fill="#c84c1d"/>
-                </svg>
-                <span>{{ $s2Hotline }}</span>
-            </a>
-
+        {{-- Dual CTA Pills: Trái = Nhận đặc quyền & báo giá | Phải = 028 5411 8888 (rel_y = 203.39) --}}
+        <div class="s2-cta js-reveal" style="transition-delay: 0.1s;">
             <a
                 href="{{ $s2BtnLink }}"
                 class="s2-btn s2-btn--register"
@@ -156,117 +95,97 @@
             >
                 <span>{{ $s2BtnText }}</span>
             </a>
+
+            <a
+                href="tel:{{ preg_replace('/[^0-9+]/', '', $s2Hotline) }}"
+                class="s2-btn s2-btn--hotline"
+                aria-label="Hotline: {{ $s2Hotline }}"
+            >
+                <svg class="s2-btn__icon" viewBox="0 0 19.4 19.4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="9.7" cy="9.7" r="9.7" fill="#a4231e"/>
+                    <path d="M13.5 12.15c-.48-.4-1.08-.85-1.62-.54-.38.22-.62.66-.96.62-.72-.1-1.56-.72-2.22-1.38-.66-.66-1.28-1.5-1.38-2.22-.04-.34.4-.58.62-.96.31-.54-.14-1.14-.54-1.62-.42-.5-.94-.92-1.52-.54-.68.44-1.14 1.24-1.02 2.1.18 1.34 1.16 2.86 2.38 4.08 1.22 1.22 2.74 2.2 4.08 2.38.86.12 1.66-.34 2.1-1.02.38-.58-.04-1.1-.54-1.52z" fill="#ffffff"/>
+                </svg>
+                <span>{{ $s2Hotline }}</span>
+            </a>
         </div>
 
-        {{-- Left Column: Tháp B (left = 70.53px, top = 398.61px) --}}
-        <div class="s2-tower s2-tower--b js-reveal" style="transition-delay: 0.22s;">
-            <div class="s2-tower__header">
-                <strong class="s2-tower__bold">{{ $tbHeaderParts[0] ?? 'THÁP B' }}</strong>
-                <span class="s2-tower__light">{{ $tbHeaderParts[1] ?? '/ TOWER B' }}</span>
-                <span class="s2-tower__sep">{{ $tbHeaderParts[2] ?? '-' }}</span>
-                <strong class="s2-tower__bold">{{ $tbHeaderParts[3] ?? 'CAO 18 TẦNG' }}</strong>
-                <span class="s2-tower__light">{{ $tbHeaderParts[4] ?? '/ 18 floors' }}</span>
-            </div>
+        {{-- Right Overview Column (PDF x = 916.07..1299.05, rel_y = 322.73..582.41) --}}
+        <div class="s2-overview">
+            <p class="s2-overview__eyebrow">{{ $s2OverviewEyebrow }}</p>
+            <h3 class="s2-overview__heading">
+                <span>{{ $s2OverviewTitle1 }}</span>
+                <span>{{ $s2OverviewTitle2 }}</span>
+            </h3>
 
-            <div class="s2-tower__group">
-                <div class="s2-tower__bullet-title">
-                    <span class="s2-tower__dot">•</span>
-                    <span>{{ $tbSigTitle }}</span>
-                </div>
-                <div class="s2-tower__count">{{ $tbSigCount }}</div>
-                <ul class="s2-tower__table">
-                    @foreach ($tbSigItems as $row)
-                        <li class="s2-tower__row">
-                            <span class="s2-tower__col-type">{{ $row[0] ?? '' }}</span>
-                            <span class="s2-tower__pipe">|</span>
-                            <span class="s2-tower__col-unit">{{ $row[1] ?? '' }}</span>
-                            <span class="s2-tower__pipe">|</span>
-                            <span class="s2-tower__col-area">{{ $row[2] ?? '' }}</span>
-                        </li>
-                    @endforeach
-                </ul>
-            </div>
+            <div class="s2-overview__blocks">
+                <article class="s2-overview__block s2-overview__block--a">
+                    <p class="s2-overview__tower-meta">{{ $s2TaSubtitle }}</p>
+                    <h4 class="s2-overview__tower-title">{{ $s2TaTitle }}</h4>
+                    <p class="s2-overview__tower-desc">{{ $s2TaDesc }}</p>
+                </article>
 
-            <div class="s2-tower__inline-bullet s2-tower__inline-bullet--tophouse">
-                <span class="s2-tower__dot">•</span>
-                <div class="s2-tower__row s2-tower__row--inline">
-                    <span class="s2-tower__col-type">{{ $tbTophouse[0] ?? 'Tophouses' }}</span>
-                    <span class="s2-tower__pipe">|</span>
-                    <span class="s2-tower__col-unit">{{ $tbTophouse[1] ?? '' }}</span>
-                    <span class="s2-tower__pipe">|</span>
-                    <span class="s2-tower__col-area">{{ $tbTophouse[2] ?? '' }}</span>
-                </div>
-            </div>
-
-            <div class="s2-tower__inline-bullet s2-tower__inline-bullet--shops">
-                <span class="s2-tower__dot">•</span>
-                <span class="s2-tower__shops-text">{{ $tbShops[0] ?? 'Sản phẩm TMDV / Shops:' }} {{ $tbShops[1] ?? '' }}</span>
+                <article class="s2-overview__block s2-overview__block--b">
+                    <p class="s2-overview__tower-meta">{{ $s2TbSubtitle }}</p>
+                    <h4 class="s2-overview__tower-title">{{ $s2TbTitle }}</h4>
+                    <p class="s2-overview__tower-desc">{{ $s2TbDesc }}</p>
+                </article>
             </div>
         </div>
 
-        {{-- Right Column: Tháp A (left = 1106.72px, top = 398.61px) --}}
-        <div class="s2-tower s2-tower--a js-reveal" style="transition-delay: 0.3s;">
-            <div class="s2-tower__header">
-                <strong class="s2-tower__bold">{{ $taHeaderParts[0] ?? 'THÁP A' }}</strong>
-                <span class="s2-tower__light">{{ $taHeaderParts[1] ?? '/ TOWER A' }}</span>
-                <span class="s2-tower__sep">{{ $taHeaderParts[2] ?? '-' }}</span>
-                <strong class="s2-tower__bold">{{ $taHeaderParts[3] ?? 'CAO 16 TẦNG' }}</strong>
-                <span class="s2-tower__light">{{ $taHeaderParts[4] ?? '/ 16 floors' }}</span>
+        {{-- Twin Towers Cutout (PDF rect x=-272.43..1303.58, rel_y=230.36..900) + Tower Pin Badges --}}
+        <div class="s2-building">
+            <div class="s2-pin s2-pin--b s2-tower--b" aria-label="{{ $s2PinBLabel }}">
+                <span class="s2-pin__label">{{ $s2PinBLabel }}</span>
+                <span class="s2-pin__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 36 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="s2ChevGradB" x1="18" y1="2" x2="18" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+                                <stop offset="55%" stop-color="#fffce8" stop-opacity="0.82"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.98"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M2 2L18 19L34 2V11L18 28L2 11V2Z" fill="url(#s2ChevGradB)"/>
+                    </svg>
+                </span>
             </div>
 
-            <div class="s2-tower__group">
-                <div class="s2-tower__bullet-title">
-                    <span class="s2-tower__dot">•</span>
-                    <span>{{ $taSigTitle }}</span>
-                </div>
-                <div class="s2-tower__count">{{ $taSigCount }}</div>
-                <ul class="s2-tower__table">
-                    @foreach ($taSigItems as $row)
-                        <li class="s2-tower__row">
-                            <span class="s2-tower__col-type">{{ $row[0] ?? '' }}</span>
-                            <span class="s2-tower__pipe">|</span>
-                            <span class="s2-tower__col-unit">{{ $row[1] ?? '' }}</span>
-                            <span class="s2-tower__pipe">|</span>
-                            <span class="s2-tower__col-area">{{ $row[2] ?? '' }}</span>
-                        </li>
-                    @endforeach
-                </ul>
+            <div class="s2-pin s2-pin--a s2-tower--a" aria-label="{{ $s2PinALabel }}">
+                <span class="s2-pin__label">{{ $s2PinALabel }}</span>
+                <span class="s2-pin__chevron" aria-hidden="true">
+                    <svg viewBox="0 0 36 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="s2ChevGradA" x1="18" y1="2" x2="18" y2="28" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28"/>
+                                <stop offset="55%" stop-color="#fffce8" stop-opacity="0.82"/>
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.98"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M2 2L18 19L34 2V11L18 28L2 11V2Z" fill="url(#s2ChevGradA)"/>
+                    </svg>
+                </span>
             </div>
 
-            <div class="s2-tower__inline-bullet s2-tower__inline-bullet--tophouse">
-                <span class="s2-tower__dot">•</span>
-                <div class="s2-tower__row s2-tower__row--inline">
-                    <span class="s2-tower__col-type">{{ $taTophouse[0] ?? 'Tophouses' }}</span>
-                    <span class="s2-tower__pipe">|</span>
-                    <span class="s2-tower__col-unit">{{ $taTophouse[1] ?? '' }}</span>
-                    <span class="s2-tower__pipe">|</span>
-                    <span class="s2-tower__col-area">{{ $taTophouse[2] ?? '' }}</span>
-                </div>
-            </div>
-
-            <div class="s2-tower__group s2-tower__group--limited">
-                <div class="s2-tower__bullet-title">
-                    <span class="s2-tower__dot">•</span>
-                    <span>{{ $taLimitedTitle }}</span>
-                </div>
-                <ul class="s2-tower__table">
-                    <li class="s2-tower__row">
-                        <span class="s2-tower__col-type">{{ $taLimitedRow[0] ?? 'Shophouses' }}</span>
-                        <span class="s2-tower__pipe">|</span>
-                        <span class="s2-tower__col-unit">{{ $taLimitedRow[1] ?? '' }}</span>
-                        <span class="s2-tower__pipe">|</span>
-                        <span class="s2-tower__col-area">{{ $taLimitedRow[2] ?? '' }}</span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="s2-tower__inline-bullet s2-tower__inline-bullet--shops">
-                <span class="s2-tower__dot">•</span>
-                <span class="s2-tower__shops-text">{{ $taShops[0] ?? 'Sản phẩm TMDV / Shops:' }} {{ $taShops[1] ?? '' }}</span>
+            <div class="s2-building__reveal">
+                <picture>
+                    @if (!empty($s2BuildingMobile))
+                        <source media="(max-width: 768px)" srcset="{{ $s2BuildingMobile }}" />
+                    @endif
+                    <source srcset="{{ $s2Building1x }} 1x, {{ $s2Building2x }} 2x" type="image/webp" />
+                    <img
+                        src="{{ $s2Building1x }}"
+                        alt="{{ $s2OverviewTitle1 }} {{ $s2OverviewTitle2 }}"
+                        class="s2-building__img"
+                        width="1576"
+                        height="670"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </picture>
             </div>
         </div>
 
-        {{-- Bottom Disclaimer (rel_y = 871.39, left = 1084.59px) --}}
+        {{-- Disclaimer góc dưới trái (PDF x = 28.51, rel_y = 875.82) --}}
         <p class="s2-disclaimer">{{ $s2Disclaimer }}</p>
     </div>
 </section>

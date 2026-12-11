@@ -1,7 +1,7 @@
 /* ==========================================================================
    Section 11 — Đặc Quyền Tôn Vinh Vị Thế (Hơn 1.200m2 Tiện Ích 5* Resort Living)
-   Source: LANDING PAGE copy.pdf p1, y 10366.00–11266.00 (1440×900).
-   Dynamic background + unlimited thumbnail carousel managed via Theme Options.
+   Source: LANDING PAGE op2.pdf p1, y 5145.80–6045.85 (1440×900).
+   Dynamic background + rotating / unlimited thumbnail carousel managed via Theme Options.
    ========================================================================== */
 
 .s11-resort {
@@ -47,17 +47,17 @@
         object-position: center center;
     }
 
-    /* Top & Bottom Dark Gradient Overlays (PDF y 10363–10776 & y 11010–11273) */
+    /* Top & Bottom Dark Gradient Overlays (Option 2 PDF y 5145–5558 & y 5791–6046) */
     &__overlay-top {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
-        height: calc(360 * var(--u));
+        height: calc(413 * var(--u));
         background: linear-gradient(
             180deg,
-            rgba(10, 7, 5, 0.78) 0%,
-            rgba(10, 7, 5, 0.38) 52%,
+            rgba(10, 7, 5, 0.58) 0%,
+            rgba(10, 7, 5, 0.26) 46%,
             rgba(10, 7, 5, 0) 100%
         );
         z-index: 2;
@@ -69,12 +69,12 @@
         bottom: 0;
         left: 0;
         width: 100%;
-        height: calc(270 * var(--u));
+        height: calc(255 * var(--u));
         background: linear-gradient(
             180deg,
-            rgba(10, 7, 5, 0) 0%,
-            rgba(10, 7, 5, 0.56) 45%,
-            rgba(8, 5, 3, 0.88) 100%
+            rgba(8, 5, 3, 0) 0%,
+            rgba(8, 5, 3, 0.42) 52%,
+            rgba(8, 5, 3, 0.74) 100%
         );
         z-index: 2;
         pointer-events: none;
@@ -90,14 +90,14 @@
         color: #f5eee3;
     }
 
-    /* Top-Left Heading:
-       Line 1: rel_y = 63.50px, left = 124.51px, 37.35px Medium, #f5eee3
-       Line 2: rel_y = 112.90px, left = 124.51px, 37.35px Medium, #f5eee3 */
+    /* Top-Left Heading (Option 2 PDF):
+       Line 1: rel_y = 65.52px, left = 120.04px, 37.35px Medium, #f5eee3
+       Line 2: rel_y = 114.92px, left = 120.04px, 37.35px Medium, #f5eee3 */
     &__header {
         position: absolute;
-        top: calc(63.5 * var(--u));
-        left: calc(124.51 * var(--u));
-        max-width: calc(1180 * var(--u));
+        top: calc(65.5 * var(--u));
+        left: calc(120.04 * var(--u));
+        max-width: calc(1220 * var(--u));
     }
 
     &__title {
@@ -106,11 +106,11 @@
         display: flex;
         flex-direction: column;
         align-items: flex-start;
-        gap: calc(6 * var(--u));
+        gap: calc(3 * var(--u));
         font-family: var(--font-deck);
         font-weight: 500;
         font-size: calc(37.35 * var(--u));
-        line-height: 1.28;
+        line-height: 1.24;
         color: #f5eee3;
         text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     }
@@ -120,11 +120,11 @@
     }
 
     /* Bottom-Left Active Slide Title:
-       rel_y = 791.31px, left = 124.51px, 21.62px SemiBold, #f5eee3 */
+       rel_y = 793.33px, left = 120.04px, 21.62px SemiBold, #f5eee3 */
     &__caption-wrap {
         position: absolute;
-        top: calc(791.31 * var(--u));
-        left: calc(124.51 * var(--u));
+        top: calc(793.3 * var(--u));
+        left: calc(120.04 * var(--u));
         max-width: calc(535 * var(--u));
     }
 
@@ -140,16 +140,14 @@
         transition: opacity 0.25s ease;
     }
 
-    /* Bottom-Right Thumbnail Carousel Controls:
-       Prev button: left = 677.48px, top = 768.71px (36×36)
-       Thumb 1: left = 722.81px, top = 736.32px (177.8×100.72)
-       Thumb 2: left = 910.80px (gap = 10.2px)
-       Thumb 3: left = 1098.80px (gap = 10.2px)
-       Next button: left = 1288.57px, top = 768.71px (36×36) */
+    /* Bottom-Right Thumbnail Carousel Controls (aligned right edge 1320px matching 120px left):
+       Prev button: left = 673.20px (36×36)
+       Viewport: 3 * 177.8 + 2 * 10.2 = 553.8px
+       Next button: right edge = 1320.00px (36×36) */
     &__controls {
         position: absolute;
-        top: calc(736.32 * var(--u));
-        left: calc(677.48 * var(--u));
+        top: calc(737.3 * var(--u));
+        left: calc(673.2 * var(--u));
         display: flex;
         align-items: center;
         gap: calc(10.5 * var(--u));
@@ -197,6 +195,11 @@
         height: 100%;
         transition: transform 0.45s var(--ease-luxury);
         will-change: transform;
+
+        /* Option 2: When there are 4 slides, the 3 inactive slides fill the thumbnail strip */
+        &--ring .s11-resort__thumb.is-active {
+            display: none;
+        }
     }
 
     &__thumb {
@@ -206,11 +209,11 @@
         height: calc(100.72 * var(--u));
         padding: 0;
         background: #000;
-        border: 1.5px solid rgba(255, 255, 255, 0.65);
+        border: 1.5px solid rgba(255, 255, 255, 0.88);
         cursor: pointer;
         overflow: hidden;
         transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease;
-        opacity: 0.72;
+        opacity: 1;
 
         img {
             display: block;
@@ -221,7 +224,7 @@
         }
 
         &:hover {
-            opacity: 0.95;
+            opacity: 1;
             border-color: #ffffff;
 
             img {

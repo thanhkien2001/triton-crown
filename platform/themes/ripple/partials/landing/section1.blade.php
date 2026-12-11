@@ -1,4 +1,4 @@
-<!-- SECTION 1: HEADER & HERO BANNER (design: PDF y 0–900, 1440×900) -->
+<!-- SECTION 1: HEADER & HERO BANNER (Option 2: LANDING PAGE op2.pdf y 0–900, 1440×900) -->
 @php
     // Helper đọc ảnh từ Theme Options, fallback về ảnh trong assets và làm sạch URL tương thích ngrok/local IP
     $resolveLdpImg = function (string $optionKey, string $fallbackAsset): string {
@@ -24,7 +24,7 @@
         return $img;
     };
 
-    // 1. Đọc hình ảnh Section 1 đã nén tối ưu WebP (1x: 142 KiB, 2x: 393 KiB) từ Theme Options
+    // 1. Đọc hình ảnh Section 1 (WebP 1x: 1440×900, 2x Retina: 2880×1800, Mobile tùy chọn) từ Theme Options
     $heroBg1x       = $resolveLdpImg('ldp_s1_bg', 'themes/ripple/images/landing/sec1-hero-bg.webp');
     $heroBg2x       = $resolveLdpImg('ldp_s1_bg_2x', 'themes/ripple/images/landing/sec1-hero-bg-2x.webp');
     $heroBgMobile   = $resolveLdpImg('ldp_s1_bg_mobile', '');
@@ -40,8 +40,8 @@
             if (!empty($trimmed)) {
                 $parts = array_map('trim', explode('|', $trimmed));
                 $href = $parts[1] ?? '#';
-                if ($href === '#location') {
-                    $href = '#vi-tri';
+                if ($href === '#vi-tri') {
+                    $href = '#location';
                 }
                 $s1NavItems[] = [
                     'label' => $parts[0] ?? '',
@@ -53,45 +53,20 @@
     if (empty($s1NavItems)) {
         $s1NavItems = [
             ['label' => 'Tổng quan', 'href' => '#overview'],
-            ['label' => 'Vị trí',    'href' => '#vi-tri'],
+            ['label' => 'Vị trí',    'href' => '#location'],
             ['label' => 'Sản phẩm',  'href' => '#products'],
             ['label' => 'Tiện ích',  'href' => '#amenities'],
             ['label' => 'Thư viện',  'href' => '#gallery'],
         ];
     }
 
-    // 3. Đọc text tiêu đề & badge từ Theme Options
+    // 3. Đọc text tiêu đề, thông tin bàn giao & 2 nút CTA từ Theme Options
     $s1Subtitle1 = theme_option('ldp_s1_subtitle_1') ?: 'KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0';
     $s1Subtitle2 = theme_option('ldp_s1_subtitle_2') ?: 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE';
     $s1Badge     = theme_option('ldp_s1_badge') ?: 'BÀN GIAO 2028';
-
-    // 4. Đọc 5 thẻ thông số từ Theme Options (Định dạng: Tiền tố|Số|Hậu tố|Nhãn dưới)
-    $s1CardsRaw = theme_option('ldp_s1_cards');
-    $s1Cards = [];
-    $cardClasses = ['card-tower', 'card-units', 'card-area', 'card-shophouse', 'card-hybrid'];
-    if (!empty($s1CardsRaw)) {
-        foreach (preg_split('/\r\n|\r|\n/', $s1CardsRaw) as $line) {
-            $trimmed = trim($line);
-            if ($trimmed !== '') {
-                $parts = array_map('trim', explode('|', $trimmed));
-                $s1Cards[] = [
-                    'prefix' => $parts[0] ?? '',
-                    'number' => $parts[1] ?? '',
-                    'suffix' => $parts[2] ?? '',
-                    'label'  => $parts[3] ?? '',
-                ];
-            }
-        }
-    }
-    if (empty($s1Cards)) {
-        $s1Cards = [
-            ['prefix' => '',    'number' => '2',   'suffix' => 'Tháp',  'label' => '(16 tầng - 18 tầng)'],
-            ['prefix' => '',    'number' => '297', 'suffix' => '',      'label' => 'Căn Hộ Tinh Tuyển'],
-            ['prefix' => 'Hơn', 'number' => '1,2', 'suffix' => 'Hecta', 'label' => '(Tổng Diện Tích)'],
-            ['prefix' => '',    'number' => '28',  'suffix' => '',      'label' => 'Sản Phẩm TMDV'],
-            ['prefix' => '',    'number' => '04',  'suffix' => '',      'label' => 'Nhà ở Kết hợp TMDV'],
-        ];
-    }
+    $s1CtaText   = theme_option('ldp_s1_cta_text') ?: 'Nhận đặc quyền & báo giá';
+    $s1CtaLink   = theme_option('ldp_s1_cta_link') ?: '#section-lead-form-4';
+    $s1Hotline   = theme_option('ldp_s1_hotline') ?: (theme_option('ldp_hotline') ?: '028 5411 8888');
 @endphp
 
 <!-- Navigation Bar (PDF y = 0..64) -->
@@ -131,9 +106,9 @@
     <div class="ldp-scroll-progress" id="ldp-scroll-progress" aria-hidden="true"></div>
 </header>
 
-<!-- Hero Banner (PDF y = 0..900, 1440×900) -->
+<!-- Hero Banner (PDF Option 2: y = 0..900, 1440×900) -->
 <section class="s1-hero" id="overview">
-    {{-- Optimized WebP Hero Background (1x & 2x Retina) --}}
+    {{-- Optimized WebP Hero Background (1x & 2x Retina + Optional Mobile) --}}
     <div class="s1-hero__bg">
         <picture>
             @if (!empty($heroBgMobile))
@@ -152,15 +127,15 @@
         </picture>
     </div>
 
-    {{-- Subtle Bottom Legibility Overlay matching PDF artboard --}}
+    {{-- Subtle Bottom Edge Legibility Shading (PDF y = 626..900) --}}
     <div class="s1-hero__overlay" aria-hidden="true"></div>
 
     {{-- 1440×900 Artboard Container --}}
     <div class="s1-hero__container">
-        {{-- Center Brand & Headlines --}}
+        {{-- Center Brand, Headlines & Dual CTA Pills --}}
         <div class="s1-hero__content">
-            {{-- Brand Emblem (67.62×111.12 at y=97.75) & Brand Title SVG (262×70 at y=200) --}}
-            <div class="s1-hero__brand js-reveal" style="transition-delay: 0.12s;">
+            {{-- Brand Emblem (67.62×111.12 at y=97.76) & Brand Title SVG (244×65 at y=200) --}}
+            <div class="s1-hero__brand js-reveal" style="transition-delay: 0.1s;">
                 <img
                     src="{{ $heroEmblem }}"
                     alt="Triton Crown Emblem"
@@ -173,46 +148,50 @@
                     src="{{ $heroBrandTitle }}"
                     alt="Triton Crown Phú Mỹ Hưng"
                     class="s1-hero__title-svg"
-                    width="262"
-                    height="70"
+                    width="244"
+                    height="65"
                     decoding="async"
                 />
             </div>
 
-            {{-- Subtitle 1: KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0 (28.5px CDA Independence Deck Medium, y=268.16) --}}
-            <h2 class="s1-hero__subtitle-1 js-reveal" style="transition-delay: 0.24s;">
-                {{ $s1Subtitle1 }}
-            </h2>
-
-            {{-- Subtitle 2: TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE (28.5px CDA Independence Deck Medium, y=310.06) --}}
-            <h1 class="s1-hero__subtitle-2 js-reveal" style="transition-delay: 0.36s;">
-                {{ $s1Subtitle2 }}
+            {{-- Line 1: KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0 (41.26px Medium, y=259.49) --}}
+            <h1 class="s1-hero__subtitle-1 js-reveal" style="transition-delay: 0.22s;">
+                <span>{{ $s1Subtitle1 }}</span>
             </h1>
 
-            {{-- Handover Badge: BÀN GIAO 2028 (227×40 pill at y=363, text 23.59px Medium) --}}
-            <div class="s1-hero__badge js-reveal" style="transition-delay: 0.48s;">
-                <span>{{ $s1Badge }}</span>
-            </div>
-        </div>
+            {{-- Line 2: TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE (25.68px Regular, y=317.50) --}}
+            <p class="s1-hero__subtitle-2 js-reveal" style="transition-delay: 0.34s;">
+                {{ $s1Subtitle2 }}
+            </p>
 
-        {{-- 5 Glass Statistic Cards (y = 744.63..851.76, x = 140.11..1303.34) --}}
-        <div class="hero-cards-wrapper js-reveal" style="transition-delay: 0.6s;">
-            @foreach ($s1Cards as $index => $card)
-                <div class="stat-card {{ $cardClasses[$index] ?? 'card-units' }}">
-                    <div class="card-metric">
-                        @if (!empty($card['prefix']))
-                            <span class="metric-text">{{ $card['prefix'] }}</span>
-                        @endif
-                        @if (!empty($card['number']))
-                            <span class="metric-number">{{ $card['number'] }}</span>
-                        @endif
-                        @if (!empty($card['suffix']))
-                            <span class="metric-text">{{ $card['suffix'] }}</span>
-                        @endif
-                    </div>
-                    <div class="card-label">{{ $card['label'] }}</div>
-                </div>
-            @endforeach
+            {{-- Line 3: BÀN GIAO 2028 (25.55px SemiBold plain text, y=356.79) --}}
+            <p class="s1-hero__badge js-reveal" style="transition-delay: 0.44s;">
+                <span>{{ $s1Badge }}</span>
+            </p>
+
+            {{-- Dual Horizontal CTA Pills (y=418.45, h=39.13) --}}
+            <div class="s1-hero__cta js-reveal" style="transition-delay: 0.54s;">
+                <a
+                    href="{{ $s1CtaLink }}"
+                    class="s1-hero__btn s1-hero__btn--register"
+                    data-open-quote-popup="true"
+                    aria-label="{{ $s1CtaText }}"
+                >
+                    <span>{{ $s1CtaText }}</span>
+                </a>
+
+                <a
+                    href="tel:{{ preg_replace('/[^0-9+]/', '', $s1Hotline) }}"
+                    class="s1-hero__btn s1-hero__btn--hotline"
+                    aria-label="Hotline tư vấn: {{ $s1Hotline }}"
+                >
+                    <svg class="s1-hero__btn-icon" viewBox="0 0 19.4 19.4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <circle cx="9.7" cy="9.7" r="9.7" fill="#a4231e"/>
+                        <path d="M13.5 12.15c-.48-.4-1.08-.85-1.62-.54-.38.22-.62.66-.96.62-.72-.1-1.56-.72-2.22-1.38-.66-.66-1.28-1.5-1.38-2.22-.04-.34.4-.58.62-.96.31-.54-.14-1.14-.54-1.62-.42-.5-.94-.92-1.52-.54-.68.44-1.14 1.24-1.02 2.1.18 1.34 1.16 2.86 2.38 4.08 1.22 1.22 2.74 2.2 4.08 2.38.86.12 1.66-.34 2.1-1.02.38-.58-.04-1.1-.54-1.52z" fill="#ffffff"/>
+                    </svg>
+                    <span>{{ $s1Hotline }}</span>
+                </a>
+            </div>
         </div>
     </div>
 </section>

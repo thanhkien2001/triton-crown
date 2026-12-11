@@ -1,37 +1,29 @@
-/* ==========================================================================
-   Section 2 — Tuyệt Tác Ngay Trung Tâm Hồ Bán Nguyệt (2 Tòa Tháp A & B)
-   Source: LANDING PAGE copy.pdf p1, y 900–1800 (1440×900) & anh 1.psd.
-   - Pure CSS golden-to-cream vertical sky gradient
-   - Separated foreground building & street layer (anh 1.psd / xref=505) with reveal animation
-   - Dual left/right wave overlays (xref=195) anchored to section edges
-   ========================================================================== */
-
-.s2-towers {
-    --u: calc(100vw / 1440);
-    /* Tỷ lệ trung gian (1.167px ở màn 1920px — đúng bằng 1/2 mức phóng giữa 1440px và 1920px) */
-    --ut: min(1.167px, calc(100vw / 1440));
+/* ============================================================
+   Section 2: 2 Tòa Tháp Hồ Bán Nguyệt (Option 2)
+   Source: LANDING PAGE op2.pdf p1, y = 900–1800 (rel_y = 0..900, 1440×900)
+   --u = min(1px, calc(100vw / 1440)) on desktop, 1px on mobile.
+   ============================================================ */
+.s2-section {
+    --u: min(1px, calc(100vw / 1440));
     position: relative;
     width: 100%;
-    height: calc(865 * var(--u));
+    height: calc(900 * var(--u));
     overflow: hidden;
-    /* Exact vertical golden-to-cream gradient sampled from PDF y 900–1800 */
     background: linear-gradient(
         180deg,
-        #deab5a 0%,
-        #e0b163 6%,
-        #e2b770 11%,
-        #e6c286 20%,
-        #e9ca97 29%,
-        #ecd2a7 38%,
-        #efd9b5 47%,
-        #f1e1c4 56%,
-        #f5ebd9 67%,
-        #f6efe2 78%,
+        #deab59 0%,
+        #e0b063 6%,
+        #e3b975 15%,
+        #e8ca97 30%,
+        #eed9b4 45%,
+        #efddbc 56%,
+        #f5eddf 78%,
         #f6efe2 100%
     );
+    font-family: var(--font-deck);
 }
 
-/* Left & Right Wave Overlays (xref=195 in PDF y 900–1800) */
+// ── Decorative Fluted Waves (Left & Right — giống Section 3/4/7/Lead Form) ───────
 .s2-wave {
     position: absolute;
     object-fit: fill;
@@ -40,8 +32,8 @@
     pointer-events: none;
     user-select: none;
     z-index: 1;
+    will-change: transform;
 
-    /* Left wave: rect=[-197.61, -83.32, 399.51, 647.39] -> w=597.12, h=730.72 */
     &--left {
         top: calc(-83.32 * var(--u));
         left: calc(-197.61 * var(--u));
@@ -49,9 +41,8 @@
         height: calc(730.72 * var(--u));
     }
 
-    /* Right wave: rect=[1051.37, 175.79, 1620.25, 871.95] -> right=-180.25, w=568.88, h=696.16 */
     &--right {
-        top: calc(175.79 * var(--u));
+        top: calc(175.8 * var(--u));
         right: calc(-180.25 * var(--u));
         width: calc(568.88 * var(--u));
         height: calc(696.16 * var(--u));
@@ -59,369 +50,451 @@
     }
 }
 
-/* ==========================================================================
-   Separated Foreground Building & Street Layer (anh 1.psd / xref=505 + smask=504)
-   PDF rect = [-34.91, 1021.40, 1468.64, 1806.03] -> rel_y = [121.40, 906.03]
-   Width = 1503.54px, Height = 784.63px
-   ========================================================================== */
-.s2-building {
-    position: absolute;
-    bottom: calc(-6.03 * var(--u));
-    left: 50%;
-    width: calc(1503.54 * var(--u));
-    height: calc(784.63 * var(--u));
-    transform: translateX(calc(-50% - 13.13 * var(--u)));
-    pointer-events: none;
-    z-index: 2;
-
-    &__reveal {
-        width: 100%;
-        height: 100%;
-        will-change: transform, opacity;
-
-        &.js-reveal {
-            opacity: 0;
-            transform: translateY(46px) scale(0.985);
-            transition:
-                opacity 1.2s var(--ease-luxury),
-                transform 1.25s var(--ease-luxury);
-
-            &.is-revealed {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-    }
-
-    picture,
-    &__img {
-        display: block;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center bottom;
-    }
-}
-
-/* ==========================================================================
-   1440×900 Design Container
-   ========================================================================== */
+// ── 1440×900 Artboard Container ────────────────────────────────────────────────
 .s2-container {
     position: relative;
     width: calc(1440 * var(--u));
     height: 100%;
     margin: 0 auto;
-    z-index: 3;
-    font-family: var(--font-deck);
+    z-index: 2;
 }
 
-/* ==========================================================================
-   Top Center Headings
-   - Subtitle: "Tuyệt tác ngay trung tâm" (40px Medium, capped at 1440px scale)
-   - Title: "Hồ Bán Nguyệt" (72px Regular, capped at 1440px scale)
-   ========================================================================== */
+// ── Center Headings (rel_y = 44.17..180.42) ────────────────────────────────────
 .s2-headings {
-    position: absolute;
-    top: calc(76 * var(--u));
-    left: 0;
-    width: 100%;
+    position: relative;
+    padding-top: calc(44.17 * var(--u));
     text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    pointer-events: none;
+    z-index: 4;
 }
 
 .s2-subtitle {
-    display: inline-block;
-    font-family: var(--font-deck);
-    font-weight: 500;
-    /* Ở 1920px: 43.53 * 1.167 = 50.8px (đúng trung điểm giữa 61.6px và 40px) */
-    font-size: calc(43.53 * var(--ut));
-    line-height: 1.32;
-    letter-spacing: 0;
-    padding: 0.22em 0.1em 0.14em;
-    margin: -0.22em 0 -0.14em;
-    background-image: linear-gradient(180deg, #972218 0%, #b83616 38%, #cd4712 68%, #df6116 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(calc(1.5 * var(--ut)) calc(1.5 * var(--ut)) 0 rgba(239, 219, 180, 0.85));
+    margin: 0;
+    line-height: 1.24;
+
+    span {
+        display: inline-block;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(40.13 * var(--u));
+        line-height: 1.24;
+        letter-spacing: 0;
+        padding: 0.08em 0.06em;
+        margin: -0.08em 0;
+        background-image: linear-gradient(
+            180deg,
+            #8f1c16 0%,
+            #a2221d 22%,
+            #b5361d 38%,
+            #c64a1d 52%,
+            #d9601d 64%,
+            #e56e1d 72%,
+            #ee7f22 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+        filter: drop-shadow(0 0 calc(0.6 * var(--u)) rgba(108, 28, 20, 0.25));
+    }
 }
 
 .s2-title {
-    display: inline-block;
+    position: relative;
+    margin: calc(-4.5 * var(--u)) 0 0;
     font-family: var(--font-deck);
+    font-size: calc(71.72 * var(--u));
     font-weight: 400;
-    /* Ở 1920px: 78.0 * 1.167 = 91.0px (đúng trung điểm giữa 110px và 72px) */
-    font-size: calc(78 * var(--ut));
-    line-height: 1.32;
-    letter-spacing: 0;
-    padding: 0.22em 0.1em 0.14em;
-    margin: calc(-8 * var(--ut) - 0.22em) 0 -0.14em;
-    background-image: linear-gradient(180deg, #972218 0%, #b83616 38%, #cd4712 68%, #df6116 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    filter: drop-shadow(calc(2 * var(--ut)) calc(2 * var(--ut)) 0 rgba(239, 219, 180, 0.85));
+    line-height: 1.24;
+    display: inline-block;
+
+    &__glow {
+        position: absolute;
+        left: 50%;
+        top: 1.055em;
+        transform: translate(-50%, -50%);
+        width: 8.4em;
+        height: 0.48em;
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-image:
+            radial-gradient(
+                ellipse closest-side at 50% 50%,
+                rgba(255, 255, 254, 0.99) 0%,
+                rgba(255, 250, 224, 0.86) 35%,
+                rgba(255, 234, 145, 0.3) 70%,
+                rgba(255, 228, 128, 0) 100%
+            ),
+            radial-gradient(
+                ellipse closest-side at 50% 50%,
+                rgba(255, 248, 208, 0.9) 0%,
+                rgba(255, 232, 134, 0.62) 38%,
+                rgba(255, 220, 100, 0.2) 72%,
+                rgba(255, 218, 92, 0) 100%
+            ),
+            radial-gradient(
+                ellipse closest-side at 50% 50%,
+                rgba(255, 228, 118, 0.78) 0%,
+                rgba(255, 222, 102, 0.44) 35%,
+                rgba(248, 208, 90, 0.14) 70%,
+                rgba(246, 204, 88, 0) 100%
+            );
+        background-size:
+            18.6% 13.5%,
+            58% 21%,
+            100% 100%;
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    &__text {
+        position: relative;
+        z-index: 1;
+        display: inline-block;
+        vertical-align: top;
+        font-family: var(--font-deck);
+        font-weight: 400;
+        font-size: 1em;
+        line-height: 1.24;
+        letter-spacing: 0;
+        padding: 0.08em 0.06em 0.1em;
+        margin: -0.08em 0 -0.1em;
+        background-image: linear-gradient(
+            180deg,
+            #9d201a 0%,
+            #a5241d 21%,
+            #ae2f1d 34%,
+            #bc3e1d 46%,
+            #cd531d 59%,
+            #df6d20 71%,
+            #e87a24 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
 }
 
-/* ==========================================================================
-   Center Action CTA: Two Distinct Luxury Pills
-   ========================================================================== */
+// ── Dual CTA Pills (PDF rel_y = 203.39, h = 39.13px, gap = 24.87px) ──────────
 .s2-cta {
     position: absolute;
-    top: calc(76 * var(--u) + 148 * var(--ut));
-    left: 50%;
-    transform: translateX(-50%);
+    top: calc(203.39 * var(--u));
+    left: 0;
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: calc(34 * var(--ut));
+    justify-content: center;
+    gap: calc(24.87 * var(--u));
     z-index: 5;
-
-    &.js-reveal {
-        transform: translate(-50%, 24px);
-
-        &.is-revealed {
-            transform: translate(-50%, 0);
-        }
-    }
 }
 
 .s2-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    height: calc(33.2 * var(--ut));
+    height: calc(39.13 * var(--u));
     border-radius: 9999px;
-    text-decoration: none !important;
+    text-decoration: none;
+    white-space: nowrap;
     font-family: var(--font-deck);
     font-weight: 500;
-    font-size: calc(20.6 * var(--ut));
     line-height: 1;
-    cursor: pointer;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    transition: transform 0.28s var(--ease-luxury), box-shadow 0.28s ease, filter 0.28s ease, background-color 0.28s ease;
 
-    &:hover {
-        transform: translateY(-2px);
-    }
-
-    &--hotline {
-        width: calc(207 * var(--ut));
-        gap: calc(10.5 * var(--ut));
-        padding: 0 calc(15.5 * var(--ut));
-        background: linear-gradient(180deg, #b3351c 0%, #ca4f1d 52%, #e46d1e 100%);
-        color: #ffffff !important;
-        box-shadow: 0 3px 10px rgba(173, 50, 25, 0.25);
+    &--register {
+        width: calc(291 * var(--u));
+        background: linear-gradient(180deg, #b3341d 0%, #ca4f1d 50%, #e56f1d 100%);
+        color: #ffffff;
+        font-size: calc(20.64 * var(--u));
+        box-shadow: 0 6px 18px rgba(164, 52, 24, 0.25);
+        padding: 0 calc(20 * var(--u));
 
         &:hover {
-            box-shadow: 0 6px 16px rgba(173, 50, 25, 0.35);
+            transform: translateY(-2px);
+            filter: brightness(1.06);
+            box-shadow: 0 10px 24px rgba(164, 52, 24, 0.34);
         }
     }
 
-    &--register {
-        width: calc(288 * var(--ut));
-        padding: 0 calc(19 * var(--ut));
-        background-color: #ffffff;
-        color: #a4231e !important;
-        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    &--hotline {
+        width: calc(213.16 * var(--u));
+        background-color: rgba(255, 255, 255, 0.72);
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
+        color: #a4231e;
+        font-size: calc(21.2 * var(--u));
+        gap: calc(9.5 * var(--u));
+        box-shadow: 0 4px 16px rgba(120, 48, 16, 0.08);
+        padding: 0 calc(18 * var(--u));
 
         &:hover {
-            background-color: #fffaf3;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+            transform: translateY(-2px);
+            background-color: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 8px 22px rgba(120, 48, 16, 0.16);
         }
     }
 
     &__icon {
-        width: calc(19 * var(--ut));
-        height: calc(19 * var(--ut));
+        width: calc(19.39 * var(--u));
+        height: calc(19.39 * var(--u));
         flex-shrink: 0;
         display: block;
     }
 }
 
-/* ==========================================================================
-   Two Tower Data Columns (Tháp B on Left, Tháp A on Right)
-   Exact PDF coordinates:
-   - Tháp B: left = 70.53px, top = 398.61px
-   - Tháp A: left = 1106.72px, top = 398.61px
-   - Dual layer effect in PDF: #a42322 text with 1px #efdbb4 highlight shadow
-   ========================================================================== */
-.s2-tower {
+// ── Right Overview Column (Giảm 1 nửa phần vừa tăng, khớp màu gradient PDF) ───
+.s2-overview {
     position: absolute;
-    top: calc(348 * var(--u));
-    width: calc(275 * var(--u));
-    font-family: var(--font-deck);
-    color: #a42322;
-    text-shadow: 0 1px 0 rgba(239, 219, 180, 0.85);
-    z-index: 5;
+    top: calc(310 * var(--u));
+    left: calc(906 * var(--u));
+    width: calc(445 * var(--u));
+    z-index: 4;
+    text-align: left;
+
+    &__eyebrow {
+        margin: 0;
+        font-family: var(--font-deck);
+        font-weight: 600;
+        font-size: calc(16.9 * var(--u));
+        line-height: 1.25;
+        letter-spacing: 0;
+        color: #a42322;
+        text-shadow: 0 0 calc(9 * var(--u)) rgba(242, 224, 188, 0.9);
+    }
+
+    &__heading {
+        margin: calc(3.5 * var(--u)) 0 0;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(30.3 * var(--u));
+        line-height: 1.24;
+        letter-spacing: 0;
+        text-transform: uppercase;
+
+        span {
+            display: block;
+            width: fit-content;
+            padding: 0.06em 0.04em;
+            margin: -0.06em 0;
+            background-image: linear-gradient(
+                180deg,
+                #ac2d1d 0%,
+                #ac2d1d 21%,
+                #b93b1d 34%,
+                #cb501d 47%,
+                #df681d 60%,
+                #ee7a1d 72%,
+                #f08222 100%
+            );
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+    }
+
+    &__blocks {
+        margin-top: calc(18.5 * var(--u));
+        display: flex;
+        flex-direction: column;
+        gap: calc(22 * var(--u));
+    }
+
+    &__block {
+        margin: 0;
+    }
+
+    &__tower-meta {
+        margin: 0;
+        font-family: var(--font-deck);
+        font-weight: 600;
+        font-size: calc(17.4 * var(--u));
+        line-height: 1.42;
+        letter-spacing: 0;
+        color: #a42322;
+        text-shadow: 0 0 calc(7 * var(--u)) rgba(242, 224, 188, 0.88);
+    }
+
+    &__tower-title {
+        margin: 0;
+        font-family: var(--font-deck);
+        font-weight: 600;
+        font-size: calc(17.9 * var(--u));
+        line-height: 1.42;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        color: #a42322;
+        text-shadow: 0 0 calc(7 * var(--u)) rgba(242, 224, 188, 0.88);
+    }
+
+    &__tower-desc {
+        margin: calc(2 * var(--u)) 0 0;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(14.1 * var(--u));
+        line-height: 1.42;
+        letter-spacing: 0;
+        color: #a42322;
+        text-shadow:
+            0 0 calc(9 * var(--u)) rgba(242, 224, 188, 0.92),
+            0 1px calc(4 * var(--u)) rgba(246, 239, 226, 0.82);
+    }
+}
+
+// ── Building Cutout & Floating Tower Pins (THÁP B, THÁP A) ─────────────────────
+// PDF Building rect: (-272.43, rel_y = 230.36, x1 = 1303.58, rel_y1 = 900.00) -> 1576.01 × 669.64
+.s2-building {
+    position: absolute;
+    left: calc(-272.43 * var(--u));
+    top: calc(230.36 * var(--u));
+    width: calc(1576.01 * var(--u));
+    height: calc(669.64 * var(--u));
+    z-index: 2;
+    pointer-events: none;
+    overflow: visible;
+
+    &__reveal,
+    picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__reveal {
+        will-change: transform, opacity;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: left bottom;
+    }
+}
+
+.s2-pin {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: calc(130 * var(--u));
+    margin-left: calc(-65 * var(--u));
+    z-index: 4;
+    pointer-events: none;
 
     &--b {
-        left: calc(70.53 * var(--u));
+        left: 34.1248%;
+        top: calc(-13.43 * var(--u));
     }
 
     &--a {
-        left: calc(1106.72 * var(--u));
+        left: 64.0453%;
+        top: calc(46.17 * var(--u));
     }
 
-    /* Header: "THÁP B / TOWER B - CAO 18 TẦNG / 18 floors" (14.31px SemiBold + 11.97px Regular) */
-    &__header {
-        display: flex;
-        align-items: baseline;
-        flex-wrap: nowrap;
-        white-space: nowrap;
-        margin-bottom: calc(6.5 * var(--u));
-        padding-left: calc(1.9 * var(--u));
-    }
-
-    &__bold {
-        font-weight: 600;
-        font-size: calc(14.31 * var(--u));
-        line-height: 1.25;
-    }
-
-    &__light {
-        font-weight: 400;
-        font-size: calc(11.97 * var(--u));
-        line-height: 1.25;
-        margin-left: calc(3 * var(--u));
-    }
-
-    &__sep {
-        font-weight: 400;
-        font-size: calc(14.31 * var(--u));
-        line-height: 1.25;
-        margin: 0 calc(4 * var(--u));
-    }
-
-    &__group {
-        margin-bottom: calc(6 * var(--u));
-
-        &--limited {
-            margin-top: calc(5 * var(--u));
-
-            .s2-tower__table {
-                margin-top: calc(2 * var(--u));
-            }
-        }
-    }
-
-    &__bullet-title {
-        display: flex;
-        align-items: baseline;
-        font-weight: 500;
-        font-size: calc(10.64 * var(--u));
-        line-height: calc(15.03 * var(--u));
-        white-space: nowrap;
-    }
-
-    &__dot {
+    &__label {
         display: inline-block;
-        width: calc(18 * var(--u));
-        flex-shrink: 0;
-        font-size: calc(10.64 * var(--u));
-        color: #a42322;
-    }
-
-    &__count {
-        padding-left: calc(18 * var(--u));
+        font-family: var(--font-deck);
         font-weight: 500;
-        font-size: calc(10.64 * var(--u));
-        line-height: calc(15.03 * var(--u));
-        margin-bottom: calc(4 * var(--u));
-    }
-
-    &__table {
-        list-style: none;
-        margin: 0;
-        padding: 0 0 0 calc(19.18 * var(--u));
-        display: flex;
-        flex-direction: column;
-    }
-
-    &__row {
-        display: grid;
-        grid-template-columns: calc(74 * var(--u)) calc(10 * var(--u)) calc(62 * var(--u)) calc(10 * var(--u)) 1fr;
-        align-items: baseline;
-        font-weight: 400;
-        font-size: calc(10.64 * var(--u));
-        line-height: calc(15.03 * var(--u));
+        font-size: calc(27.61 * var(--u));
+        line-height: 1.24;
+        letter-spacing: 0;
+        text-transform: uppercase;
         white-space: nowrap;
-
-        &--inline {
-            flex: 1;
-        }
+        padding: 0.06em 0.04em;
+        margin: -0.06em 0;
+        background-image: linear-gradient(
+            180deg,
+            #ac2d1d 0%,
+            #ac2d1d 21%,
+            #b93b1d 34%,
+            #cb501d 47%,
+            #de661d 60%,
+            #ec771d 72%,
+            #f08222 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
     }
 
-    &__pipe {
-        text-align: center;
-        opacity: 0.85;
-    }
+    &__chevron {
+        position: relative;
+        display: block;
+        width: calc(32 * var(--u));
+        height: calc(28 * var(--u));
+        margin-top: calc(9 * var(--u));
 
-    &__inline-bullet {
-        display: flex;
-        align-items: baseline;
-        font-weight: 400;
-        font-size: calc(10.64 * var(--u));
-        line-height: calc(15.03 * var(--u));
-        white-space: nowrap;
-
-        &--tophouse {
-            margin-top: calc(6 * var(--u));
-            margin-bottom: calc(3 * var(--u));
+        &::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: calc(2 * var(--u));
+            transform: translateX(-50%);
+            width: calc(28 * var(--u));
+            height: calc(18 * var(--u));
+            background: radial-gradient(
+                circle at 50% 60%,
+                rgba(255, 255, 240, 0.82) 0%,
+                rgba(255, 248, 210, 0) 72%
+            );
+            filter: blur(calc(2.5 * var(--u)));
+            pointer-events: none;
         }
 
-        &--shops {
-            margin-top: calc(3 * var(--u));
+        svg {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 100%;
+            height: 100%;
         }
     }
 }
 
-/* ==========================================================================
-   Bottom Disclaimer (rel_y = 871.39, left = 1084.59px, 10.29px Regular #ffffff)
-   ========================================================================== */
+// ── Bottom-Left Disclaimer (PDF x = 28.51, rel_y = 875.82) ─────────────────────
 .s2-disclaimer {
     position: absolute;
-    bottom: calc(15 * var(--u));
-    left: calc(1084.59 * var(--u));
+    left: calc(28.51 * var(--u));
+    top: calc(875.82 * var(--u));
     margin: 0;
     font-family: var(--font-deck);
     font-weight: 400;
-    font-size: calc(10.29 * var(--u));
+    font-size: calc(9.87 * var(--u));
     line-height: 1.25;
+    letter-spacing: 0;
     color: #ffffff;
-    white-space: nowrap;
-    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     z-index: 5;
-    pointer-events: none;
+    white-space: nowrap;
 }
 
-/* ==========================================================================
-   Responsive Design — Mobile & Small Tablet (<= 768px)
-   ========================================================================== */
+// ── Mobile & Tablet Responsive Layout (<= 768px) ──────────────────────────────
 @media (max-width: 768px) {
-    .s2-towers {
+    .s2-section {
         --u: 1px;
         height: auto;
-        padding: 44px 16px 0;
+        min-height: 0;
+        padding: 46px 16px 0;
         display: flex;
         flex-direction: column;
     }
 
     .s2-wave {
         width: 340px;
-        height: 410px;
+        height: 416px;
 
         &--left {
             top: -40px;
-            left: -200px;
+            left: -170px;
         }
 
         &--right {
-            top: 80px;
-            right: -200px;
+            top: 90px;
+            right: -190px;
         }
     }
 
@@ -429,51 +502,62 @@
         width: 100%;
         max-width: 540px;
         height: auto;
-        order: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
     }
 
     .s2-headings {
-        position: relative;
-        top: auto;
-        left: auto;
-        margin-bottom: 18px;
+        padding-top: 0;
+        margin-bottom: 16px;
+        order: 1;
     }
 
     .s2-subtitle {
-        font-size: clamp(24px, 6.5vw, 32px);
+        span {
+            font-size: clamp(22px, 5.8vw, 30px);
+        }
     }
 
     .s2-title {
-        font-size: clamp(42px, 11vw, 56px);
-        margin-top: -6px;
+        margin-top: -4px;
+        font-size: clamp(38px, 10.2vw, 52px);
+
+        &__text {
+            font-size: 1em;
+        }
     }
 
     .s2-cta {
         position: relative;
         top: auto;
         left: auto;
-        transform: none;
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
         justify-content: center;
-        gap: 12px 16px;
+        gap: 10px;
         width: 100%;
-        margin-bottom: 24px;
+        margin-bottom: 22px;
+        order: 2;
     }
 
     .s2-btn {
-        height: 36px;
-        font-size: 18px;
-
-        &--hotline {
-            width: 190px;
-            gap: 9px;
-        }
+        height: 40px;
+        justify-content: center;
 
         &--register {
-            width: 220px;
+            width: 100%;
+            max-width: 280px;
+            font-size: 16px;
+            padding: 0 18px;
+        }
+
+        &--hotline {
+            width: 100%;
+            max-width: 280px;
+            font-size: 17px;
+            gap: 8px;
+            padding: 0 18px;
         }
 
         &__icon {
@@ -482,68 +566,101 @@
         }
     }
 
-    .s2-tower {
+    .s2-overview {
         position: relative;
-        top: auto !important;
-        left: auto !important;
+        top: auto;
+        left: auto;
         width: 100%;
-        max-width: 360px;
-        margin: 0 auto 16px;
-        padding: 16px 18px;
-        border-radius: 12px;
-        background: rgba(255, 255, 255, 0.52);
+        max-width: 440px;
+        padding: 18px;
+        border-radius: 14px;
+        background: rgba(255, 250, 240, 0.56);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(164, 35, 34, 0.16);
+        border: 1px solid rgba(164, 35, 34, 0.14);
+        margin-bottom: 24px;
+        order: 3;
 
-        &__header {
-            flex-wrap: wrap;
-            margin-bottom: 8px;
+        &__eyebrow {
+            font-size: 13.5px;
         }
 
-        &__bold {
-            font-size: 15px;
+        &__heading {
+            margin-top: 3px;
+            font-size: clamp(20px, 5.2vw, 25px);
         }
 
-        &__light,
-        &__sep {
-            font-size: 12.5px;
+        &__blocks {
+            margin-top: 14px;
+            gap: 16px;
         }
 
-        &__bullet-title,
-        &__count,
-        &__row,
-        &__inline-bullet {
+        &__tower-meta,
+        &__tower-title {
+            font-size: 14px;
+        }
+
+        &__tower-desc {
             font-size: 12px;
-            line-height: 1.65;
-        }
-
-        &__row {
-            grid-template-columns: 86px 10px 72px 10px 1fr;
+            margin-top: 2px;
         }
     }
 
     .s2-building {
         position: relative;
-        bottom: auto;
+        top: auto;
         left: 50%;
         width: 100vw;
         height: auto;
-        aspect-ratio: 1504 / 785;
+        aspect-ratio: 1576 / 670;
         transform: translateX(-50%);
-        order: 2;
-        margin-top: -8px;
+        margin-top: 18px;
+        order: 4;
+
+        &__img {
+            object-position: center bottom;
+        }
+    }
+
+    .s2-pin {
+        width: 88px;
+        margin-left: -44px;
+
+        &--b {
+            top: -22px;
+        }
+
+        &--a {
+            top: 4%;
+        }
+
+        &__label {
+            font-size: clamp(14px, 4vw, 18px);
+        }
+
+        &__chevron {
+            width: 18px;
+            height: 16px;
+            margin-top: 3px;
+
+            &::after {
+                width: 16px;
+                height: 10px;
+            }
+        }
     }
 
     .s2-disclaimer {
         position: relative;
         top: auto;
         left: auto;
-        margin: 12px 0 16px;
-        font-size: 11px;
+        width: 100%;
+        margin: 10px 0 14px;
+        font-size: 10.5px;
         color: #701a14;
         text-shadow: none;
         white-space: normal;
         text-align: center;
+        order: 5;
     }
 }
