@@ -217,10 +217,10 @@ app()->booted(function () {
             'subsection' => true,
             'icon' => 'fa fa-cog',
         ])
-        ->setField($textField('ldp_seo_title', 'opt-text-subsection-ldp-general', 'SEO Title', 'Triton Crown - Phú Mỹ Hưng'))
-        ->setField($textField('ldp_seo_description', 'opt-text-subsection-ldp-general', 'SEO Description', 'Tuyệt tác ngay trung tâm Hồ Bán Nguyệt - Phú Mỹ Hưng 2.0', 'textarea', 2))
+        ->setField($textField('ldp_seo_title', 'opt-text-subsection-ldp-general', 'SEO Title', 'Phú Mỹ Hưng Triton Crown | Chỉ 297 Căn Hộ Hạng Sang Trung Tâm Hồ Bán Nguyệt'))
+        ->setField($textField('ldp_seo_description', 'opt-text-subsection-ldp-general', 'SEO Description', 'Phú Mỹ Hưng Triton Crown – Bộ sưu tập giới hạn 297 căn hộ hạng sang ngay trung tâm Hồ Bán Nguyệt (The Crescent Lake), Phú Mỹ Hưng 2.0. 4 mặt tiền đường lớn, hơn 1.200m² tiện ích nghỉ dưỡng 5* chuẩn Luxury châu Âu, bàn giao dự kiến 2028.', 'textarea', 3))
         ->setField($textField('ldp_hotline', 'opt-text-subsection-ldp-general', 'Số Hotline chung', '028 5411 8888'))
-        ->setField($textField('ldp_float_target', 'opt-text-subsection-ldp-general', 'Link nút gửi yêu cầu nổi', '#section-lead-form-4'))
+        ->setField($textField('ldp_float_target', 'opt-text-subsection-ldp-general', 'Link nút gửi yêu cầu nổi', '#popup-bao-gia'))
 
         // =====================================================================
         // LANDING PAGE — SECTION 1: HEADER & HERO BANNER
@@ -242,7 +242,7 @@ app()->booted(function () {
         ->setField($textField('ldp_s1_subtitle_2', 'opt-text-subsection-ldp-s1', 'Tiêu đề phụ (Dòng 2)', 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE'))
         ->setField($textField('ldp_s1_badge', 'opt-text-subsection-ldp-s1', 'Dòng thông tin bàn giao', 'BÀN GIAO 2028'))
         ->setField($textField('ldp_s1_cta_text', 'opt-text-subsection-ldp-s1', 'Text nút Đăng ký báo giá', 'Nhận đặc quyền & báo giá'))
-        ->setField($textField('ldp_s1_cta_link', 'opt-text-subsection-ldp-s1', 'Link nút Đăng ký báo giá', '#section-lead-form-4'))
+        ->setField($textField('ldp_s1_cta_link', 'opt-text-subsection-ldp-s1', 'Link nút Đăng ký báo giá', '#popup-bao-gia'))
         ->setField($textField('ldp_s1_hotline', 'opt-text-subsection-ldp-s1', 'Số Hotline trên nút Hero', '028 5411 8888'))
 
         // =====================================================================
@@ -262,7 +262,7 @@ app()->booted(function () {
         ->setField($textField('ldp_s2_subtitle', 'opt-text-subsection-ldp-s2', 'Tiêu đề phụ', 'Tuyệt tác ngay trung tâm'))
         ->setField($textField('ldp_s2_title', 'opt-text-subsection-ldp-s2', 'Tiêu đề chính', 'Hồ Bán Nguyệt'))
         ->setField($textField('ldp_s2_btn_text', 'opt-text-subsection-ldp-s2', 'Text nút Đăng ký', 'Nhận đặc quyền & báo giá'))
-        ->setField($textField('ldp_s2_btn_link', 'opt-text-subsection-ldp-s2', 'Link nút Đăng ký', '#section-lead-form-4'))
+        ->setField($textField('ldp_s2_btn_link', 'opt-text-subsection-ldp-s2', 'Link nút Đăng ký', '#popup-bao-gia'))
         ->setField($textField('ldp_s2_hotline', 'opt-text-subsection-ldp-s2', 'Số Hotline trên nút', '028 5411 8888'))
         ->setField($textField('ldp_s2_pin_b_label', 'opt-text-subsection-ldp-s2', 'Nhãn ghim Tháp B', 'THÁP B'))
         ->setField($textField('ldp_s2_pin_a_label', 'opt-text-subsection-ldp-s2', 'Nhãn ghim Tháp A', 'THÁP A'))
@@ -320,24 +320,15 @@ app()->booted(function () {
         ->setField($textField('ldp_s4_spec_inv_val', 'opt-text-subsection-ldp-s4', 'Bảng - Giá trị Chủ đầu tư', 'Công ty TNHH Phát triển Phú Mỹ Hưng'))
 
         // =====================================================================
-        // LANDING PAGE — SECTION 5: FORM BÁO GIÁ & 4 LÝ DO NÊN SỞ HỮU
+        // LANDING PAGE — SECTION 5: 4 LÝ DO NÊN SỞ HỮU
         // =====================================================================
         ->setSection([
-            'title' => 'LDP - Section 5 (Form & 4 Lý Do)',
-            'desc' => 'Quản lý Form Nhận Đặc Quyền & Báo Giá và Slider 4 Lý Do Nên Sở Hữu',
+            'title' => 'LDP - Section 5 (4 Lý Do)',
+            'desc' => 'Quản lý tiêu đề, nút CTA và Slider 4 Lý Do Nên Sở Hữu',
             'id' => 'opt-text-subsection-ldp-s5',
             'subsection' => true,
-            'icon' => 'fa fa-Sliders',
+            'icon' => 'fa fa-sliders',
         ])
-        ->setField($imageField('ldp_s5_wave_img', 'opt-text-subsection-ldp-s5', 'Ảnh họa tiết gợn sóng 2 bên Form (AI_Image)'))
-        ->setField($textField('ldp_s5_lead_badge', 'opt-text-subsection-ldp-s5', 'Form - Text nhãn đỏ trên cùng', 'SỐ LƯỢNG 297 CĂN HỘ GIỚI HẠN'))
-        ->setField($textField('ldp_s5_lead_title', 'opt-text-subsection-ldp-s5', 'Form - Tiêu đề chính', 'NHẬN ĐẶC QUYỀN & BÁO GIÁ'))
-        ->setField($textField('ldp_s5_lead_subtitle', 'opt-text-subsection-ldp-s5', 'Form - Tiêu đề phụ', 'Tài liệu & báo giá gửi riêng cho khách đăng ký sớm'))
-        ->setField($textField('ldp_s5_lead_ph_name', 'opt-text-subsection-ldp-s5', 'Form - Placeholder Họ tên', 'Họ tên*'))
-        ->setField($textField('ldp_s5_lead_ph_phone', 'opt-text-subsection-ldp-s5', 'Form - Placeholder Số điện thoại', 'Số điện thoại*'))
-        ->setField($textField('ldp_s5_lead_ph_email', 'opt-text-subsection-ldp-s5', 'Form - Placeholder Email', 'Email*'))
-        ->setField($textField('ldp_s5_lead_btn_text', 'opt-text-subsection-ldp-s5', 'Form - Text nút gửi', 'ĐĂNG KÝ BÁO GIÁ'))
-        ->setField($textField('ldp_s5_lead_disclaimer', 'opt-text-subsection-ldp-s5', 'Form - Dòng điều khoản bảo mật', '* Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân'))
         ->setField($textField('ldp_s5_big_num', 'opt-text-subsection-ldp-s5', 'Số lớn bên trái tiêu đề', '4'))
         ->setField($textField('ldp_s5_hl_1', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Cụm chữ lớn dòng 1', 'LÝ DO'))
         ->setField($textField('ldp_s5_hl_1_sub', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Cụm chữ nhỏ dòng 1', 'nên sở hữu'))
@@ -345,7 +336,7 @@ app()->booted(function () {
         ->setField($textField('ldp_s5_hl_3', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Dòng 3', 'TRITON CROWN'))
         ->setField($textField('ldp_s5_hl_4', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Dòng 4', 'ngay hôm nay'))
         ->setField($textField('ldp_s5_cta_text', 'opt-text-subsection-ldp-s5', 'Text nút Đăng ký tư vấn', 'ĐĂNG KÝ TƯ VẤN'))
-        ->setField($textField('ldp_s5_cta_link', 'opt-text-subsection-ldp-s5', 'Link nút Đăng ký tư vấn', '#section-lead-form-4'))
+        ->setField($textField('ldp_s5_cta_link', 'opt-text-subsection-ldp-s5', 'Link nút Đăng ký tư vấn', '#popup-bao-gia'))
         ->setField([
             'id' => 'ldp_s5_slides_repeater',
             'section_id' => 'opt-text-subsection-ldp-s5',
@@ -475,9 +466,17 @@ app()->booted(function () {
                     ],
                     [
                         'type' => 'mediaImage',
-                        'label' => 'Ảnh lớn Full-screen (1920x1200)',
+                        'label' => 'Ảnh lớn Full-screen (1x — 1920×1080 WebP)',
                         'attributes' => [
                             'name' => 'image',
+                            'value' => null,
+                        ],
+                    ],
+                    [
+                        'type' => 'mediaImage',
+                        'label' => 'Ảnh lớn Retina (2x — 2400×1350 WebP, tùy chọn)',
+                        'attributes' => [
+                            'name' => 'image_2x',
                             'value' => null,
                         ],
                     ],
@@ -502,46 +501,69 @@ app()->booted(function () {
         ])
 
         // =====================================================================
-        // LANDING PAGE — SECTION 12: BÀN GIAO TIÊU CHUẨN LUXURY CHÂU ÂU (SLIDER ĐỘNG)
+        // LANDING PAGE — SECTION 10: MẶT BẰNG TỔNG THỂ & MẶT BẰNG TẦNG (OPTION 2)
         // =====================================================================
         ->setSection([
-            'title' => 'LDP - Section 12 (Bàn Giao Luxury)',
-            'desc' => 'Quản lý tiêu đề và danh sách Slide vật liệu/nội thất bàn giao chuẩn châu Âu (thêm/xóa không giới hạn số lượng hình)',
-            'id' => 'opt-text-subsection-ldp-s12',
+            'title' => 'LDP - Mặt Bằng Tổng Thể & Tầng',
+            'desc' => 'Quản lý ảnh Mặt bằng tổng thể, thông số Tháp A & Tháp B và danh sách ảnh Mặt bằng từng tầng (Desktop & Mobile)',
+            'id' => 'opt-text-subsection-ldp-s10',
             'subsection' => true,
-            'icon' => 'fa fa-diamond',
+            'icon' => 'fa fa-map-o',
         ])
-        ->setField($textField('ldp_s12_title', 'opt-text-subsection-ldp-s12', 'Tiêu đề chính Section 12', 'BÀN GIAO TIÊU CHUẨN LUXURY CHÂU ÂU'))
+        ->setField($textField('ldp_s10_title_line1', 'opt-text-subsection-ldp-s10', 'Tiêu đề chính - Dòng 1', 'MẶT BẰNG TỔNG THỂ'))
+        ->setField($textField('ldp_s10_title_line2', 'opt-text-subsection-ldp-s10', 'Tiêu đề chính - Dòng 2', '& MẶT BẰNG TẦNG'))
+        ->setField($textField('ldp_s10_tab_master', 'opt-text-subsection-ldp-s10', 'Nhãn Tab 1 (Tổng thể)', 'TỔNG THỂ'))
+        ->setField($textField('ldp_s10_tab_ta', 'opt-text-subsection-ldp-s10', 'Nhãn Tab 2 (Tháp A)', 'THÁP A'))
+        ->setField($textField('ldp_s10_tab_tb', 'opt-text-subsection-ldp-s10', 'Nhãn Tab 3 (Tháp B)', 'THÁP B'))
+        ->setField($imageField('ldp_s10_map_img', 'opt-text-subsection-ldp-s10', 'Ảnh Mặt bằng tổng thể (1x - 925×900 WebP)'))
+        ->setField($imageField('ldp_s10_map_img_2x', 'opt-text-subsection-ldp-s10', 'Ảnh Mặt bằng tổng thể Retina (2x - 1850×1800 WebP)'))
+        ->setField($imageField('ldp_s10_map_img_mobile', 'opt-text-subsection-ldp-s10', 'Ảnh Mặt bằng tổng thể Mobile (≤768px — Để trống sẽ tự dùng ảnh Desktop)'))
+        ->setField($imageField('ldp_s10_floor_default_img', 'opt-text-subsection-ldp-s10', 'Ảnh Mặt bằng tầng mặc định (1x — Dùng khi tầng chưa có ảnh riêng)'))
+        ->setField($imageField('ldp_s10_floor_default_img_2x', 'opt-text-subsection-ldp-s10', 'Ảnh Mặt bằng tầng mặc định Retina (2x)'))
+        ->setField($imageField('ldp_s10_floor_default_img_mobile', 'opt-text-subsection-ldp-s10', 'Ảnh Mặt bằng tầng mặc định Mobile (≤768px — Tùy chọn)'))
+        ->setField($textField('ldp_s10_ta_heading_vi', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp A (Tên tiếng Việt)', 'THÁP A'))
+        ->setField($textField('ldp_s10_ta_heading_en', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp A (Tên tiếng Anh)', '/ TOWER A'))
+        ->setField($textField('ldp_s10_ta_floors_vi', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp A (Số tầng VN)', 'CAO 16 TẦNG'))
+        ->setField($textField('ldp_s10_ta_floors_en', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp A (Số tầng EN)', '/ 16 floors'))
+        ->setField($textField('ldp_s10_ta_sig_title', 'opt-text-subsection-ldp-s10', 'Tháp A - Tiêu đề Signature Collection', 'Dòng sản phẩm chủ đạo / Signature Collection:'))
+        ->setField($textField('ldp_s10_ta_sig_count', 'opt-text-subsection-ldp-s10', 'Tháp A - Tổng số căn Signature', '148 căn / Units'))
+        ->setField($textField('ldp_s10_ta_sig_rows', 'opt-text-subsection-ldp-s10', 'Tháp A - Bảng Signature (Loại|Số căn|Diện tích)', "1 PN / Bedroom|16 căn / Units|59.15 - 67.63 m²\n2 PN / Bedrooms|82 căn / Units|86.63 - 121.01 m²\n3 PN / Bedrooms|46 căn / Units|120.96 - 168.51 m²\n4 PN / Bedrooms|4 căn / Units|168.55 - 190.41 m²", 'textarea', 4))
+        ->setField($textField('ldp_s10_ta_tophouse', 'opt-text-subsection-ldp-s10', 'Tháp A - Tophouses (Loại|Số căn|Diện tích)', 'Tophouses|2 căn / Units|249.57 - 361.17 m²'))
+        ->setField($textField('ldp_s10_ta_lim_title', 'opt-text-subsection-ldp-s10', 'Tháp A - Tiêu đề Limited Edition', 'Bộ sưu tập giới hạn / Limited Edition Collection:'))
+        ->setField($textField('ldp_s10_ta_shophouse', 'opt-text-subsection-ldp-s10', 'Tháp A - Shophouses (Loại|Số căn|Diện tích)', 'Shophouses|4 căn / Units|678.93 - 772.63 m²'))
+        ->setField($textField('ldp_s10_ta_shops_label', 'opt-text-subsection-ldp-s10', 'Tháp A - Nhãn Sản phẩm TMDV', 'Sản phẩm TMDV / Shops:'))
+        ->setField($textField('ldp_s10_ta_shops_val', 'opt-text-subsection-ldp-s10', 'Tháp A - Số lượng Sản phẩm TMDV', '17 Cửa Hàng / Units'))
+        ->setField($textField('ldp_s10_tb_heading_vi', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp B (Tên tiếng Việt)', 'THÁP B'))
+        ->setField($textField('ldp_s10_tb_heading_en', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp B (Tên tiếng Anh)', '/ TOWER B'))
+        ->setField($textField('ldp_s10_tb_floors_vi', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp B (Số tầng VN)', 'CAO 18 TẦNG'))
+        ->setField($textField('ldp_s10_tb_floors_en', 'opt-text-subsection-ldp-s10', 'Tab Tổng thể - Tháp B (Số tầng EN)', '/ 18 floors'))
+        ->setField($textField('ldp_s10_tb_sig_title', 'opt-text-subsection-ldp-s10', 'Tháp B - Tiêu đề Signature Collection', 'Dòng sản phẩm chủ đạo / Signature Collection:'))
+        ->setField($textField('ldp_s10_tb_sig_count', 'opt-text-subsection-ldp-s10', 'Tháp B - Tổng số căn Signature', '142 căn / Units'))
+        ->setField($textField('ldp_s10_tb_sig_rows', 'opt-text-subsection-ldp-s10', 'Tháp B - Bảng Signature (Loại|Số căn|Diện tích)', "1 PN / Bedroom|13 căn / Units|64.46 - 66.36 m²\n2 PN / Bedrooms|45 căn / Units|83.39 - 89.99 m²\n3 PN / Bedrooms|76 căn / Units|134.49 - 221.92 m²\n4 PN / Bedrooms|8 căn / Units|225.66 m²", 'textarea', 4))
+        ->setField($textField('ldp_s10_tb_tophouse', 'opt-text-subsection-ldp-s10', 'Tháp B - Tophouses (Loại|Số căn|Diện tích)', 'Tophouses|5 căn / Units|215.70 - 385.92 m²'))
+        ->setField($textField('ldp_s10_tb_shops_label', 'opt-text-subsection-ldp-s10', 'Tháp B - Nhãn Sản phẩm TMDV', 'Sản phẩm TMDV / Shops:'))
+        ->setField($textField('ldp_s10_tb_shops_val', 'opt-text-subsection-ldp-s10', 'Tháp B - Số lượng Sản phẩm TMDV', '11 Cửa Hàng / Units'))
         ->setField([
-            'id' => 'ldp_s12_slides',
-            'section_id' => 'opt-text-subsection-ldp-s12',
+            'id' => 'ldp_s10_ta_floors',
+            'section_id' => 'opt-text-subsection-ldp-s10',
             'type' => 'repeater',
-            'label' => 'Danh sách Slide Bàn Giao (Thêm không giới hạn số lượng hình)',
+            'label' => 'Danh sách Mặt bằng tầng THÁP A (Click từng tầng để đổi hình)',
             'attributes' => [
-                'name' => 'ldp_s12_slides',
+                'name' => 'ldp_s10_ta_floors',
                 'value' => null,
                 'fields' => [
                     [
                         'type' => 'text',
-                        'label' => 'Tên thương hiệu / Hạng mục (VD: GIANT)',
+                        'label' => 'Tên tầng (VD: BASEMENT, TẦNG 1, ...)',
                         'attributes' => [
-                            'name' => 'brand',
+                            'name' => 'label',
                             'value' => null,
                             'options' => ['class' => 'form-control'],
                         ],
                     ],
                     [
-                        'type' => 'textarea',
-                        'label' => 'Mô tả chi tiết vật liệu bàn giao',
-                        'attributes' => [
-                            'name' => 'desc',
-                            'value' => null,
-                            'options' => ['class' => 'form-control', 'rows' => 2],
-                        ],
-                    ],
-                    [
                         'type' => 'mediaImage',
-                        'label' => 'Hình ảnh bàn giao (1x / 2x)',
+                        'label' => 'Ảnh Mặt bằng tầng Desktop (Để trống sẽ dùng ảnh tầng mặc định)',
                         'attributes' => [
                             'name' => 'image',
                             'value' => null,
@@ -549,7 +571,44 @@ app()->booted(function () {
                     ],
                     [
                         'type' => 'mediaImage',
-                        'label' => 'Hình ảnh bàn giao Mobile (≤768px — Tùy chọn)',
+                        'label' => 'Ảnh Mặt bằng tầng Mobile (≤768px — Tùy chọn)',
+                        'attributes' => [
+                            'name' => 'image_mobile',
+                            'value' => null,
+                        ],
+                    ],
+                ],
+            ],
+        ])
+        ->setField([
+            'id' => 'ldp_s10_tb_floors',
+            'section_id' => 'opt-text-subsection-ldp-s10',
+            'type' => 'repeater',
+            'label' => 'Danh sách Mặt bằng tầng THÁP B (Click từng tầng để đổi hình)',
+            'attributes' => [
+                'name' => 'ldp_s10_tb_floors',
+                'value' => null,
+                'fields' => [
+                    [
+                        'type' => 'text',
+                        'label' => 'Tên tầng (VD: BASEMENT, TẦNG 1, ...)',
+                        'attributes' => [
+                            'name' => 'label',
+                            'value' => null,
+                            'options' => ['class' => 'form-control'],
+                        ],
+                    ],
+                    [
+                        'type' => 'mediaImage',
+                        'label' => 'Ảnh Mặt bằng tầng Desktop (Để trống sẽ dùng ảnh tầng mặc định)',
+                        'attributes' => [
+                            'name' => 'image',
+                            'value' => null,
+                        ],
+                    ],
+                    [
+                        'type' => 'mediaImage',
+                        'label' => 'Ảnh Mặt bằng tầng Mobile (≤768px — Tùy chọn)',
                         'attributes' => [
                             'name' => 'image_mobile',
                             'value' => null,
@@ -560,101 +619,27 @@ app()->booted(function () {
         ])
 
         // =====================================================================
-        // LANDING PAGE — SECTION 13: THƯ VIỆN HÌNH ẢNH & VIDEO (REPEATER ĐỘNG)
+        // LANDING PAGE — SECTION LEAD: FORM TƯ VẤN ĐẶC QUYỀN (TRƯỚC FOOTER)
         // =====================================================================
         ->setSection([
-            'title' => 'LDP - Section 13 (Thư Viện)',
-            'desc' => 'Quản lý tiêu đề và danh sách Hình ảnh / Video trong mục Thư Viện (thêm/xóa không giới hạn số lượng)',
-            'id' => 'opt-text-subsection-ldp-s13',
+            'title' => 'LDP - Section Lead (Tư Vấn)',
+            'desc' => 'Quản lý ảnh Poster bên trái và Form Đăng Ký Tư Vấn Đặc Quyền ngay phía trên Footer',
+            'id' => 'opt-text-subsection-ldp-lead',
             'subsection' => true,
-            'icon' => 'fa fa-camera',
+            'icon' => 'fa fa-envelope-o',
         ])
-        ->setField($textField('ldp_s13_title', 'opt-text-subsection-ldp-s13', 'Tiêu đề chính Section 13', 'THƯ VIỆN'))
-        ->setField($textField('ldp_s13_tab_images', 'opt-text-subsection-ldp-s13', 'Nhãn Tab Hình Ảnh', 'HÌNH ẢNH'))
-        ->setField($textField('ldp_s13_tab_videos', 'opt-text-subsection-ldp-s13', 'Nhãn Tab Video', 'VIDEO'))
-        ->setField([
-            'id' => 'ldp_s13_images',
-            'section_id' => 'opt-text-subsection-ldp-s13',
-            'type' => 'repeater',
-            'label' => 'Danh sách Hình Ảnh Thư Viện (Thêm không giới hạn số lượng hình)',
-            'attributes' => [
-                'name' => 'ldp_s13_images',
-                'value' => null,
-                'fields' => [
-                    [
-                        'type' => 'mediaImage',
-                        'label' => 'Hình ảnh',
-                        'attributes' => [
-                            'name' => 'image',
-                            'value' => null,
-                        ],
-                    ],
-                    [
-                        'type' => 'mediaImage',
-                        'label' => 'Hình ảnh Mobile (≤768px — Tùy chọn)',
-                        'attributes' => [
-                            'name' => 'image_mobile',
-                            'value' => null,
-                        ],
-                    ],
-                    [
-                        'type' => 'text',
-                        'label' => 'Chú thích ảnh (Tùy chọn)',
-                        'attributes' => [
-                            'name' => 'title',
-                            'value' => null,
-                            'options' => ['class' => 'form-control'],
-                        ],
-                    ],
-                ],
-            ],
-        ])
-        ->setField([
-            'id' => 'ldp_s13_videos',
-            'section_id' => 'opt-text-subsection-ldp-s13',
-            'type' => 'repeater',
-            'label' => 'Danh sách Video Thư Viện (Thêm không giới hạn số lượng video)',
-            'attributes' => [
-                'name' => 'ldp_s13_videos',
-                'value' => null,
-                'fields' => [
-                    [
-                        'type' => 'mediaImage',
-                        'label' => 'Ảnh bìa Video (Thumbnail)',
-                        'attributes' => [
-                            'name' => 'thumb',
-                            'value' => null,
-                        ],
-                    ],
-                    [
-                        'type' => 'mediaImage',
-                        'label' => 'Ảnh bìa Video Mobile (≤768px — Tùy chọn)',
-                        'attributes' => [
-                            'name' => 'thumb_mobile',
-                            'value' => null,
-                        ],
-                    ],
-                    [
-                        'type' => 'text',
-                        'label' => 'Link Video (YouTube URL hoặc file MP4)',
-                        'attributes' => [
-                            'name' => 'video_url',
-                            'value' => null,
-                            'options' => ['class' => 'form-control'],
-                        ],
-                    ],
-                    [
-                        'type' => 'text',
-                        'label' => 'Tiêu đề Video (Tùy chọn)',
-                        'attributes' => [
-                            'name' => 'title',
-                            'value' => null,
-                            'options' => ['class' => 'form-control'],
-                        ],
-                    ],
-                ],
-            ],
-        ])
+        ->setField($imageField('ldp_lead_wave_img', 'opt-text-subsection-ldp-lead', 'Ảnh họa tiết sóng 2 bên trái/phải (PNG)'))
+        ->setField($imageField('ldp_lead_poster_img', 'opt-text-subsection-ldp-lead', 'Ảnh Poster bên trái (1x - 459×450 WebP)'))
+        ->setField($imageField('ldp_lead_poster_img_2x', 'opt-text-subsection-ldp-lead', 'Ảnh Poster bên trái Retina (2x - 918×900 WebP)'))
+        ->setField($imageField('ldp_lead_poster_img_mobile', 'opt-text-subsection-ldp-lead', 'Ảnh Poster Mobile (≤768px — Để trống sẽ tự dùng ảnh Desktop)'))
+        ->setField($textField('ldp_lead_poster_alt', 'opt-text-subsection-ldp-lead', 'Mô tả Alt ảnh Poster', 'Triton Crown Phú Mỹ Hưng - Tâm điểm tương lai ngay trái tim Hồ Bán Nguyệt'))
+        ->setField($textField('ldp_lead_eyebrow', 'opt-text-subsection-ldp-lead', 'Dòng tiêu đề phụ trên cùng', 'ĐĂNG KÝ TƯ VẤN'))
+        ->setField($textField('ldp_lead_title', 'opt-text-subsection-ldp-lead', 'Tiêu đề chính Form', 'TƯ VẤN ĐẶC QUYỀN'))
+        ->setField($textField('ldp_lead_ph_name', 'opt-text-subsection-ldp-lead', 'Placeholder ô Họ và tên', 'Họ và tên'))
+        ->setField($textField('ldp_lead_ph_email', 'opt-text-subsection-ldp-lead', 'Placeholder ô Email', 'Email'))
+        ->setField($textField('ldp_lead_ph_phone', 'opt-text-subsection-ldp-lead', 'Placeholder ô Số điện thoại', 'Số điện thoại'))
+        ->setField($textField('ldp_lead_consent', 'opt-text-subsection-ldp-lead', 'Nội dung checkbox điều khoản bảo mật', 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2))
+        ->setField($textField('ldp_lead_btn_text', 'opt-text-subsection-ldp-lead', 'Text nút Gửi form', 'ĐĂNG KÝ'))
 
         // =====================================================================
         // LANDING PAGE — SECTION 14: FOOTER & LIÊN HỆ
@@ -667,7 +652,7 @@ app()->booted(function () {
             'icon' => 'fa fa-building',
         ])
         ->setField($imageField('ldp_s14_logo', 'opt-text-subsection-ldp-s14', 'Logo dọc Triton Crown - Phú Mỹ Hưng (PNG)'))
-        ->setField($imageField('ldp_s14_wave_img', 'opt-text-subsection-ldp-s14', 'Ảnh họa tiết sóng 2 bên Footer (PNG)'))
+        ->setField($imageField('ldp_s14_logo_mobile', 'opt-text-subsection-ldp-s14', 'Logo Footer Mobile (≤768px — Để trống sẽ tự dùng ảnh Desktop)'))
         ->setField($textField('ldp_s14_hcm_title', 'opt-text-subsection-ldp-s14', 'Văn phòng 1 - Tiêu đề', 'TP. HỒ CHÍ MINH'))
         ->setField($textField('ldp_s14_hcm_address', 'opt-text-subsection-ldp-s14', 'Văn phòng 1 - Địa chỉ', 'Tầng trệt, Tòa nhà Crescent Residence 3, 109 Tôn Dật Tiên, Khu đô thị Phú Mỹ Hưng, Phường Tân Mỹ, Thành Phố Hồ Chí Minh', 'textarea', 2))
         ->setField($textField('ldp_s14_hcm_hotline', 'opt-text-subsection-ldp-s14', 'Văn phòng 1 - Hotline', '028 5411 8888'))
@@ -678,11 +663,13 @@ app()->booted(function () {
         ->setField($textField('ldp_s14_hn_hotline', 'opt-text-subsection-ldp-s14', 'Văn phòng 2 - Hotline', '024 3936 2640'))
         ->setField($textField('ldp_s14_hn_email', 'opt-text-subsection-ldp-s14', 'Văn phòng 2 - Email', 'phumyhunghanoi@pmh.com.vn'))
         ->setField($textField('ldp_s14_hn_hours', 'opt-text-subsection-ldp-s14', 'Văn phòng 2 - Giờ làm việc', '8:00~19:00, cả Chủ nhật & Lễ'))
-        ->setField($textField('ldp_s14_form_title', 'opt-text-subsection-ldp-s14', 'Tiêu đề Form bên phải', 'ĐĂNG KÝ TƯ VẤN NHẬN ĐẶC QUYỀN'))
-        ->setField($textField('ldp_s14_ph_name', 'opt-text-subsection-ldp-s14', 'Placeholder ô Họ tên', 'Họ tên*'))
-        ->setField($textField('ldp_s14_ph_phone', 'opt-text-subsection-ldp-s14', 'Placeholder ô Số điện thoại', 'Số điện thoại*'))
-        ->setField($textField('ldp_s14_ph_email', 'opt-text-subsection-ldp-s14', 'Placeholder ô Email', 'Email*'))
-        ->setField($textField('ldp_s14_btn_text', 'opt-text-subsection-ldp-s14', 'Text nút Gửi form', 'ĐĂNG KÝ NGAY'))
+        ->setField($textField('ldp_s14_form_eyebrow', 'opt-text-subsection-ldp-s14', 'Dòng tiêu đề phụ Form bên phải', 'ĐĂNG KÝ TƯ VẤN'))
+        ->setField($textField('ldp_s14_form_title', 'opt-text-subsection-ldp-s14', 'Tiêu đề chính Form bên phải', 'TƯ VẤN ĐẶC QUYỀN'))
+        ->setField($textField('ldp_s14_ph_name', 'opt-text-subsection-ldp-s14', 'Placeholder ô Họ và tên', 'Họ và tên'))
+        ->setField($textField('ldp_s14_ph_email', 'opt-text-subsection-ldp-s14', 'Placeholder ô Email', 'Email'))
+        ->setField($textField('ldp_s14_ph_phone', 'opt-text-subsection-ldp-s14', 'Placeholder ô Số điện thoại', 'Số điện thoại'))
+        ->setField($textField('ldp_s14_consent', 'opt-text-subsection-ldp-s14', 'Nội dung checkbox điều khoản bảo mật', 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2))
+        ->setField($textField('ldp_s14_btn_text', 'opt-text-subsection-ldp-s14', 'Text nút Gửi form', 'ĐĂNG KÝ'))
         ->setField($textField('ldp_s14_fb_url', 'opt-text-subsection-ldp-s14', 'Link Facebook', '#'))
         ->setField($textField('ldp_s14_yt_url', 'opt-text-subsection-ldp-s14', 'Link YouTube', '#'))
         ->setField($textField('ldp_s14_tiktok_url', 'opt-text-subsection-ldp-s14', 'Link TikTok', '#'))
@@ -692,27 +679,26 @@ app()->booted(function () {
         ->setField($textField('ldp_s14_disclaimer_2', 'opt-text-subsection-ldp-s14', 'Lưu ý cuối trang - Dòng 2', 'Thông tin dự án, sản phẩm chính thức liên quan đến căn hộ sẽ căn cứ vào Hợp đồng mua bán.', 'textarea', 2))
 
         // =====================================================================
-        // LANDING PAGE — POPUP ĐĂNG KÝ BÁO GIÁ
+        // LANDING PAGE — POPUP ĐĂNG KÝ TƯ VẤN ĐẶC QUYỀN (OPTION 2)
         // =====================================================================
         ->setSection([
-            'title' => 'LDP - Popup Báo Giá',
-            'desc' => 'Quản lý ảnh Poster bên trái, nội dung form bên phải và thời gian tự động bật Popup Đăng Ký Báo Giá',
+            'title' => 'LDP - Popup Tư Vấn',
+            'desc' => 'Quản lý ảnh Poster bên trái, nội dung form bên phải và thời gian tự động bật Popup Đăng Ký Tư Vấn Đặc Quyền',
             'id' => 'opt-text-subsection-ldp-popup',
             'subsection' => true,
             'icon' => 'fa fa-window-restore',
         ])
         ->setField($textField('ldp_popup_enabled', 'opt-text-subsection-ldp-popup', 'Tự động hiển thị Popup khi vào trang (yes / no)', 'no'))
         ->setField($textField('ldp_popup_delay', 'opt-text-subsection-ldp-popup', 'Thời gian chờ tự động bật Popup (giây)', '2.5'))
-        ->setField($imageField('ldp_popup_poster_img', 'opt-text-subsection-ldp-popup', 'Ảnh Poster bên trái (1x - 598×747 WebP)'))
-        ->setField($imageField('ldp_popup_poster_img_2x', 'opt-text-subsection-ldp-popup', 'Ảnh Poster bên trái Retina (2x - 1196×1494 WebP)'))
+        ->setField($imageField('ldp_popup_poster_img', 'opt-text-subsection-ldp-popup', 'Ảnh Poster bên trái (1x - 557×547 WebP)'))
+        ->setField($imageField('ldp_popup_poster_img_2x', 'opt-text-subsection-ldp-popup', 'Ảnh Poster bên trái Retina (2x - 1114×1094 WebP)'))
         ->setField($imageField('ldp_popup_poster_img_mobile', 'opt-text-subsection-ldp-popup', 'Ảnh Poster Mobile (≤768px — Tùy chọn)'))
         ->setField($textField('ldp_popup_poster_alt', 'opt-text-subsection-ldp-popup', 'Mô tả Alt ảnh Poster', 'Triton Crown Phú Mỹ Hưng - Tâm điểm tương lai ngay trái tim Hồ Bán Nguyệt'))
-        ->setField($textField('ldp_popup_badge', 'opt-text-subsection-ldp-popup', 'Text Badge đỏ phía trên', 'SỐ LƯỢNG 297 CĂN HỘ GIỚI HẠN'))
-        ->setField($textField('ldp_popup_title', 'opt-text-subsection-ldp-popup', 'Tiêu đề Popup', 'NHẬN ĐẶC QUYỀN & BÁO GIÁ'))
-        ->setField($textField('ldp_popup_subtitle', 'opt-text-subsection-ldp-popup', 'Mô tả ngắn dưới tiêu đề', 'Tài liệu & báo giá gửi riêng cho khách đăng ký sớm'))
-        ->setField($textField('ldp_popup_ph_name', 'opt-text-subsection-ldp-popup', 'Placeholder ô 1 (Họ tên)', 'Họ tên*'))
-        ->setField($textField('ldp_popup_ph_phone', 'opt-text-subsection-ldp-popup', 'Placeholder ô 2 (Số điện thoại)', 'Số điện thoại*'))
-        ->setField($textField('ldp_popup_ph_interest', 'opt-text-subsection-ldp-popup', 'Placeholder ô 3 (Loại hình quan tâm)', 'Loại hình quan tâm*'))
-        ->setField($textField('ldp_popup_btn_text', 'opt-text-subsection-ldp-popup', 'Text nút Gửi form', 'ĐĂNG KÝ BÁO GIÁ'))
-        ->setField($textField('ldp_popup_disclaimer', 'opt-text-subsection-ldp-popup', 'Dòng lưu ý điều khoản bảo mật', '* Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2));
+        ->setField($textField('ldp_popup_eyebrow', 'opt-text-subsection-ldp-popup', 'Dòng tiêu đề phụ trên cùng', 'ĐĂNG KÝ TƯ VẤN'))
+        ->setField($textField('ldp_popup_title', 'opt-text-subsection-ldp-popup', 'Tiêu đề chính Popup', 'TƯ VẤN ĐẶC QUYỀN'))
+        ->setField($textField('ldp_popup_ph_name', 'opt-text-subsection-ldp-popup', 'Placeholder ô Họ và tên', 'Họ và tên'))
+        ->setField($textField('ldp_popup_ph_email', 'opt-text-subsection-ldp-popup', 'Placeholder ô Email', 'Email'))
+        ->setField($textField('ldp_popup_ph_phone', 'opt-text-subsection-ldp-popup', 'Placeholder ô Số điện thoại', 'Số điện thoại'))
+        ->setField($textField('ldp_popup_disclaimer', 'opt-text-subsection-ldp-popup', 'Nội dung checkbox điều khoản bảo mật', 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2))
+        ->setField($textField('ldp_popup_btn_text', 'opt-text-subsection-ldp-popup', 'Text nút Gửi form', 'ĐĂNG KÝ'));
 });

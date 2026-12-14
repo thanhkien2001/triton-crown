@@ -4,7 +4,7 @@
    --u = min(1px, calc(100vw / 1440)) on desktop, 1px on mobile.
    ============================================================ */
 .s2-section {
-    --u: min(1px, calc(100vw / 1440));
+    --u: var(--u-scale);
     position: relative;
     width: 100%;
     height: calc(900 * var(--u));

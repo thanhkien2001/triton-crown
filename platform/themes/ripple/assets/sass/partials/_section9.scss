@@ -5,7 +5,7 @@
    ========================================================================== */
 
 .s9-products {
-    --u: min(1px, calc(100vw / 1440));
+    --u: var(--u-scale);
     position: relative;
     width: 100%;
     height: calc(900 * var(--u));
@@ -23,7 +23,7 @@
 
     &__container {
         position: relative;
-        width: calc(1440 * var(--u));
+        width: 100%;
         height: 100%;
         margin: 0 auto;
         font-family: var(--font-deck);
@@ -67,14 +67,17 @@
 
 .s9-card {
     position: relative;
-    flex: 1 1 calc(341.5 * var(--u));
+    flex: 342 1 0;
+    min-width: 0;
     height: 100%;
     overflow: hidden;
     cursor: pointer;
-    transition: flex 0.65s var(--ease-luxury);
+    transition: flex-grow 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: flex-grow;
+    contain: layout paint;
 
     &.is-active {
-        flex: 0 0 calc(725 * var(--u));
+        flex-grow: 725;
     }
 
     &__media {
@@ -83,20 +86,40 @@
         width: 100%;
         height: 100%;
         overflow: hidden;
+        background-color: #16100b;
 
-        picture,
+        picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
         img {
             display: block;
             width: 100%;
             height: 100%;
             object-fit: cover;
             object-position: center center;
-            transition: transform 0.85s var(--ease-luxury);
+            transform: scale(1.04) translateZ(0);
+            filter: brightness(0.84) saturate(0.95);
+            transition:
+                transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform, filter;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
         }
     }
 
-    &:hover &__media img {
-        transform: scale(1.03);
+    /* Giữ bố cục Sky Residences chuẩn khối tháp bậc thang + hồ Bán Nguyệt hoàng hôn */
+    &--sky &__media img {
+        object-position: 28% center;
+    }
+
+    /* Khi mở rộng (active): ảnh trượt mượt về tỷ lệ chuẩn 1:1 sắc nét, sáng trong — không zoom vỡ hình */
+    &.is-active &__media img {
+        transform: scale(1) translateZ(0);
+        filter: brightness(1) saturate(1.02);
     }
 
     /* Bottom Dark Gradient Overlay: y=[9242, 9467] (height 225px) */
@@ -112,7 +135,13 @@
             rgba(14, 10, 7, 0.54) 48%,
             rgba(10, 7, 5, 0.86) 100%
         );
+        opacity: 0.94;
+        transition: opacity 0.55s ease;
         pointer-events: none;
+    }
+
+    &.is-active &__overlay {
+        opacity: 0.88;
     }
 
     /* Bottom Caption Area:
@@ -146,11 +175,17 @@
         font-size: calc(27.52 * var(--u));
         line-height: 1;
         color: #efdbb4;
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s ease;
 
         span {
             display: block;
             white-space: nowrap;
         }
+    }
+
+    &.is-active &__title {
+        transform: translateY(-2px);
+        color: #f7e6c4;
     }
 
     &__desc {
@@ -166,14 +201,15 @@
         color: #efdbb4;
         opacity: 0;
         transform: translateY(10px);
-        transition: opacity 0.4s ease, transform 0.45s var(--ease-luxury);
+        transition: opacity 0.18s ease, transform 0.22s ease;
+        transition-delay: 0s;
         pointer-events: none;
     }
 
     &.is-active &__desc {
         opacity: 1;
         transform: translateY(0);
-        transition-delay: 0.15s;
+        transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1) 0.18s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
     }
 }
 
@@ -221,6 +257,11 @@
         width: 100%;
         height: 360px;
         border-radius: 12px;
+
+        &__media img {
+            transform: none !important;
+            filter: none !important;
+        }
 
         &__overlay {
             height: 200px;

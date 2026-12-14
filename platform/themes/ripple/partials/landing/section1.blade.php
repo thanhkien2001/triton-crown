@@ -65,7 +65,10 @@
     $s1Subtitle2 = theme_option('ldp_s1_subtitle_2') ?: 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE';
     $s1Badge     = theme_option('ldp_s1_badge') ?: 'BÀN GIAO 2028';
     $s1CtaText   = theme_option('ldp_s1_cta_text') ?: 'Nhận đặc quyền & báo giá';
-    $s1CtaLink   = theme_option('ldp_s1_cta_link') ?: '#section-lead-form-4';
+    $s1CtaLink   = theme_option('ldp_s1_cta_link') ?: '#popup-bao-gia';
+    if ($s1CtaLink === '#section-footer') {
+        $s1CtaLink = '#popup-bao-gia';
+    }
     $s1Hotline   = theme_option('ldp_s1_hotline') ?: (theme_option('ldp_hotline') ?: '028 5411 8888');
 @endphp
 
@@ -114,7 +117,7 @@
             @if (!empty($heroBgMobile))
                 <source media="(max-width: 768px)" srcset="{{ $heroBgMobile }}" />
             @endif
-            <source srcset="{{ $heroBg1x }} 1x, {{ $heroBg2x }} 2x" type="image/webp" />
+            <source srcset="{{ $heroBg1x }} 1440w, {{ $heroBg2x }} 2880w" sizes="100vw" type="image/webp" />
             <img
                 src="{{ $heroBg1x }}"
                 alt="{{ $s1Subtitle2 }}"

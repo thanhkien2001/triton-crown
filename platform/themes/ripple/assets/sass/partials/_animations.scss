@@ -91,7 +91,7 @@
 .s1-hero__btn--register,
 .s2-btn--register,
 .s5-cta-btn,
-.s5-lead__submit,
+.ldp-lead__submit,
 .ldp-quote-popup__submit,
 .s14-footer__submit {
     overflow: hidden;
@@ -137,7 +137,7 @@
 }
 
 // ── Interactive Expanding Focus Underline across ALL Lead Form Fields ────────
-.s5-lead__field,
+.ldp-lead__field,
 .s14-footer__field,
 .ldp-quote-popup__field {
     &::after {
@@ -196,7 +196,7 @@
     .ldp-float-contact__btn:first-child::after,
     .s2-btn--register::before,
     .s5-cta-btn::before,
-    .s5-lead__submit::before,
+    .ldp-lead__submit::before,
     .ldp-quote-popup__submit::before,
     .s14-footer__submit::before {
         animation: none !important;

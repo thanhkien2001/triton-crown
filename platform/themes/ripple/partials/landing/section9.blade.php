@@ -75,7 +75,6 @@
                 <article
                     class="s9-card s9-card--{{ $item['key'] }}{{ $item['active'] ? ' is-active' : '' }} js-reveal"
                     data-card-index="{{ $index }}"
-                    style="transition-delay: {{ 0.1 + ($index * 0.1) }}s;"
                 >
                     <div class="s9-card__media">
                         <picture>
@@ -83,13 +82,16 @@
                                 <source media="(max-width: 768px)" srcset="{{ $item['img_mobile'] }}" />
                             @endif
                             <source
-                                srcset="{{ $item['img_1x'] }} 1x, {{ $item['img_2x'] }} 2x"
+                                srcset="{{ !empty($item['img_2x']) ? $item['img_1x'] . ' 1440w, ' . $item['img_2x'] . ' 2400w' : $item['img_1x'] }}"
+                                sizes="(max-width: 768px) 100vw, 55vw"
                                 type="image/webp"
                             />
                             <img
                                 src="{{ $item['img_1x'] }}"
                                 alt="{{ $item['title_1'] }} {{ $item['title_2'] }}"
                                 class="s9-card__img"
+                                width="1440"
+                                height="1000"
                                 loading="lazy"
                                 decoding="async"
                             />

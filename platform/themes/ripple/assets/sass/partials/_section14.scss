@@ -1,53 +1,23 @@
 /* ==========================================================================
-   Section 14 — Footer & Đăng Ký Tư Vấn Nhận Đặc Quyền
-   Source: LANDING PAGE copy.pdf p1, y 13516.09–14268.2 (1440×752).
-   All image URLs & text are managed via Theme Options in section14.blade.php.
+   Section 14 — Footer & Đăng Ký Tư Vấn Đặc Quyền (Option 2)
+   Source: LANDING PAGE op2.pdf Page 2, y 2250–3002.11 (1440×752).
+   Pure vertical golden-to-cream gradient matching Ảnh -09.jpg (no waves).
    ========================================================================== */
 
 .s14-footer {
-    --u: min(1.16px, calc(100vw / 1440));
+    --u: var(--u-scale);
     position: relative;
     width: 100%;
-    height: calc(780 * var(--u));
+    height: calc(752 * var(--u));
     overflow: hidden;
-    /* Exact vertical golden-to-cream gradient sampled from PDF y 13516–14268 */
-    background: linear-gradient(
-        180deg,
-        #d89c3d 0%,
-        #daa043 6%,
-        #e1b369 27%,
-        #e8c894 53%,
-        #f0debf 80%,
-        #f6eddc 100%
-    );
-
-    /* Left & Right Wave Overlays (AI_Image.psd / Fm8 & Fm9) */
-    &__wave {
-        position: absolute;
-        object-fit: fill;
-        mix-blend-mode: overlay;
-        opacity: 0.15;
-        pointer-events: none;
-        user-select: none;
-        z-index: 1;
-
-        /* Fm9: left wave */
-        &--left {
-            top: calc(40 * var(--u));
-            left: calc(-197.6 * var(--u));
-            width: calc(597.1 * var(--u));
-            height: calc(730.7 * var(--u));
-        }
-
-        /* Fm8: right wave */
-        &--right {
-            top: calc(80 * var(--u));
-            right: calc(-180.25 * var(--u));
-            width: calc(568.88 * var(--u));
-            height: calc(696.2 * var(--u));
-            transform: scale(-1, -1);
-        }
-    }
+    background: linear-gradient(180deg,
+            #d99e3f 0%,
+            #dca64f 10%,
+            #e0b267 25%,
+            #e6c287 45%,
+            #ecd2a7 65%,
+            #f2e2c7 85%,
+            #f6eedf 100%);
 
     &__container {
         position: relative;
@@ -60,14 +30,20 @@
     }
 
     /* ==========================================================================
-       Left Column: Logo & 2 Office Blocks (x = 127.92px)
+       Left Column: Vertical Logo & 2 Office Blocks (x = 123.4px)
        ========================================================================== */
     &__logo-wrap {
         position: absolute;
-        top: calc(30 * var(--u));
-        left: calc(123 * var(--u));
-        width: calc(250 * var(--u));
-        height: calc(150 * var(--u));
+        top: calc(36 * var(--u));
+        left: calc(120 * var(--u));
+        width: calc(248 * var(--u));
+        height: calc(146 * var(--u));
+
+        picture {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
     }
 
     &__logo {
@@ -78,57 +54,81 @@
     }
 
     /* ==========================================================================
-       Right Column: Consultation Form & Social Buttons (left = 770px)
+       Right Column: Consultation Form & 5 Social Squares (left = 773.8px)
        ========================================================================== */
-    &__form-title {
+    &__eyebrow {
         position: absolute;
-        top: calc(64 * var(--u));
-        left: calc(770 * var(--u));
+        top: calc(76 * var(--u));
+        left: calc(774 * var(--u));
         margin: 0;
         padding: 0;
         font-family: var(--font-deck);
         font-weight: 500;
-        font-size: calc(29 * var(--u));
-        line-height: 1.28;
+        font-size: calc(20.56 * var(--u));
+        line-height: 1.25;
         color: #a42322;
+        text-transform: uppercase;
+    }
+
+    &__form-title {
+        position: absolute;
+        top: calc(105 * var(--u));
+        left: calc(773.7 * var(--u));
+        margin: 0;
+        padding: 0;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(35.86 * var(--u));
+        line-height: 1.16;
+        color: #a42322;
+        text-transform: uppercase;
         white-space: nowrap;
     }
 
-    /* Form Fields */
-    &__field {
+    &__form {
         position: absolute;
-        left: calc(770 * var(--u));
-        width: calc(556 * var(--u));
-        height: calc(52 * var(--u));
-        border-bottom: 1px solid #a42322;
+        top: calc(191.4 * var(--u));
+        left: calc(773.8 * var(--u));
+        width: calc(525.4 * var(--u));
         display: flex;
-        align-items: flex-start;
+        flex-direction: column;
+    }
 
-        &--1 {
-            top: calc(144 * var(--u));
-        }
+    &__row {
+        width: 100%;
 
-        &--2 {
-            top: calc(226 * var(--u));
+        &--split {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: calc(15 * var(--u));
+            margin-top: calc(13.5 * var(--u));
         }
+    }
 
-        &--3 {
-            top: calc(308 * var(--u));
-        }
+    &__field {
+        position: relative;
+        width: 100%;
+        height: calc(48.8 * var(--u));
+        background-color: #ffffff;
     }
 
     &__input {
         width: 100%;
         height: 100%;
-        padding: 0 0 calc(12 * var(--u)) 0;
+        padding: 0 calc(16 * var(--u));
         background: transparent;
         border: none;
         outline: none;
         font-family: var(--font-deck);
         font-weight: 500;
-        font-size: calc(16.5 * var(--u));
+        font-size: 14px;
         line-height: 1.25;
         color: #a42322;
+        -webkit-font-smoothing: auto;
+
+        @media (min-width: 1680px) {
+            font-size: 17px;
+        }
 
         &::placeholder {
             color: #a42322;
@@ -136,53 +136,102 @@
         }
     }
 
-    /* Submit Button */
-    &__submit {
-        position: absolute;
-        top: calc(396 * var(--u));
-        left: calc(770 * var(--u));
-        width: calc(204 * var(--u));
-        height: calc(46 * var(--u));
-        background-color: #f5eee3;
-        border: none;
-        cursor: pointer;
+    &__consent {
         display: flex;
         align-items: center;
+        gap: calc(7.5 * var(--u));
+        margin: calc(41 * var(--u)) 0 0 calc(15 * var(--u));
+        cursor: pointer;
+        user-select: none;
+
+        span {
+            font-family: var(--font-deck);
+            font-weight: 500;
+            font-size: calc(13.19 * var(--u));
+            line-height: 1.3;
+            color: #a42322;
+        }
+    }
+
+    &__checkbox {
+        appearance: none;
+        -webkit-appearance: none;
+        flex: 0 0 calc(10.8 * var(--u));
+        width: calc(10.8 * var(--u));
+        height: calc(10.8 * var(--u));
+        margin: 0;
+        border: 1.5px solid #a42322;
+        background-color: transparent;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:checked {
+            background-color: #a42322;
+        }
+    }
+
+    /* Solid Crimson Submit Button (360.5×47.5, centered under 525.4px form) */
+    &__submit {
+        position: relative;
+        margin: calc(37 * var(--u)) auto 0;
+        width: calc(360.5 * var(--u));
+        height: calc(47.5 * var(--u));
+        padding: 0 calc(20 * var(--u));
+        background-color: #a42322;
+        color: #ffedde;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
         justify-content: center;
-        padding: 0;
+        gap: calc(9 * var(--u));
         transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease;
 
         span {
             font-family: var(--font-deck);
             font-weight: 500;
-            font-size: calc(23 * var(--u));
+            font-size: calc(23.56 * var(--u));
             line-height: 1;
-            color: #a4231e;
+            letter-spacing: 0.02em;
+            color: #ffedde;
+            text-transform: uppercase;
             white-space: nowrap;
         }
 
         &:hover {
             transform: translateY(-2px);
-            background-color: #ffffff;
-            box-shadow: 0 6px 16px rgba(164, 35, 30, 0.18);
+            background-color: #8b1b1a;
+            box-shadow: 0 8px 20px rgba(164, 35, 34, 0.28);
+        }
+
+        &:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
         }
     }
 
-    /* 5 Social Media Buttons */
+    &__submit-icon {
+        width: calc(17 * var(--u));
+        height: calc(17 * var(--u));
+        flex-shrink: 0;
+        color: #ffedde;
+    }
+
+    /* 5 Social Media Buttons (rel_y = 496.4px, left = 773.7px) */
     &__socials {
         position: absolute;
-        top: calc(504 * var(--u));
-        left: calc(770 * var(--u));
+        top: calc(496.4 * var(--u));
+        left: calc(773.7 * var(--u));
         display: flex;
         align-items: center;
-        gap: calc(21.26 * var(--u));
+        gap: calc(21.25 * var(--u));
     }
 
     &__social-btn {
-        width: calc(48.27 * var(--u));
-        height: calc(48.26 * var(--u));
+        width: calc(48.3 * var(--u));
+        height: calc(48.3 * var(--u));
         background-color: #f5eee3;
-        color: #a4231e !important;
+        color: #a42322 !important;
         text-decoration: none !important;
         display: inline-flex;
         align-items: center;
@@ -198,7 +247,7 @@
         &:hover {
             transform: translateY(-2px);
             background-color: #ffffff;
-            box-shadow: 0 6px 14px rgba(164, 35, 30, 0.18);
+            box-shadow: 0 6px 14px rgba(164, 35, 34, 0.18);
         }
     }
 
@@ -208,19 +257,17 @@
         font-size: calc(16.5 * var(--u));
         letter-spacing: -0.02em;
         line-height: 1;
-        color: #a4231e;
+        color: #a42322;
     }
 
     /* ==========================================================================
-       Bottom Divider & Legal Disclaimer
-       Divider: x = [125.13, 1324.51] (w = 1199.38px), rel_y = 647.51px
-       Text:    left = 123.98px, rel_y = 659.32px & 680.72px, 14px Regular
+       Bottom Divider & Legal Disclaimer (rel_y = 647.5px & 659.3px)
        ========================================================================== */
     &__divider {
         position: absolute;
-        top: calc(662 * var(--u));
-        left: calc(125.13 * var(--u));
-        width: calc(1201 * var(--u));
+        top: calc(647.5 * var(--u));
+        left: calc(120.6 * var(--u));
+        width: calc(1199.4 * var(--u));
         height: 1px;
         background-color: #a42322;
         opacity: 0.85;
@@ -228,16 +275,16 @@
 
     &__disclaimer {
         position: absolute;
-        top: calc(678 * var(--u));
-        left: calc(123.98 * var(--u));
-        width: calc(1202 * var(--u));
+        top: calc(659.3 * var(--u));
+        left: calc(119.5 * var(--u));
+        width: calc(1200 * var(--u));
         display: flex;
         flex-direction: column;
-        gap: calc(6 * var(--u));
+        gap: calc(4 * var(--u));
         font-family: var(--font-deck);
         font-weight: 400;
-        font-size: calc(15.5 * var(--u));
-        line-height: 1.42;
+        font-size: calc(14 * var(--u));
+        line-height: 1.5;
         color: #a42322;
 
         p {
@@ -249,33 +296,33 @@
 /* Office Address Blocks (TP. HỒ CHÍ MINH & TP. HÀ NỘI) */
 .s14-office {
     position: absolute;
-    left: calc(127.92 * var(--u));
-    width: calc(545 * var(--u));
+    left: calc(123.4 * var(--u));
+    width: calc(498 * var(--u));
     color: #a42322;
 
     &--hcm {
-        top: calc(215 * var(--u));
+        top: calc(237.5 * var(--u));
     }
 
     &--hn {
-        top: calc(436 * var(--u));
+        top: calc(430.1 * var(--u));
     }
 
     &__title {
-        margin: 0 0 calc(10 * var(--u));
+        margin: 0 0 calc(9 * var(--u));
         font-family: var(--font-deck);
         font-weight: 600;
-        font-size: calc(21 * var(--u));
+        font-size: calc(18 * var(--u));
         line-height: 1.15;
         color: #a42322;
     }
 
     &__line {
-        margin: 0 0 calc(6 * var(--u));
+        margin: 0 0 calc(2 * var(--u));
         font-family: var(--font-deck);
         font-weight: 400;
-        font-size: calc(16.5 * var(--u));
-        line-height: calc(25.5 * var(--u));
+        font-size: calc(14 * var(--u));
+        line-height: calc(23.4 * var(--u));
         color: #a42322;
 
         strong {
@@ -300,23 +347,7 @@
     .s14-footer {
         --u: 1px;
         height: auto;
-        padding: 44px 20px 40px;
-
-        &__wave {
-            width: 340px;
-            height: 410px;
-
-            &--left {
-                top: 20px;
-                left: -180px;
-            }
-
-            &--right {
-                top: auto;
-                bottom: 20px;
-                right: -180px;
-            }
-        }
+        padding: 40px 20px 36px;
 
         &__container {
             width: 100%;
@@ -324,14 +355,14 @@
             height: auto;
             display: flex;
             flex-direction: column;
-            gap: 36px;
+            gap: 32px;
         }
 
         &__left,
         &__right {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 20px;
         }
 
         &__logo-wrap {
@@ -339,54 +370,87 @@
             top: auto;
             left: auto;
             width: 210px;
-            height: 126px;
+            height: 124px;
+        }
+
+        &__eyebrow {
+            position: relative;
+            top: auto;
+            left: auto;
+            font-size: 15px;
+            margin-bottom: -14px;
         }
 
         &__form-title {
             position: relative;
             top: auto;
             left: auto;
-            font-size: 22px;
-            line-height: 1.3;
+            font-size: 25px;
+            line-height: 1.2;
             white-space: normal;
         }
 
         &__form {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        &__field {
-            position: relative !important;
-            top: auto !important;
-            left: auto !important;
-            width: 100%;
-            height: 42px;
-        }
-
-        &__input {
-            font-size: 15.5px;
-            padding-bottom: 8px;
-        }
-
-        &__submit {
             position: relative;
             top: auto;
             left: auto;
-            width: 190px;
+            width: 100%;
+        }
+
+        &__row--split {
+            grid-template-columns: 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        &__field {
             height: 44px;
-            margin-top: 4px;
+        }
+
+        &__input {
+            font-size: 14px;
+            padding: 0 14px;
+        }
+
+        &__consent {
+            margin: 18px 0 0 0;
+            align-items: flex-start;
+            gap: 8px;
 
             span {
-                font-size: 19px;
+                font-size: 12.5px;
+                line-height: 1.45;
             }
+        }
+
+        &__checkbox {
+            flex: 0 0 14px;
+            width: 14px;
+            height: 14px;
+            margin-top: 2px;
+        }
+
+        &__submit {
+            margin: 22px auto 0;
+            width: 100%;
+            max-width: 300px;
+            height: 46px;
+
+            span {
+                font-size: 18px;
+            }
+        }
+
+        &__submit-icon {
+            width: 16px;
+            height: 16px;
         }
 
         &__socials {
             position: relative;
             top: auto;
             left: auto;
+            justify-content: center;
             gap: 14px;
             flex-wrap: wrap;
         }
@@ -408,7 +472,7 @@
         &__bottom {
             display: flex;
             flex-direction: column;
-            gap: 16px;
+            gap: 14px;
         }
 
         &__divider {
@@ -423,7 +487,7 @@
             top: auto;
             left: auto;
             width: 100%;
-            font-size: 13.5px;
+            font-size: 13px;
             line-height: 1.5;
         }
     }
@@ -435,14 +499,14 @@
         width: 100%;
 
         &__title {
-            font-size: 19px;
-            margin-bottom: 8px;
+            font-size: 17px;
+            margin-bottom: 6px;
         }
 
         &__line {
-            font-size: 15.5px;
+            font-size: 14px;
             line-height: 1.55;
-            margin-bottom: 5px;
+            margin-bottom: 4px;
         }
     }
 }

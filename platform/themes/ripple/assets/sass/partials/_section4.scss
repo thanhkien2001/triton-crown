@@ -6,7 +6,7 @@
    ========================================================================== */
 
 .s4-overview {
-    --u: min(1px, calc(100vw / 1440));
+    --u: var(--u-scale);
     position: relative;
     width: 100%;
     height: calc(1209 * var(--u));
@@ -88,7 +88,7 @@
     }
 }
 
-@media (min-width: 2009px) {
+@media (min-width: 2290px) {
     .s4-building {
         width: 100%;
         height: calc(764 * (100vw / 2008));

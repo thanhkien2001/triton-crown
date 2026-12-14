@@ -116,7 +116,7 @@
                 @if (!empty($s4BuildingMobile))
                     <source media="(max-width: 768px)" srcset="{{ $s4BuildingMobile }}" />
                 @endif
-                <source srcset="{{ $s4Building1x }} 1x, {{ $s4Building2x }} 2x" type="image/webp" />
+                <source srcset="{{ $s4Building1x }} 2008w, {{ $s4Building2x }} 4016w" sizes="100vw" type="image/webp" />
                 <img
                     src="{{ $s4Building1x }}"
                     alt="{{ $s4TitleLine1 }}"

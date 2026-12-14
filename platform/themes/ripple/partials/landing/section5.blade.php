@@ -35,7 +35,10 @@
     $s5Hl3     = theme_option('ldp_s5_hl_3') ?: 'TRITON CROWN';
     $s5Hl4     = theme_option('ldp_s5_hl_4') ?: 'ngay hôm nay';
     $s5CtaText = theme_option('ldp_s5_cta_text') ?: 'ĐĂNG KÝ TƯ VẤN';
-    $s5CtaLink = theme_option('ldp_s5_cta_link') ?: '#section-lead-form-4';
+    $s5CtaLink = theme_option('ldp_s5_cta_link') ?: '#popup-bao-gia';
+    if ($s5CtaLink === '#section-footer') {
+        $s5CtaLink = '#popup-bao-gia';
+    }
 
     // 2. Danh sách 4 Lý Do (hỗ trợ cả Repeater động và 4 trường cố định 1..4)
     $s5Reasons = [];

@@ -40,6 +40,8 @@ if (! is_dir($v2Dir)) {
 
 $mediaCatalog = [
     ['file' => 'landing-v2/sec1-hero-bg.webp',    'name' => 'sec1-v2-hero-bg',    'alt' => 'Triton Crown Hero Banner 1x',     'mime' => 'image/webp'],
+    ['file' => 'landing-v2/favicon.png',          'name' => 'triton-crown-favicon', 'alt' => 'Triton Crown Favicon',          'mime' => 'image/png'],
+    ['file' => 'landing-v2/og-triton-crown.jpg',  'name' => 'triton-crown-og',      'alt' => 'Phú Mỹ Hưng Triton Crown - Tuyệt Tác Trung Tâm Hồ Bán Nguyệt', 'mime' => 'image/jpeg'],
     ['file' => 'landing-v2/sec1-hero-bg-2x.webp', 'name' => 'sec1-v2-hero-bg-2x', 'alt' => 'Triton Crown Hero Banner 2x',     'mime' => 'image/webp'],
     ['file' => 'landing-v2/logo_hero.webp',       'name' => 'logo-hero',          'alt' => 'Triton Crown Emblem',             'mime' => 'image/webp'],
     ['file' => 'landing-v2/brand_title.svg',      'name' => 'brand-title',        'alt' => 'Triton Crown Brand Title',        'mime' => 'image/svg+xml'],
@@ -56,14 +58,33 @@ $mediaCatalog = [
     ['file' => 'landing-v2/sec5-reason-3-2x.webp','name' => 'sec5-v2-reason-3-2x','alt' => 'Triton Crown Lý Do 03 (2x)',      'mime' => 'image/webp'],
     ['file' => 'landing-v2/sec5-reason-4.webp',   'name' => 'sec5-v2-reason-4',   'alt' => 'Triton Crown Lý Do 04 (1x)',      'mime' => 'image/webp'],
     ['file' => 'landing-v2/sec5-reason-4-2x.webp','name' => 'sec5-v2-reason-4-2x','alt' => 'Triton Crown Lý Do 04 (2x)',      'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-1.webp',       'name' => 's11-v2-slide-1',       'alt' => 'Triton Crown Hồ Bơi Sang Trọng',  'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-1-thumb.webp', 'name' => 's11-v2-slide-1-thumb', 'alt' => 'Thumb Hồ Bơi Sang Trọng',         'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-2.webp',       'name' => 's11-v2-slide-2',       'alt' => 'Triton Crown Phòng Tiệc Riêng Tư','mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-2-thumb.webp', 'name' => 's11-v2-slide-2-thumb', 'alt' => 'Thumb Phòng Tiệc Riêng Tư',       'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-3.webp',       'name' => 's11-v2-slide-3',       'alt' => 'Triton Crown Thư Viện Đọc Sách',  'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-3-thumb.webp', 'name' => 's11-v2-slide-3-thumb', 'alt' => 'Thumb Thư Viện Đọc Sách',         'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-4.webp',       'name' => 's11-v2-slide-4',       'alt' => 'Triton Crown Phòng Gym & Yoga',   'mime' => 'image/webp'],
-    ['file' => 'landing-v2/s11-slide-4-thumb.webp', 'name' => 's11-v2-slide-4-thumb', 'alt' => 'Thumb Phòng Gym & Yoga',          'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s9-card-1.webp',       'name' => 's9-v2-card-1',       'alt' => 'Signature Residences (1x)',       'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s9-card-1-2x.webp',    'name' => 's9-v2-card-1-2x',    'alt' => 'Signature Residences (2x)',       'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s9-card-2.webp',       'name' => 's9-v2-card-2',       'alt' => 'Sky Residences (1x)',             'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s9-card-2-2x.webp',    'name' => 's9-v2-card-2-2x',    'alt' => 'Sky Residences (2x)',             'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s9-card-3.webp',       'name' => 's9-v2-card-3',       'alt' => 'Crown Shops (1x)',                'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s9-card-3-2x.webp',    'name' => 's9-v2-card-3-2x',    'alt' => 'Crown Shops (2x)',                'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-1.webp',       'name' => 's11-v2-slide-1',       'alt' => 'Triton Crown Hồ Bơi Sang Trọng (1x)',    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-1-2x.webp',    'name' => 's11-v2-slide-1-2x',    'alt' => 'Triton Crown Hồ Bơi Sang Trọng (2x)',    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-1-thumb.webp', 'name' => 's11-v2-slide-1-thumb', 'alt' => 'Thumb Hồ Bơi Sang Trọng',                'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-2.webp',       'name' => 's11-v2-slide-2',       'alt' => 'Triton Crown Phòng Tiệc Riêng Tư (1x)',  'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-2-2x.webp',    'name' => 's11-v2-slide-2-2x',    'alt' => 'Triton Crown Phòng Tiệc Riêng Tư (2x)',  'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-2-thumb.webp', 'name' => 's11-v2-slide-2-thumb', 'alt' => 'Thumb Phòng Tiệc Riêng Tư',              'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-3.webp',       'name' => 's11-v2-slide-3',       'alt' => 'Triton Crown Thư Viện Đọc Sách (1x)',    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-3-2x.webp',    'name' => 's11-v2-slide-3-2x',    'alt' => 'Triton Crown Thư Viện Đọc Sách (2x)',    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-3-thumb.webp', 'name' => 's11-v2-slide-3-thumb', 'alt' => 'Thumb Thư Viện Đọc Sách',                'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-4.webp',       'name' => 's11-v2-slide-4',       'alt' => 'Triton Crown Phòng Gym & Yoga (1x)',     'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-4-2x.webp',    'name' => 's11-v2-slide-4-2x',    'alt' => 'Triton Crown Phòng Gym & Yoga (2x)',     'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-4-thumb.webp', 'name' => 's11-v2-slide-4-thumb', 'alt' => 'Thumb Phòng Gym & Yoga',                 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s10-master-plan.webp',    'name' => 's10-v2-master-plan',    'alt' => 'Mặt Bằng Tổng Thể Triton Crown (1x)',    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s10-master-plan-2x.webp', 'name' => 's10-v2-master-plan-2x', 'alt' => 'Mặt Bằng Tổng Thể Triton Crown (2x)',    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s10-ground-floor.webp',   'name' => 's10-v2-ground-floor',   'alt' => 'Mặt Bằng Tầng Trệt Triton Crown (1x)',   'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s10-ground-floor-2x.webp','name' => 's10-v2-ground-floor-2x','alt' => 'Mặt Bằng Tầng Trệt Triton Crown (2x)',   'mime' => 'image/webp'],
+    ['file' => 'landing-v2/lead-poster.webp',        'name' => 'lead-v2-poster',        'alt' => 'Triton Crown Poster Tư Vấn Đặc Quyền (1x)', 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/lead-poster-2x.webp',     'name' => 'lead-v2-poster-2x',     'alt' => 'Triton Crown Poster Tư Vấn Đặc Quyền (2x)', 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/popup-poster.webp',       'name' => 'popup-v2-poster',       'alt' => 'Triton Crown Popup Poster (1x)',            'mime' => 'image/webp'],
+    ['file' => 'landing-v2/popup-poster-2x.webp',    'name' => 'popup-v2-poster-2x',    'alt' => 'Triton Crown Popup Poster (2x)',            'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s14-footer-logo.png',     'name' => 's14-v2-footer-logo',    'alt' => 'Triton Crown Footer Logo',                  'mime' => 'image/png'],
 ];
 
 foreach ($mediaCatalog as $item) {
@@ -102,11 +123,29 @@ foreach ($mediaCatalog as $item) {
     }
 }
 
-// 3. Upsert Section 1 & Section 2 Theme Options into settings table
+// 3. Upsert General SEO, Branding & All Landing Page Theme Options into settings table
 $v2Options = [
-    // Section 1
-    'ldp_hotline'        => '028 5411 8888',
-    'ldp_float_target'   => '#section-lead-form-4',
+    // General & SEO (Admin -> Appearance -> Theme Options -> General & Logo)
+    'site_title'         => 'Phú Mỹ Hưng Triton Crown – Tuyệt Tác Trung Tâm Hồ Bán Nguyệt',
+    'show_site_name'     => '0',
+    'seo_title'          => 'Phú Mỹ Hưng Triton Crown | Chỉ 297 Căn Hộ Hạng Sang Trung Tâm Hồ Bán Nguyệt',
+    'seo_description'    => 'Phú Mỹ Hưng Triton Crown – Bộ sưu tập giới hạn 297 căn hộ hạng sang ngay trung tâm Hồ Bán Nguyệt (The Crescent Lake), Phú Mỹ Hưng 2.0. 4 mặt tiền đường lớn, hơn 1.200m² tiện ích nghỉ dưỡng 5* chuẩn Luxury châu Âu, bàn giao dự kiến 2028.',
+    'site_description'   => 'Phú Mỹ Hưng Triton Crown – Tuyệt tác căn hộ hạng sang giới hạn 297 căn ngay trung tâm Hồ Bán Nguyệt, Khu đô thị Phú Mỹ Hưng 2.0, TP. Hồ Chí Minh.',
+    'seo_og_image'       => 'landing-v2/og-triton-crown.jpg',
+    'favicon'            => 'landing-v2/favicon.png',
+    'logo'               => 'landing-v2/s14-footer-logo.png',
+    'primary_color'      => '#A42322',
+    'address'            => 'Tầng trệt, Tòa nhà Crescent Residence 3, 109 Tôn Dật Tiên, Khu đô thị Phú Mỹ Hưng, Phường Tân Mỹ, TP. Hồ Chí Minh',
+    'contact_email'      => 'phumyhung@phumyhung.vn',
+    'phone'              => '028 5411 8888',
+    'website'            => 'https://phumyhung.vn',
+    'copyright'          => '© 2026 Công ty TNHH Phát triển Phú Mỹ Hưng. Bảo lưu mọi quyền.',
+
+    // LDP General & SEO
+    'ldp_seo_title'       => 'Phú Mỹ Hưng Triton Crown | Chỉ 297 Căn Hộ Hạng Sang Trung Tâm Hồ Bán Nguyệt',
+    'ldp_seo_description' => 'Phú Mỹ Hưng Triton Crown – Bộ sưu tập giới hạn 297 căn hộ hạng sang ngay trung tâm Hồ Bán Nguyệt (The Crescent Lake), Phú Mỹ Hưng 2.0. 4 mặt tiền đường lớn, hơn 1.200m² tiện ích nghỉ dưỡng 5* chuẩn Luxury châu Âu, bàn giao dự kiến 2028.',
+    'ldp_hotline'         => '028 5411 8888',
+    'ldp_float_target'    => '#popup-bao-gia',
     'ldp_s1_bg'          => 'landing-v2/sec1-hero-bg.webp',
     'ldp_s1_bg_2x'       => 'landing-v2/sec1-hero-bg-2x.webp',
     'ldp_s1_emblem'      => 'landing-v2/logo_hero.webp',
@@ -116,7 +155,7 @@ $v2Options = [
     'ldp_s1_subtitle_2'  => 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE',
     'ldp_s1_badge'       => 'BÀN GIAO 2028',
     'ldp_s1_cta_text'    => 'Nhận đặc quyền & báo giá',
-    'ldp_s1_cta_link'    => '#section-lead-form-4',
+    'ldp_s1_cta_link'    => '#popup-bao-gia',
     'ldp_s1_hotline'     => '028 5411 8888',
 
     // Section 2
@@ -126,7 +165,7 @@ $v2Options = [
     'ldp_s2_subtitle'         => 'Tuyệt tác ngay trung tâm',
     'ldp_s2_title'            => 'Hồ Bán Nguyệt',
     'ldp_s2_btn_text'         => 'Nhận đặc quyền & báo giá',
-    'ldp_s2_btn_link'         => '#section-lead-form-4',
+    'ldp_s2_btn_link'         => '#popup-bao-gia',
     'ldp_s2_hotline'          => '028 5411 8888',
     'ldp_s2_pin_b_label'      => 'THÁP B',
     'ldp_s2_pin_a_label'      => 'THÁP A',
@@ -181,7 +220,7 @@ $v2Options = [
     'ldp_s5_hl_3'              => 'TRITON CROWN',
     'ldp_s5_hl_4'              => 'ngay hôm nay',
     'ldp_s5_cta_text'          => 'ĐĂNG KÝ TƯ VẤN',
-    'ldp_s5_cta_link'          => '#section-lead-form-4',
+    'ldp_s5_cta_link'          => '#popup-bao-gia',
     'ldp_s5_slide1_num'        => '01',
     'ldp_s5_slide1_img'        => 'landing-v2/sec5-reason-1.webp',
     'ldp_s5_slide1_img_2x'     => 'landing-v2/sec5-reason-1-2x.webp',
@@ -199,6 +238,24 @@ $v2Options = [
     'ldp_s5_slide4_img_2x'     => 'landing-v2/sec5-reason-4-2x.webp',
     'ldp_s5_slide4_desc'       => 'Bảo chứng bởi uy tín Phú Mỹ Hưng – Hơn 30 năm kiến tạo khu đô thị kiểu mẫu đầu tiên tại Việt Nam, hợp tác cùng đội ngũ tư vấn kiến trúc và nội thất danh tiếng quốc tế.',
 
+    // Section 9 (3 Dòng Sản Phẩm — ảnh 5K gốc xuất 1440×1000 1x & 2400×1666 2x sắc nét)
+    'ldp_s9_title'             => 'ĐA DẠNG SẢN PHẨM CHO MỌI NHU CẦU',
+    'ldp_s9_p1_img'            => 'landing-v2/s9-card-1.webp',
+    'ldp_s9_p1_img_2x'         => 'landing-v2/s9-card-1-2x.webp',
+    'ldp_s9_p1_title1'         => 'SIGNATURE',
+    'ldp_s9_p1_title2'         => 'RESIDENCES',
+    'ldp_s9_p1_desc'           => 'Bộ sưu tập căn hộ hạng sang từ 1 – 4 phòng ngủ với thiết kế không gian mở tinh tế, đón trọn ánh sáng tự nhiên và tầm nhìn khoáng đạt về Hồ Bán Nguyệt.',
+    'ldp_s9_p2_img'            => 'landing-v2/s9-card-2.webp',
+    'ldp_s9_p2_img_2x'         => 'landing-v2/s9-card-2-2x.webp',
+    'ldp_s9_p2_title1'         => 'SKY',
+    'ldp_s9_p2_title2'         => 'RESIDENCES',
+    'ldp_s9_p2_desc'           => 'Giới hạn chỉ 7 căn, diện tích 215 – 385,92 m², không gian sống biệt lập cùng tầm nhìn khoáng đạt bao trọn đô thị cho những chủ nhân danh giá.',
+    'ldp_s9_p3_img'            => 'landing-v2/s9-card-3.webp',
+    'ldp_s9_p3_img_2x'         => 'landing-v2/s9-card-3-2x.webp',
+    'ldp_s9_p3_title1'         => 'CROWN',
+    'ldp_s9_p3_title2'         => 'SHOPS',
+    'ldp_s9_p3_desc'           => '28 sản phẩm thương mại dịch vụ và 04 Shophouses phiên bản giới hạn tọa lạc ngay khối đế 4 mặt tiền đường sầm uất bậc nhất trung tâm Phú Mỹ Hưng 2.0.',
+
     // Section 11 (Tiện ích 5* Resort Living — đặt ngay bên dưới Section 9, cập nhật bộ ảnh Option 2)
     'ldp_s11_title_line1'      => 'ĐẶC QUYỀN TÔN VINH VỊ THẾ',
     'ldp_s11_title_line2'      => 'HƠN 1.200M2 TIỆN ÍCH 5* CHUẨN RESORT LIVING',
@@ -206,28 +263,134 @@ $v2Options = [
         [
             ['key' => 'title',        'value' => 'HỒ BƠI SANG TRỌNG'],
             ['key' => 'image',        'value' => 'landing-v2/s11-slide-1.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-1-2x.webp'],
             ['key' => 'image_mobile', 'value' => ''],
             ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-1-thumb.webp'],
         ],
         [
             ['key' => 'title',        'value' => 'PHÒNG TIỆC RIÊNG TƯ SANG TRỌNG'],
             ['key' => 'image',        'value' => 'landing-v2/s11-slide-2.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-2-2x.webp'],
             ['key' => 'image_mobile', 'value' => ''],
             ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-2-thumb.webp'],
         ],
         [
             ['key' => 'title',        'value' => 'THƯ VIỆN & KHÔNG GIAN ĐỌC SÁCH'],
             ['key' => 'image',        'value' => 'landing-v2/s11-slide-3.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-3-2x.webp'],
             ['key' => 'image_mobile', 'value' => ''],
             ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-3-thumb.webp'],
         ],
         [
             ['key' => 'title',        'value' => 'PHÒNG GYM & YOGA TẦM NHÌN CAO'],
             ['key' => 'image',        'value' => 'landing-v2/s11-slide-4.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-4-2x.webp'],
             ['key' => 'image_mobile', 'value' => ''],
             ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-4-thumb.webp'],
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+
+    // Section 10 (Mặt Bằng Tổng Thể & Mặt Bằng Tầng — Option 2: đặt dưới Section 11, trên Footer)
+    'ldp_s10_title_line1'            => 'MẶT BẰNG TỔNG THỂ',
+    'ldp_s10_title_line2'            => '& MẶT BẰNG TẦNG',
+    'ldp_s10_tab_master'             => 'TỔNG THỂ',
+    'ldp_s10_tab_ta'                 => 'THÁP A',
+    'ldp_s10_tab_tb'                 => 'THÁP B',
+    'ldp_s10_map_img'                => 'landing-v2/s10-master-plan.webp',
+    'ldp_s10_map_img_2x'             => 'landing-v2/s10-master-plan-2x.webp',
+    'ldp_s10_floor_default_img'      => 'landing-v2/s10-ground-floor.webp',
+    'ldp_s10_floor_default_img_2x'   => 'landing-v2/s10-ground-floor-2x.webp',
+    'ldp_s10_ta_heading_vi'          => 'THÁP A',
+    'ldp_s10_ta_heading_en'          => '/ TOWER A',
+    'ldp_s10_ta_floors_vi'           => 'CAO 16 TẦNG',
+    'ldp_s10_ta_floors_en'           => '/ 16 floors',
+    'ldp_s10_ta_sig_title'           => 'Dòng sản phẩm chủ đạo / Signature Collection:',
+    'ldp_s10_ta_sig_count'           => '148 căn / Units',
+    'ldp_s10_ta_sig_rows'            => "1 PN / Bedroom|16 căn / Units|59.15 - 67.63 m²\n2 PN / Bedrooms|82 căn / Units|86.63 - 121.01 m²\n3 PN / Bedrooms|46 căn / Units|120.96 - 168.51 m²\n4 PN / Bedrooms|4 căn / Units|168.55 - 190.41 m²",
+    'ldp_s10_ta_tophouse'            => 'Tophouses|2 căn / Units|249.57 - 361.17 m²',
+    'ldp_s10_ta_lim_title'           => 'Bộ sưu tập giới hạn / Limited Edition Collection:',
+    'ldp_s10_ta_shophouse'           => 'Shophouses|4 căn / Units|678.93 - 772.63 m²',
+    'ldp_s10_ta_shops_label'         => 'Sản phẩm TMDV / Shops:',
+    'ldp_s10_ta_shops_val'           => '17 Cửa Hàng / Units',
+    'ldp_s10_tb_heading_vi'          => 'THÁP B',
+    'ldp_s10_tb_heading_en'          => '/ TOWER B',
+    'ldp_s10_tb_floors_vi'           => 'CAO 18 TẦNG',
+    'ldp_s10_tb_floors_en'           => '/ 18 floors',
+    'ldp_s10_tb_sig_title'           => 'Dòng sản phẩm chủ đạo / Signature Collection:',
+    'ldp_s10_tb_sig_count'           => '142 căn / Units',
+    'ldp_s10_tb_sig_rows'            => "1 PN / Bedroom|13 căn / Units|64.46 - 66.36 m²\n2 PN / Bedrooms|45 căn / Units|83.39 - 89.99 m²\n3 PN / Bedrooms|76 căn / Units|134.49 - 221.92 m²\n4 PN / Bedrooms|8 căn / Units|225.66 m²",
+    'ldp_s10_tb_tophouse'            => 'Tophouses|5 căn / Units|215.70 - 385.92 m²',
+    'ldp_s10_tb_shops_label'         => 'Sản phẩm TMDV / Shops:',
+    'ldp_s10_tb_shops_val'           => '11 Cửa Hàng / Units',
+    'ldp_s10_ta_floors'              => json_encode(array_map(static function (string $lbl): array {
+        return [
+            ['key' => 'label',        'value' => $lbl],
+            ['key' => 'image',        'value' => ''],
+            ['key' => 'image_mobile', 'value' => ''],
+        ];
+    }, [
+        'BASEMENT', 'TẦNG 1', 'TẦNG 2', 'TẦNG 3', 'TẦNG 4', 'TẦNG 5', 'TẦNG 6', 'TẦNG 7', 'TẦNG 8',
+        'TẦNG 9', 'TẦNG 10', 'TẦNG 11', 'TẦNG 12', 'TẦNG 12A', 'TẦNG 14', 'TẦNG 15', 'TẦNG 16', 'ROOFTOP FLOOR PLAN',
+    ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    'ldp_s10_tb_floors'              => json_encode(array_map(static function (string $lbl): array {
+        return [
+            ['key' => 'label',        'value' => $lbl],
+            ['key' => 'image',        'value' => ''],
+            ['key' => 'image_mobile', 'value' => ''],
+        ];
+    }, [
+        'BASEMENT', 'TẦNG 1', 'TẦNG 2', 'TẦNG 3', 'TẦNG 4', 'TẦNG 5', 'TẦNG 6', 'TẦNG 7', 'TẦNG 8', 'TẦNG 9',
+        'TẦNG 10', 'TẦNG 11', 'TẦNG 12', 'TẦNG 12A', 'TẦNG 14', 'TẦNG 15', 'TẦNG 16', 'TẦNG 17', 'TẦNG 18', 'ROOFTOP FLOOR PLAN',
+    ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+
+    // Section Lead (Đăng Ký Tư Vấn Đặc Quyền — Option 2, đặt ngay trên Footer)
+    'ldp_lead_wave_img'              => 'landing-v2/sec3-wave-pattern.png',
+    'ldp_lead_poster_img'            => 'landing-v2/lead-poster.webp',
+    'ldp_lead_poster_img_2x'         => 'landing-v2/lead-poster-2x.webp',
+    'ldp_lead_poster_alt'            => 'Triton Crown Phú Mỹ Hưng - Tâm điểm tương lai ngay trái tim Hồ Bán Nguyệt',
+    'ldp_lead_eyebrow'               => 'ĐĂNG KÝ TƯ VẤN',
+    'ldp_lead_title'                 => 'TƯ VẤN ĐẶC QUYỀN',
+    'ldp_lead_ph_name'               => 'Họ và tên',
+    'ldp_lead_ph_email'              => 'Email',
+    'ldp_lead_ph_phone'              => 'Số điện thoại',
+    'ldp_lead_consent'               => 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân',
+    'ldp_lead_btn_text'              => 'ĐĂNG KÝ',
+
+    // Section 14 (Footer — Option 2)
+    'ldp_s14_logo'                   => 'landing-v2/s14-footer-logo.png',
+    'ldp_s14_hcm_title'              => 'TP. HỒ CHÍ MINH',
+    'ldp_s14_hcm_address'            => 'Tầng trệt, Tòa nhà Crescent Residence 3, 109 Tôn Dật Tiên, Khu đô thị Phú Mỹ Hưng, Phường Tân Mỹ, Thành Phố Hồ Chí Minh',
+    'ldp_s14_hcm_hotline'            => '028 5411 8888',
+    'ldp_s14_hcm_email'              => 'phumyhung@phumyhung.vn',
+    'ldp_s14_hcm_hours'              => '8:00~19:00, cả Chủ nhật & Lễ',
+    'ldp_s14_hn_title'               => 'TP. HÀ NỘI',
+    'ldp_s14_hn_address'             => '677 Lạc Long Quân, Tây Hồ, Hà Nội',
+    'ldp_s14_hn_hotline'             => '024 3936 2640',
+    'ldp_s14_hn_email'               => 'phumyhunghanoi@pmh.com.vn',
+    'ldp_s14_hn_hours'               => '8:00~19:00, cả Chủ nhật & Lễ',
+    'ldp_s14_form_eyebrow'           => 'ĐĂNG KÝ TƯ VẤN',
+    'ldp_s14_form_title'             => 'TƯ VẤN ĐẶC QUYỀN',
+    'ldp_s14_ph_name'                => 'Họ và tên',
+    'ldp_s14_ph_email'               => 'Email',
+    'ldp_s14_ph_phone'               => 'Số điện thoại',
+    'ldp_s14_consent'                => 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân',
+    'ldp_s14_btn_text'               => 'ĐĂNG KÝ',
+    'ldp_s14_disclaimer_1'           => 'Lưu ý: Thông tin và hình ảnh trên website dự án mang tính chất tham khảo. Mọi thông tin trên website này có thể thay đổi bất kỳ mà không cần thông báo trước.',
+    'ldp_s14_disclaimer_2'           => 'Thông tin dự án, sản phẩm chính thức liên quan đến căn hộ sẽ căn cứ vào Hợp đồng mua bán.',
+
+    // Popup Đăng Ký Tư Vấn Đặc Quyền (Option 2: Page 3 PDF, giữ tắt auto-open mặc định)
+    'ldp_popup_enabled'              => 'no',
+    'ldp_popup_delay'                => '2.5',
+    'ldp_popup_poster_img'           => 'landing-v2/popup-poster.webp',
+    'ldp_popup_poster_img_2x'        => 'landing-v2/popup-poster-2x.webp',
+    'ldp_popup_poster_alt'           => 'Triton Crown Phú Mỹ Hưng - Tâm điểm tương lai ngay trái tim Hồ Bán Nguyệt',
+    'ldp_popup_eyebrow'              => 'ĐĂNG KÝ TƯ VẤN',
+    'ldp_popup_title'                => 'TƯ VẤN ĐẶC QUYỀN',
+    'ldp_popup_ph_name'              => 'Họ và tên',
+    'ldp_popup_ph_email'             => 'Email',
+    'ldp_popup_ph_phone'             => 'Số điện thoại',
+    'ldp_popup_disclaimer'           => 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân',
+    'ldp_popup_btn_text'             => 'ĐĂNG KÝ',
 ];
 
 foreach ($v2Options as $key => $val) {
@@ -270,15 +433,31 @@ $deprecatedKeys = [
     'theme-ripple-ldp_s5_mini_1',
     'theme-ripple-ldp_s5_mini_2',
     'theme-ripple-ldp_s5_mini_3',
+    'theme-ripple-ldp_s5_wave_img',
+    'theme-ripple-ldp_s10_map_title',
+    'theme-ripple-ldp_s10_info_title',
+    'theme-ripple-ldp_s10_info_subtitle',
+    'theme-ripple-ldp_s10_kpis',
+    'theme-ripple-ldp_s10_loc_val',
+    'theme-ripple-ldp_s10_area_val',
+    'theme-ripple-ldp_s10_cov_val',
+    'theme-ripple-ldp_s10_note_title',
+    'theme-ripple-ldp_s10_note_text',
+    'theme-ripple-ldp_s14_wave_img',
+    'theme-ripple-ldp_popup_badge',
+    'theme-ripple-ldp_popup_subtitle',
+    'theme-ripple-ldp_popup_ph_interest',
 ];
 DB::table('settings')->whereIn('key', $deprecatedKeys)->delete();
 DB::table('settings')
     ->where(function ($q) {
-        $q->where('key', 'like', 'theme-ripple-ldp_s6_%')
+        $q->where('key', 'like', 'theme-ripple-ldp_s5_lead_%')
+          ->orWhere('key', 'like', 'theme-ripple-ldp_s6_%')
           ->orWhere('key', 'like', 'theme-ripple-ldp_s7_%')
           ->orWhere('key', 'like', 'theme-ripple-ldp_s8_%')
-          ->orWhere('key', 'like', 'theme-ripple-ldp_s10_%');
+          ->orWhere('key', 'like', 'theme-ripple-ldp_s12_%')
+          ->orWhere('key', 'like', 'theme-ripple-ldp_s13_%');
     })
     ->delete();
 
-echo "Seeded Section 1, 2, 4, 5 & 11 media & settings cleanly (" . count($v2Options) . " theme options).\n";
+echo "Seeded Section 1, 2, 4, 5, 10, 11, Lead, 14 & Popup media & settings cleanly (" . count($v2Options) . " theme options).\n";

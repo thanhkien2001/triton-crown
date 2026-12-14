@@ -6,7 +6,7 @@
 
 // ── Top Navigation Bar (PDF y = 0..64.23) ───────────────────────────────────
 .s1-navbar {
-    --u: min(1px, calc(100vw / 1440));
+    --u: var(--u-nav);
     position: fixed;
     top: 0;
     left: 0;
@@ -154,7 +154,7 @@
 
 // ── Hero Banner Section (PDF Option 2: y = 0..900, 1440×900) ─────────────────
 .s1-hero {
-    --u: max(min(1px, calc(100vw / 1440)), calc(100vh / 900));
+    --u: max(var(--u-scale), calc(100vh / 900));
     position: relative;
     width: 100%;
     height: max(100vh, calc(900 * var(--u)));
@@ -540,11 +540,14 @@
             left: auto;
             font-size: clamp(23px, 6.2vw, 32px);
             line-height: 1.24;
-            margin: 0 0 6px;
+            margin: 0 0 8px;
 
             &::before {
-                width: 92%;
-                height: 12px;
+                top: auto;
+                bottom: -0.06em;
+                width: min(96%, 16.3em);
+                height: 0.31em;
+                filter: blur(0.8px);
             }
         }
 

@@ -1,0 +1,671 @@
+/* ==========================================================================
+   Section 10 — Mặt Bằng Tổng Thể & Mặt Bằng Tầng (Option 2)
+   Source: LANDING PAGE op2.pdf Page 2, y 0–900 (TỔNG THỂ) & y 900–1800 (THÁP A/B).
+   Artboard: 1440×900 — Left Plan Stage: 925px (#f5eddf), Right Accordion Panel: 515px.
+   ========================================================================== */
+
+.s10-floorplan {
+    --u: var(--u-scale);
+    position: relative;
+    width: 100%;
+    height: calc(900 * var(--u));
+    overflow: hidden;
+    background-color: #f5eddf;
+    font-family: var(--font-deck);
+
+    /* Full-bleed split background extending seamlessly on 1920px+ screens */
+    &__bg-left {
+        position: absolute;
+        inset: 0;
+        background-color: #f5eddf;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    &__bg-right {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        left: calc(50% + 205 * var(--u));
+        background: linear-gradient(
+            180deg,
+            #f9f0e1 0%,
+            #f0dcbb 10%,
+            #edd6ad 20%,
+            #eacc9a 35%,
+            #e6c286 50%,
+            #e3b873 65%,
+            #dfae5f 80%,
+            #dea852 90%,
+            #daa147 100%
+        );
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+        width: min(100%, calc(1440 * var(--u)));
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: stretch;
+    }
+
+    /* ── Left Plan Stage (925×900) ─────────────────────────────────────────── */
+    &__stage {
+        position: relative;
+        flex: 925 1 0;
+        min-width: 0;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f5eddf;
+        overflow: hidden;
+        cursor: zoom-in;
+
+        &:hover .s10-floorplan__zoom-btn {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+
+    &__picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    &__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        object-position: center center;
+        transition: opacity 0.28s ease;
+
+        &.is-switching {
+            opacity: 0.22;
+        }
+    }
+
+    &__zoom-btn {
+        position: absolute;
+        right: calc(22 * var(--u));
+        bottom: calc(22 * var(--u));
+        width: calc(40 * var(--u));
+        height: calc(40 * var(--u));
+        padding: 0;
+        border: 1px solid rgba(164, 35, 30, 0.32);
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        color: #a4231e;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0.72;
+        transform: scale(0.96);
+        box-shadow: 0 4px 14px rgba(100, 48, 18, 0.16);
+        transition: opacity 0.25s ease, transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+
+        svg {
+            width: calc(19 * var(--u));
+            height: calc(19 * var(--u));
+        }
+
+        &:hover {
+            background: #a4231e;
+            color: #ffffff;
+            border-color: #a4231e;
+        }
+    }
+
+    /* ── Right Accordion Panel (515×900) ───────────────────────────────────── */
+    &__panel {
+        position: relative;
+        flex: 515 1 0;
+        min-width: 0;
+        height: 100%;
+        padding: calc(70 * var(--u)) calc(82 * var(--u)) calc(34 * var(--u)) calc(41 * var(--u));
+        background: linear-gradient(
+            180deg,
+            #f9f0e1 0%,
+            #f0dcbb 10%,
+            #edd6ad 20%,
+            #eacc9a 35%,
+            #e6c286 50%,
+            #e3b873 65%,
+            #dfae5f 80%,
+            #dea852 90%,
+            #daa147 100%
+        );
+        display: flex;
+        flex-direction: column;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(164, 35, 30, 0.32) transparent;
+    }
+
+    &__header {
+        margin-bottom: calc(44 * var(--u));
+        flex-shrink: 0;
+    }
+
+    &__title {
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: calc(4 * var(--u));
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(37.35 * var(--u));
+        line-height: 1.18;
+        letter-spacing: 0;
+        text-transform: uppercase;
+    }
+
+    &__title-line {
+        display: inline-block;
+        padding: 0.08em 0.02em;
+        margin: -0.08em 0;
+        background-image: linear-gradient(
+            180deg,
+            #7b1815 0%,
+            #9d221b 28%,
+            #b83a1d 54%,
+            #d45a1d 78%,
+            #e56f1d 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        color: transparent;
+    }
+}
+
+/* ── 3-Tab Accordion (TỔNG THỂ / THÁP A / THÁP B) ─────────────────────────── */
+.s10-acc {
+    display: flex;
+    flex-direction: column;
+    gap: calc(17 * var(--u));
+    width: 100%;
+
+    &__item {
+        width: 100%;
+    }
+
+    &__trigger {
+        width: 100%;
+        height: calc(28 * var(--u));
+        padding: 0 calc(14 * var(--u));
+        border-radius: calc(3 * var(--u));
+        border: 1px solid rgba(117, 17, 17, 0.38);
+        background: #ffffff;
+        color: #a4231e;
+        font-family: var(--font-deck);
+        font-weight: 500;
+        font-size: calc(13.76 * var(--u));
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+        &:hover {
+            border-color: #a4231e;
+            box-shadow: 0 2px 8px rgba(164, 35, 30, 0.12);
+        }
+    }
+
+    &__caret {
+        display: inline-block;
+        width: 0;
+        height: 0;
+        border-left: calc(3.8 * var(--u)) solid transparent;
+        border-right: calc(3.8 * var(--u)) solid transparent;
+        border-top: calc(5.2 * var(--u)) solid currentColor;
+        transition: transform 0.28s ease;
+    }
+
+    &__item.is-open > &__trigger {
+        border-color: transparent;
+        background: linear-gradient(180deg, #b3341d 0%, #c84c1d 52%, #e56f1d 100%);
+        color: #ffffff;
+        box-shadow: 0 3px 10px rgba(179, 52, 29, 0.24);
+    }
+
+    &__item.is-open > &__trigger &__caret {
+        transform: rotate(180deg);
+    }
+
+    &__panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        opacity: 0;
+        transition: grid-template-rows 0.36s var(--ease-luxury), opacity 0.28s ease;
+    }
+
+    &__item.is-open > &__panel {
+        grid-template-rows: 1fr;
+        opacity: 1;
+    }
+
+    &__panel-inner {
+        overflow: hidden;
+    }
+}
+
+/* ── Tab 1: TỔNG THỂ Spec Tables (THÁP A & THÁP B) ────────────────────────── */
+.s10-master-specs {
+    padding: calc(22 * var(--u)) 0 calc(8 * var(--u));
+    color: #a42423;
+
+    &__divider {
+        width: calc(354 * var(--u));
+        max-width: 100%;
+        height: 1px;
+        background: rgba(164, 36, 35, 0.56);
+        margin: calc(20 * var(--u)) 0 calc(20 * var(--u));
+    }
+}
+
+.s10-tower {
+    font-family: var(--font-display);
+    color: #a42423;
+
+    &__heading {
+        margin: 0 0 calc(8 * var(--u));
+        padding: 0;
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: calc(4 * var(--u));
+        color: #a42423;
+        line-height: 1.25;
+
+        strong {
+            font-family: var(--font-deck);
+            font-weight: 500;
+            font-size: calc(19.23 * var(--u));
+            letter-spacing: 0.01em;
+        }
+
+        span {
+            font-family: var(--font-display);
+            font-weight: 400;
+            font-size: calc(12.82 * var(--u));
+        }
+    }
+
+    &__dash {
+        margin: 0 calc(2 * var(--u));
+    }
+
+    &__bullet {
+        position: relative;
+        margin: 0;
+        padding-left: calc(12 * var(--u));
+        font-size: calc(12.82 * var(--u));
+        line-height: 1.88;
+        color: #a42423;
+
+        &::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: #a42423;
+        }
+
+        &--sig {
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: calc(10 * var(--u));
+        }
+    }
+
+    &__sig-count {
+        white-space: nowrap;
+    }
+
+    &__table {
+        margin: 0;
+    }
+
+    &__row {
+        position: relative;
+        display: grid;
+        grid-template-columns: calc(114 * var(--u)) calc(94 * var(--u)) 1fr;
+        align-items: center;
+        padding-left: calc(12 * var(--u));
+        font-size: calc(12.82 * var(--u));
+        line-height: 1.88;
+        color: #a42423;
+
+        &--bullet::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: #a42423;
+        }
+    }
+
+    &__col {
+        white-space: nowrap;
+
+        &--count,
+        &--area {
+            position: relative;
+            padding-left: calc(11 * var(--u));
+
+            &::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 22%;
+                bottom: 22%;
+                width: 1px;
+                background: rgba(164, 36, 35, 0.58);
+            }
+        }
+    }
+
+    &__shops {
+        position: relative;
+        display: grid;
+        grid-template-columns: calc(198 * var(--u)) 1fr;
+        align-items: baseline;
+        padding-left: calc(12 * var(--u));
+        font-size: calc(12.82 * var(--u));
+        line-height: 1.88;
+        color: #a42423;
+
+        &::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            top: 0;
+            font-weight: 700;
+            color: #a42423;
+        }
+    }
+}
+
+/* ── Tabs 2 & 3: THÁP A / THÁP B 2-Column Floor Selector ─────────────────── */
+.s10-floors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: calc(20 * var(--u));
+    padding: calc(20 * var(--u)) calc(14 * var(--u)) calc(24 * var(--u));
+}
+
+.s10-floors-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.s10-floor-btn {
+    padding: calc(2.5 * var(--u)) 0;
+    border: none;
+    background: transparent;
+    font-family: var(--font-deck);
+    font-weight: 500;
+    font-size: calc(13.17 * var(--u));
+    line-height: 1.88;
+    letter-spacing: 0.01em;
+    color: rgba(164, 35, 30, 0.54);
+    text-transform: uppercase;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+        color: #a3221e;
+        transform: translateX(3px);
+    }
+
+    &.is-active {
+        color: #a3221e;
+        font-weight: 700;
+    }
+}
+
+/* ── Fullscreen Zoom Lightbox ─────────────────────────────────────────────── */
+.s10-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+
+    &.is-open {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    &__backdrop {
+        position: absolute;
+        inset: 0;
+        background: rgba(18, 12, 8, 0.84);
+        backdrop-filter: blur(4px);
+    }
+
+    &__dialog {
+        position: relative;
+        z-index: 1;
+        max-width: min(94vw, 1180px);
+        max-height: 92vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &__close {
+        position: absolute;
+        top: -14px;
+        right: -14px;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: #a4231e;
+        color: #ffffff;
+        font-size: 24px;
+        line-height: 1;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+        transition: transform 0.2s ease, background-color 0.2s ease;
+
+        &:hover {
+            transform: scale(1.08);
+            background: #c84c1d;
+        }
+    }
+
+    &__img {
+        display: block;
+        max-width: 100%;
+        max-height: 82vh;
+        width: auto;
+        height: auto;
+        border-radius: 6px;
+        background: #f5eddf;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    &__caption {
+        margin: 0;
+        font-family: var(--font-deck);
+        font-size: 14px;
+        font-weight: 500;
+        color: #f5eee3;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   Responsive Design — Tablet & Mobile (<= 991px)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .s10-floorplan {
+        --u: 1px;
+        height: auto;
+
+        &__bg-left,
+        &__bg-right {
+            display: none;
+        }
+
+        &__inner {
+            width: 100%;
+            height: auto;
+            flex-direction: column;
+        }
+
+        &__stage {
+            flex: none;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 925 / 900;
+            max-height: 78vh;
+        }
+
+        &__zoom-btn {
+            right: 14px;
+            bottom: 14px;
+            width: 38px;
+            height: 38px;
+            opacity: 0.92;
+
+            svg {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        &__panel {
+            flex: none;
+            width: 100%;
+            height: auto;
+            overflow: visible;
+            padding: 32px 20px 38px;
+            background: linear-gradient(
+                180deg,
+                #f9f0e1 0%,
+                #f0dcbb 12%,
+                #edd6ad 24%,
+                #eacc9a 40%,
+                #e6c286 58%,
+                #dfae5f 82%,
+                #daa147 100%
+            );
+        }
+
+        &__header {
+            margin-bottom: 22px;
+        }
+
+        &__title {
+            font-size: clamp(24px, 6.4vw, 34px);
+            line-height: 1.2;
+        }
+    }
+
+    .s10-acc {
+        gap: 12px;
+
+        &__trigger {
+            height: 36px;
+            padding: 0 14px;
+            font-size: 13.5px;
+        }
+    }
+
+    .s10-master-specs {
+        padding: 18px 0 8px;
+
+        &__divider {
+            width: 100%;
+            margin: 18px 0;
+        }
+    }
+
+    .s10-tower {
+        &__heading {
+            margin-bottom: 8px;
+
+            strong {
+                font-size: 17px;
+            }
+
+            span {
+                font-size: 12.5px;
+            }
+        }
+
+        &__bullet,
+        &__row,
+        &__shops {
+            font-size: 12.5px;
+            line-height: 1.85;
+        }
+
+        &__row {
+            grid-template-columns: minmax(98px, 1.1fr) minmax(80px, 0.9fr) minmax(105px, 1.15fr);
+        }
+
+        &__shops {
+            grid-template-columns: 1fr auto;
+            column-gap: 10px;
+        }
+    }
+
+    .s10-floors-grid {
+        padding: 16px 8px 18px;
+        column-gap: 16px;
+    }
+
+    .s10-floor-btn {
+        font-size: 13px;
+        padding: 4px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .s10-tower {
+        &__bullet,
+        &__row,
+        &__shops {
+            font-size: 11.5px;
+        }
+
+        &__col--count,
+        &__col--area {
+            padding-left: 7px;
+        }
+    }
+}

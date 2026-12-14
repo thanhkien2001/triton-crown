@@ -5,9 +5,8 @@
     {!! Theme::partial('landing.section5') !!}
     {!! Theme::partial('landing.section9') !!}
     {!! Theme::partial('landing.section11') !!}
-    {!! Theme::partial('landing.section12') !!}
-    {!! Theme::partial('landing.lead-form', ['formId' => 'section-lead-form-4']) !!}
-    {!! Theme::partial('landing.section13') !!}
+    {!! Theme::partial('landing.section10') !!}
+    {!! Theme::partial('landing.lead-form', ['formId' => 'section-lead-form']) !!}
     {!! Theme::partial('landing.section14') !!}
     {!! Theme::partial('landing.floating-contact') !!}
     {!! Theme::partial('landing.quote-popup') !!}

@@ -1,6 +1,5 @@
-<!-- Section 14: Footer & Đăng Ký Tư Vấn Nhận Đặc Quyền (design: PDF y 13516.09–14268.2, 1440×752) -->
+<!-- Section 14: Footer & Đăng Ký Tư Vấn Đặc Quyền (Option 2: LANDING PAGE op2.pdf Page 2, y 2250–3002, 1440×752) -->
 @php
-    // Helper chuẩn hóa URL ảnh (hỗ trợ Media URL, đường dẫn tương đối, ngrok/local IP)
     $cleanLdpImgUrl = function (?string $raw, string $fallbackAsset = ''): string {
         if (!empty($raw) && $raw != '0' && $raw != 'null') {
             if (filter_var($raw, FILTER_VALIDATE_URL) || str_starts_with($raw, '/') || str_contains($raw, 'storage/') || str_contains($raw, 'themes/')) {
@@ -23,9 +22,9 @@
         return $img;
     };
 
-    // 1. Hình ảnh Logo dọc Triton Crown & Họa tiết sóng 2 bên
-    $s14Logo    = $cleanLdpImgUrl(theme_option('ldp_s14_logo'), 'themes/ripple/images/landing/s14-footer-logo.png');
-    $s14WaveImg = $cleanLdpImgUrl(theme_option('ldp_s14_wave_img'), 'themes/ripple/images/landing/sec3-wave-pattern.png');
+    // 1. Logo dọc Triton Crown (hỗ trợ ảnh Mobile tùy chọn)
+    $s14Logo       = $cleanLdpImgUrl(theme_option('ldp_s14_logo'), 'themes/ripple/images/landing/s14-footer-logo.png');
+    $s14LogoMobile = $cleanLdpImgUrl(theme_option('ldp_s14_logo_mobile'), '');
 
     // 2. Thông tin liên hệ Văn phòng TP. Hồ Chí Minh
     $s14HcmTitle   = theme_option('ldp_s14_hcm_title') ?: 'TP. HỒ CHÍ MINH';
@@ -41,12 +40,14 @@
     $s14HnEmail   = theme_option('ldp_s14_hn_email') ?: 'phumyhunghanoi@pmh.com.vn';
     $s14HnHours   = theme_option('ldp_s14_hn_hours') ?: '8:00~19:00, cả Chủ nhật & Lễ';
 
-    // 4. Form Đăng ký tư vấn nhận đặc quyền bên phải
-    $s14FormTitle   = theme_option('ldp_s14_form_title') ?: 'ĐĂNG KÝ TƯ VẤN NHẬN ĐẶC QUYỀN';
-    $s14PhName      = theme_option('ldp_s14_ph_name') ?: 'Họ tên*';
-    $s14PhPhone     = theme_option('ldp_s14_ph_phone') ?: 'Số điện thoại*';
-    $s14PhEmail     = theme_option('ldp_s14_ph_email') ?: 'Email*';
-    $s14BtnText     = theme_option('ldp_s14_btn_text') ?: 'ĐĂNG KÝ NGAY';
+    // 4. Form Đăng ký tư vấn đặc quyền bên phải (Option 2)
+    $s14FormEyebrow = theme_option('ldp_s14_form_eyebrow') ?: 'ĐĂNG KÝ TƯ VẤN';
+    $s14FormTitle   = theme_option('ldp_s14_form_title') ?: 'TƯ VẤN ĐẶC QUYỀN';
+    $s14PhName      = theme_option('ldp_s14_ph_name') ?: 'Họ và tên';
+    $s14PhEmail     = theme_option('ldp_s14_ph_email') ?: 'Email';
+    $s14PhPhone     = theme_option('ldp_s14_ph_phone') ?: 'Số điện thoại';
+    $s14Consent     = theme_option('ldp_s14_consent') ?: 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân';
+    $s14BtnText     = theme_option('ldp_s14_btn_text') ?: 'ĐĂNG KÝ';
 
     // 5. Đường dẫn 5 Mạng xã hội
     $s14FbUrl       = theme_option('ldp_s14_fb_url') ?: '#';
@@ -61,35 +62,24 @@
 @endphp
 
 <footer class="s14-footer" id="section-footer">
-    {{-- Left & Right Wave Overlays (AI_Image.psd / Fm8 & Fm9) --}}
-    <img
-        src="{{ $s14WaveImg }}"
-        alt=""
-        class="s14-footer__wave s14-footer__wave--left"
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-    />
-    <img
-        src="{{ $s14WaveImg }}"
-        alt=""
-        class="s14-footer__wave s14-footer__wave--right"
-        aria-hidden="true"
-        loading="lazy"
-        decoding="async"
-    />
-
     <div class="s14-footer__container">
         <!-- CỘT TRÁI: Logo Triton Crown & Thông tin 2 Văn phòng -->
-        <div class="s14-footer__left js-reveal">
+        <div class="s14-footer__left">
             <div class="s14-footer__logo-wrap">
-                <img
-                    src="{{ $s14Logo }}"
-                    alt="Triton Crown - Phú Mỹ Hưng"
-                    class="s14-footer__logo"
-                    loading="lazy"
-                    decoding="async"
-                />
+                <picture>
+                    @if (!empty($s14LogoMobile))
+                        <source media="(max-width: 768px)" srcset="{{ $s14LogoMobile }}" />
+                    @endif
+                    <img
+                        src="{{ $s14Logo }}"
+                        alt="Triton Crown - Phú Mỹ Hưng"
+                        class="s14-footer__logo"
+                        width="246"
+                        height="145"
+                        loading="lazy"
+                        decoding="async"
+                    />
+                </picture>
             </div>
 
             <!-- Văn phòng TP. Hồ Chí Minh -->
@@ -131,8 +121,9 @@
             </div>
         </div>
 
-        <!-- CỘT PHẢI: Form Đăng Ký Tư Vấn Nhận Đặc Quyền & 5 Icon Mạng Xã Hội -->
-        <div class="s14-footer__right js-reveal" style="transition-delay: 0.15s;">
+        <!-- CỘT PHẢI: Form Đăng Ký Tư Vấn Đặc Quyền & 5 Icon Mạng Xã Hội -->
+        <div class="s14-footer__right">
+            <p class="s14-footer__eyebrow">{{ $s14FormEyebrow }}</p>
             <h2 class="s14-footer__form-title">{{ $s14FormTitle }}</h2>
 
             <form
@@ -149,40 +140,52 @@
                 <input type="hidden" name="_form_ts" value="{{ time() }}" />
                 <input type="hidden" name="_js_token" value="" />
                 <input type="hidden" name="form_source" value="footer-form" />
-                <div class="s14-footer__field s14-footer__field--1">
-                    <input
-                        type="text"
-                        name="name"
-                        class="s14-footer__input"
-                        placeholder="{{ $s14PhName }}"
-                        aria-label="{{ $s14PhName }}"
-                        required
-                    />
+
+                <div class="s14-footer__row s14-footer__row--full">
+                    <div class="s14-footer__field">
+                        <input
+                            type="text"
+                            name="name"
+                            class="s14-footer__input"
+                            placeholder="{{ $s14PhName }}"
+                            aria-label="{{ $s14PhName }}"
+                            required
+                        />
+                    </div>
                 </div>
 
-                <div class="s14-footer__field s14-footer__field--2">
-                    <input
-                        type="tel"
-                        name="phone"
-                        class="s14-footer__input"
-                        placeholder="{{ $s14PhPhone }}"
-                        aria-label="{{ $s14PhPhone }}"
-                        required
-                    />
+                <div class="s14-footer__row s14-footer__row--split">
+                    <div class="s14-footer__field">
+                        <input
+                            type="email"
+                            name="email"
+                            class="s14-footer__input"
+                            placeholder="{{ $s14PhEmail }}"
+                            aria-label="{{ $s14PhEmail }}"
+                            required
+                        />
+                    </div>
+                    <div class="s14-footer__field">
+                        <input
+                            type="tel"
+                            name="phone"
+                            class="s14-footer__input"
+                            placeholder="{{ $s14PhPhone }}"
+                            aria-label="{{ $s14PhPhone }}"
+                            required
+                        />
+                    </div>
                 </div>
 
-                <div class="s14-footer__field s14-footer__field--3">
-                    <input
-                        type="email"
-                        name="email"
-                        class="s14-footer__input"
-                        placeholder="{{ $s14PhEmail }}"
-                        aria-label="{{ $s14PhEmail }}"
-                        required
-                    />
-                </div>
+                <label class="s14-footer__consent">
+                    <input type="checkbox" name="consent" class="s14-footer__checkbox" value="1" checked required />
+                    <span>{{ $s14Consent }}</span>
+                </label>
 
                 <button type="submit" class="s14-footer__submit">
+                    <svg class="s14-footer__submit-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+                    </svg>
                     <span>{{ $s14BtnText }}</span>
                 </button>
             </form>

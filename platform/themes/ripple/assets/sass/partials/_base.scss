@@ -13,12 +13,17 @@
     --color-white: #ffffff;
     --color-text-muted: rgba(255, 255, 255, 0.8);
     --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Unified responsive design unit (1440px base -> sweet-spot 1.14x (~1642px) on 1920px+ laptops/monitors) */
+    --u-scale: min(1.14px, calc(100vw / 1440));
+    --u-nav: min(1.12px, calc(100vw / 1440));
 }
 
 // ── Base Reset ─────────────────────────────────────────────────────────────────
 html {
     box-sizing: border-box;
     background-color: #f5eee3;
+    overflow-x: hidden;
+    overflow-x: clip;
 }
 
 *,
@@ -32,6 +37,7 @@ body {
     padding: 0;
     width: 100%;
     overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--font-deck);
     background-color: #f5eee3;
     color: var(--color-white);

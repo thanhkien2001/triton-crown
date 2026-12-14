@@ -1,4 +1,4 @@
-<!-- Popup Đăng Ký Báo Giá (Design: Page 2 of LANDING PAGE copy.pdf — 1138.11×746.99) -->
+<!-- Popup Đăng Ký Tư Vấn Đặc Quyền (Option 2: Page 3 of LANDING PAGE op2.pdf — 1138.11×547.06) -->
 @php
     $resolveLdpImg = function (string $optionKey, string $fallbackAsset): string {
         $raw = theme_option($optionKey);
@@ -28,16 +28,15 @@
     $popupPoster1x     = $resolveLdpImg('ldp_popup_poster_img', 'themes/ripple/images/landing/popup-poster.webp');
     $popupPoster2x     = $resolveLdpImg('ldp_popup_poster_img_2x', 'themes/ripple/images/landing/popup-poster-2x.webp');
     $popupPosterMobile = $resolveLdpImg('ldp_popup_poster_img_mobile', '');
-    $popupPosterAlt  = theme_option('ldp_popup_poster_alt') ?: 'Triton Crown Phú Mỹ Hưng - Tâm điểm tương lai ngay trái tim Hồ Bán Nguyệt';
+    $popupPosterAlt    = theme_option('ldp_popup_poster_alt') ?: 'Triton Crown Phú Mỹ Hưng - Tâm điểm tương lai ngay trái tim Hồ Bán Nguyệt';
 
-    $popupBadge      = theme_option('ldp_popup_badge') ?: 'SỐ LƯỢNG 297 CĂN HỘ GIỚI HẠN';
-    $popupTitle      = theme_option('ldp_popup_title') ?: 'NHẬN ĐẶC QUYỀN & BÁO GIÁ';
-    $popupSubtitle   = theme_option('ldp_popup_subtitle') ?: 'Tài liệu & báo giá gửi riêng cho khách đăng ký sớm';
-    $popupPhName     = theme_option('ldp_popup_ph_name') ?: 'Họ tên*';
-    $popupPhPhone    = theme_option('ldp_popup_ph_phone') ?: 'Số điện thoại*';
-    $popupPhInterest = theme_option('ldp_popup_ph_interest') ?: 'Loại hình quan tâm*';
-    $popupBtnText    = theme_option('ldp_popup_btn_text') ?: 'ĐĂNG KÝ BÁO GIÁ';
-    $popupDisclaimer = theme_option('ldp_popup_disclaimer') ?: '* Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân';
+    $popupEyebrow      = theme_option('ldp_popup_eyebrow') ?: 'ĐĂNG KÝ TƯ VẤN';
+    $popupTitle        = theme_option('ldp_popup_title') ?: 'TƯ VẤN ĐẶC QUYỀN';
+    $popupPhName       = theme_option('ldp_popup_ph_name') ?: 'Họ và tên';
+    $popupPhEmail      = theme_option('ldp_popup_ph_email') ?: 'Email';
+    $popupPhPhone      = theme_option('ldp_popup_ph_phone') ?: 'Số điện thoại';
+    $popupConsent      = theme_option('ldp_popup_disclaimer') ?: 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân';
+    $popupBtnText      = theme_option('ldp_popup_btn_text') ?: 'ĐĂNG KÝ';
 @endphp
 
 <div
@@ -57,39 +56,38 @@
             type="button"
             class="ldp-quote-popup__close"
             data-close-quote-popup="true"
-            aria-label="Đóng cửa sổ đăng ký báo giá"
+            aria-label="Đóng cửa sổ đăng ký tư vấn"
         >
             <svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
         </button>
 
-        {{-- 1. CỘT TRÁI: Poster dự án Triton Crown (597.45 × 747 px) --}}
+        {{-- 1. CỘT TRÁI: Poster dự án Triton Crown (557 × 547 px) --}}
         <div class="ldp-quote-popup__poster">
             <picture>
                 @if (!empty($popupPosterMobile))
                     <source media="(max-width: 768px)" srcset="{{ $popupPosterMobile }}" />
                 @endif
+                <source
+                    srcset="{{ !empty($popupPoster2x) ? $popupPoster1x . ' 557w, ' . $popupPoster2x . ' 1114w' : $popupPoster1x }}"
+                    sizes="(max-width: 768px) 100vw, 560px"
+                />
                 <img
                     src="{{ $popupPoster1x }}"
-                    srcset="{{ $popupPoster1x }} 1x, {{ $popupPoster2x }} 2x"
                     alt="{{ $popupPosterAlt }}"
                     class="ldp-quote-popup__poster-img"
-                    width="598"
-                    height="747"
+                    width="557"
+                    height="547"
                     decoding="async"
                 />
             </picture>
         </div>
 
-        {{-- 2. CỘT PHẢI: Form Nhận Đặc Quyền & Báo Giá (527.11 × 747 px) --}}
+        {{-- 2. CỘT PHẢI: Form Đăng Ký Tư Vấn Đặc Quyền (581.11 × 547.06 px) --}}
         <div class="ldp-quote-popup__panel">
-            <div class="ldp-quote-popup__badge">
-                <span>{{ $popupBadge }}</span>
-            </div>
-
+            <p class="ldp-quote-popup__eyebrow">{{ $popupEyebrow }}</p>
             <h2 class="ldp-quote-popup__title" id="ldp-quote-popup-title">{{ $popupTitle }}</h2>
-            <p class="ldp-quote-popup__subtitle">{{ $popupSubtitle }}</p>
 
             <form
                 class="ldp-quote-popup__form"
@@ -105,45 +103,55 @@
                 <input type="hidden" name="_form_ts" value="{{ time() }}" />
                 <input type="hidden" name="_js_token" value="" />
                 <input type="hidden" name="form_source" value="quote-popup" />
-                <div class="ldp-quote-popup__field ldp-quote-popup__field--1">
-                    <input
-                        type="text"
-                        name="name"
-                        class="ldp-quote-popup__input"
-                        placeholder="{{ $popupPhName }}"
-                        aria-label="{{ $popupPhName }}"
-                        required
-                    />
+
+                <div class="ldp-quote-popup__row ldp-quote-popup__row--full">
+                    <div class="ldp-quote-popup__field">
+                        <input
+                            type="text"
+                            name="name"
+                            class="ldp-quote-popup__input"
+                            placeholder="{{ $popupPhName }}"
+                            aria-label="{{ $popupPhName }}"
+                            required
+                        />
+                    </div>
                 </div>
 
-                <div class="ldp-quote-popup__field ldp-quote-popup__field--2">
-                    <input
-                        type="tel"
-                        name="phone"
-                        class="ldp-quote-popup__input"
-                        placeholder="{{ $popupPhPhone }}"
-                        aria-label="{{ $popupPhPhone }}"
-                        required
-                    />
+                <div class="ldp-quote-popup__row ldp-quote-popup__row--split">
+                    <div class="ldp-quote-popup__field">
+                        <input
+                            type="email"
+                            name="email"
+                            class="ldp-quote-popup__input"
+                            placeholder="{{ $popupPhEmail }}"
+                            aria-label="{{ $popupPhEmail }}"
+                            required
+                        />
+                    </div>
+                    <div class="ldp-quote-popup__field">
+                        <input
+                            type="tel"
+                            name="phone"
+                            class="ldp-quote-popup__input"
+                            placeholder="{{ $popupPhPhone }}"
+                            aria-label="{{ $popupPhPhone }}"
+                            required
+                        />
+                    </div>
                 </div>
 
-                <div class="ldp-quote-popup__field ldp-quote-popup__field--3">
-                    <input
-                        type="text"
-                        name="subject"
-                        class="ldp-quote-popup__input"
-                        placeholder="{{ $popupPhInterest }}"
-                        aria-label="{{ $popupPhInterest }}"
-                        required
-                    />
-                </div>
+                <label class="ldp-quote-popup__consent">
+                    <input type="checkbox" name="consent" class="ldp-quote-popup__checkbox" value="1" checked required />
+                    <span>{{ $popupConsent }}</span>
+                </label>
 
                 <button type="submit" class="ldp-quote-popup__submit">
+                    <svg class="ldp-quote-popup__submit-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/>
+                    </svg>
                     <span>{{ $popupBtnText }}</span>
                 </button>
             </form>
-
-            <p class="ldp-quote-popup__disclaimer">{{ $popupDisclaimer }}</p>
         </div>
     </div>
 </div>

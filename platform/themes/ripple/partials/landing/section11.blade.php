@@ -44,6 +44,7 @@
                     }
                 }
                 $imgUrl = $cleanLdpImgUrl($item['image'] ?? '');
+                $img2xUrl = $cleanLdpImgUrl($item['image_2x'] ?? '');
                 $imgMobileUrl = $cleanLdpImgUrl($item['image_mobile'] ?? '');
                 if (!empty($imgUrl) || !empty($imgMobileUrl)) {
                     $primaryImg = $imgUrl ?: $imgMobileUrl;
@@ -51,6 +52,7 @@
                     $s11Slides[] = [
                         'title'        => !empty($item['title']) ? $item['title'] : 'TIỆN ÍCH ĐẶC QUYỀN 5* RESORT LIVING',
                         'image'        => $primaryImg,
+                        'image_2x'     => $img2xUrl,
                         'image_mobile' => $imgMobileUrl,
                         'thumb'        => $thumbUrl,
                     ];
@@ -65,24 +67,28 @@
             [
                 'title'        => 'HỒ BƠI SANG TRỌNG',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-1.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-1-2x.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-1-thumb.webp'),
             ],
             [
                 'title'        => 'PHÒNG TIỆC RIÊNG TƯ SANG TRỌNG',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-2.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-2-2x.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-2-thumb.webp'),
             ],
             [
                 'title'        => 'THƯ VIỆN & KHÔNG GIAN ĐỌC SÁCH',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-3.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-3-2x.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-3-thumb.webp'),
             ],
             [
                 'title'        => 'PHÒNG GYM & YOGA TẦM NHÌN CAO',
                 'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-4.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-4-2x.webp'),
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-4-thumb.webp'),
             ],
@@ -103,10 +109,19 @@
                     @if (!empty($slide['image_mobile']))
                         <source media="(max-width: 768px)" srcset="{{ $slide['image_mobile'] }}" />
                     @endif
+                    @if (!empty($slide['image_2x']))
+                        <source
+                            srcset="{{ $slide['image'] }} 1920w, {{ $slide['image_2x'] }} 2400w"
+                            sizes="100vw"
+                            type="image/webp"
+                        />
+                    @endif
                     <img
                         src="{{ $slide['image'] }}"
                         alt="{{ $slide['title'] }}"
                         class="s11-resort__bg-img"
+                        width="1920"
+                        height="1080"
                         loading="{{ $idx === 0 ? 'eager' : 'lazy' }}"
                         decoding="async"
                     />
@@ -163,6 +178,8 @@
                             <img
                                 src="{{ $slide['thumb'] }}"
                                 alt="{{ $slide['title'] }}"
+                                width="480"
+                                height="272"
                                 loading="lazy"
                                 decoding="async"
                             />

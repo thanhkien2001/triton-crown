@@ -34,7 +34,10 @@
     $s2Subtitle = theme_option('ldp_s2_subtitle') ?: 'Tuyệt tác ngay trung tâm';
     $s2Title    = theme_option('ldp_s2_title') ?: 'Hồ Bán Nguyệt';
     $s2BtnText  = theme_option('ldp_s2_btn_text') ?: 'Nhận đặc quyền & báo giá';
-    $s2BtnLink  = theme_option('ldp_s2_btn_link') ?: '#section-lead-form-4';
+    $s2BtnLink  = theme_option('ldp_s2_btn_link') ?: '#popup-bao-gia';
+    if ($s2BtnLink === '#section-footer') {
+        $s2BtnLink = '#popup-bao-gia';
+    }
     $s2Hotline  = theme_option('ldp_s2_hotline') ?: (theme_option('ldp_hotline') ?: '028 5411 8888');
 
     // 3. Nhãn ghim Tháp B / Tháp A & nội dung cột Tổng quan bên phải
@@ -171,7 +174,7 @@
                     @if (!empty($s2BuildingMobile))
                         <source media="(max-width: 768px)" srcset="{{ $s2BuildingMobile }}" />
                     @endif
-                    <source srcset="{{ $s2Building1x }} 1x, {{ $s2Building2x }} 2x" type="image/webp" />
+                    <source srcset="{{ $s2Building1x }} 1576w, {{ $s2Building2x }} 3152w" sizes="(max-width: 768px) 100vw, 80vw" type="image/webp" />
                     <img
                         src="{{ $s2Building1x }}"
                         alt="{{ $s2OverviewTitle1 }} {{ $s2OverviewTitle2 }}"

@@ -14,7 +14,7 @@ use Throwable;
 class LeadSubmissionController extends Controller
 {
     private const SOURCE_LABELS = [
-        'section-lead-form'   => 'Form Nhận Đặc Quyền (Sau Section 4)',
+        'section-lead-form'   => 'Form Tư Vấn Đặc Quyền (Trước Footer)',
         'section-lead-form-2' => 'Form Nhận Đặc Quyền (Sau Section 5)',
         'section-lead-form-3' => 'Form Nhận Đặc Quyền (Sau Section 8)',
         'section-lead-form-4' => 'Form Nhận Đặc Quyền (Sau Section 12)',
