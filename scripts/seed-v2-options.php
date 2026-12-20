@@ -76,6 +76,30 @@ $mediaCatalog = [
     ['file' => 'landing-v2/s11-slide-4.webp',       'name' => 's11-v2-slide-4',       'alt' => 'Triton Crown Phòng Gym & Yoga (1x)',     'mime' => 'image/webp'],
     ['file' => 'landing-v2/s11-slide-4-2x.webp',    'name' => 's11-v2-slide-4-2x',    'alt' => 'Triton Crown Phòng Gym & Yoga (2x)',     'mime' => 'image/webp'],
     ['file' => 'landing-v2/s11-slide-4-thumb.webp', 'name' => 's11-v2-slide-4-thumb', 'alt' => 'Thumb Phòng Gym & Yoga',                 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-5.webp',       'name' => 's11-v2-slide-5',       'alt' => 'PHÒNG YOGA & PILATES (1x)',              'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-5-2x.webp',    'name' => 's11-v2-slide-5-2x',    'alt' => 'PHÒNG YOGA & PILATES (2x)',              'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-5-thumb.webp', 'name' => 's11-v2-slide-5-thumb', 'alt' => 'PHÒNG YOGA & PILATES (Thumb)',           'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-6.webp',       'name' => 's11-v2-slide-6',       'alt' => 'PHÒNG XÔNG HƠI ĐÁ MUỐI (1x)',            'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-6-2x.webp',    'name' => 's11-v2-slide-6-2x',    'alt' => 'PHÒNG XÔNG HƠI ĐÁ MUỐI (2x)',            'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-6-thumb.webp', 'name' => 's11-v2-slide-6-thumb', 'alt' => 'PHÒNG XÔNG HƠI ĐÁ MUỐI (Thumb)',         'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-7.webp',       'name' => 's11-v2-slide-7',       'alt' => 'PHÒNG THAY ĐỒ CHUẨN SPA (1x)',           'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-7-2x.webp',    'name' => 's11-v2-slide-7-2x',    'alt' => 'PHÒNG THAY ĐỒ CHUẨN SPA (2x)',           'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-7-thumb.webp', 'name' => 's11-v2-slide-7-thumb', 'alt' => 'PHÒNG THAY ĐỒ CHUẨN SPA (Thumb)',        'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-8.webp',       'name' => 's11-v2-slide-8',       'alt' => 'SKY LOUNGE ĐA NĂNG (1x)',                'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-8-2x.webp',    'name' => 's11-v2-slide-8-2x',    'alt' => 'SKY LOUNGE ĐA NĂNG (2x)',                'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-8-thumb.webp', 'name' => 's11-v2-slide-8-thumb', 'alt' => 'SKY LOUNGE ĐA NĂNG (Thumb)',             'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-9.webp',       'name' => 's11-v2-slide-9',       'alt' => 'NHÀ HÀNG & BAR (1x)',                    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-9-2x.webp',    'name' => 's11-v2-slide-9-2x',    'alt' => 'NHÀ HÀNG & BAR (2x)',                    'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-9-thumb.webp', 'name' => 's11-v2-slide-9-thumb', 'alt' => 'NHÀ HÀNG & BAR (Thumb)',                 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-10.webp',      'name' => 's11-v2-slide-10',      'alt' => 'PHÒNG GOLF (1x)',                        'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-10-2x.webp',   'name' => 's11-v2-slide-10-2x',   'alt' => 'PHÒNG GOLF (2x)',                        'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-10-thumb.webp','name' => 's11-v2-slide-10-thumb','alt' => 'PHÒNG GOLF (Thumb)',                     'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-11.webp',      'name' => 's11-v2-slide-11',      'alt' => 'SÂN CHƠI TRẺ EM NGOÀI TRỜI (1x)',        'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-11-2x.webp',   'name' => 's11-v2-slide-11-2x',   'alt' => 'SÂN CHƠI TRẺ EM NGOÀI TRỜI (2x)',        'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-11-thumb.webp','name' => 's11-v2-slide-11-thumb','alt' => 'SÂN CHƠI TRẺ EM NGOÀI TRỜI (Thumb)',     'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-12.webp',      'name' => 's11-v2-slide-12',      'alt' => 'SẢNH VIP RIÊNG TƯ (1x)',                 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-12-2x.webp',   'name' => 's11-v2-slide-12-2x',   'alt' => 'SẢNH VIP RIÊNG TƯ (2x)',                 'mime' => 'image/webp'],
+    ['file' => 'landing-v2/s11-slide-12-thumb.webp','name' => 's11-v2-slide-12-thumb','alt' => 'SẢNH VIP RIÊNG TƯ (Thumb)',              'mime' => 'image/webp'],
     ['file' => 'landing-v2/s10-master-plan.webp',    'name' => 's10-v2-master-plan',    'alt' => 'Mặt Bằng Tổng Thể Triton Crown (1x)',    'mime' => 'image/webp'],
     ['file' => 'landing-v2/s10-master-plan-2x.webp', 'name' => 's10-v2-master-plan-2x', 'alt' => 'Mặt Bằng Tổng Thể Triton Crown (2x)',    'mime' => 'image/webp'],
     ['file' => 'landing-v2/s10-ground-floor.webp',   'name' => 's10-v2-ground-floor',   'alt' => 'Mặt Bằng Tầng Trệt Triton Crown (1x)',   'mime' => 'image/webp'],
@@ -87,10 +111,14 @@ $mediaCatalog = [
     ['file' => 'landing-v2/s14-footer-logo.png',     'name' => 's14-v2-footer-logo',    'alt' => 'Triton Crown Footer Logo',                  'mime' => 'image/png'],
 ];
 
+// Section 10: ảnh mặt bằng tầng Tháp A / Tháp B (xem scripts/s10-floorplans.php)
+$s10Plans = require __DIR__ . '/s10-floorplans.php';
+$mediaCatalog = array_merge($mediaCatalog, $s10Plans['media']);
+
 foreach ($mediaCatalog as $item) {
     $abs = $storageRoot . '/' . $item['file'];
     if (! is_file($abs)) {
-        $src = $assetRoot . '/' . basename($item['file']);
+        $src = $assetRoot . '/' . (str_starts_with($item['file'], 'landing-v2/floorplans/') ? 'floorplans/' : '') . basename($item['file']);
         if (is_file($src)) {
             @copy($src, $abs);
         }
@@ -145,16 +173,16 @@ $v2Options = [
     'ldp_seo_title'       => 'Phú Mỹ Hưng Triton Crown | Chỉ 297 Căn Hộ Hạng Sang Trung Tâm Hồ Bán Nguyệt',
     'ldp_seo_description' => 'Phú Mỹ Hưng Triton Crown – Bộ sưu tập giới hạn 297 căn hộ hạng sang ngay trung tâm Hồ Bán Nguyệt (The Crescent Lake), Phú Mỹ Hưng 2.0. 4 mặt tiền đường lớn, hơn 1.200m² tiện ích nghỉ dưỡng 5* chuẩn Luxury châu Âu, bàn giao dự kiến 2028.',
     'ldp_hotline'         => '028 5411 8888',
-    'ldp_float_target'    => '#popup-bao-gia',
+    'ldp_float_target'    => 'https://zalo.me/3379329343257863747',
     'ldp_s1_bg'          => 'landing-v2/sec1-hero-bg.webp',
     'ldp_s1_bg_2x'       => 'landing-v2/sec1-hero-bg-2x.webp',
     'ldp_s1_emblem'      => 'landing-v2/logo_hero.webp',
     'ldp_s1_brand_title' => 'landing-v2/brand_title.svg',
-    'ldp_s1_nav_items'   => "Tổng quan|#overview\nVị trí|#location\nSản phẩm|#products\nTiện ích|#amenities\nThư viện|#gallery",
-    'ldp_s1_subtitle_1'  => 'KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0',
+    'ldp_s1_nav_items'   => "Tổng quan|#overview\nVị trí|#section-towers\nSản phẩm|#location\nTiện ích|#section-resort-amenities\nMặt bằng|#master-plan",
+    'ldp_s1_subtitle_1'  => 'PHÚ MỸ HƯNG 2.0',
     'ldp_s1_subtitle_2'  => 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE',
     'ldp_s1_badge'       => 'BÀN GIAO 2028',
-    'ldp_s1_cta_text'    => 'Nhận đặc quyền & báo giá',
+    'ldp_s1_cta_text'    => 'Nhận tư vấn & báo giá',
     'ldp_s1_cta_link'    => '#popup-bao-gia',
     'ldp_s1_hotline'     => '028 5411 8888',
 
@@ -164,7 +192,7 @@ $v2Options = [
     'ldp_s2_wave_img'         => 'landing-v2/sec3-wave-pattern.png',
     'ldp_s2_subtitle'         => 'Tuyệt tác ngay trung tâm',
     'ldp_s2_title'            => 'Hồ Bán Nguyệt',
-    'ldp_s2_btn_text'         => 'Nhận đặc quyền & báo giá',
+    'ldp_s2_btn_text'         => 'Nhận tư vấn & báo giá',
     'ldp_s2_btn_link'         => '#popup-bao-gia',
     'ldp_s2_hotline'          => '028 5411 8888',
     'ldp_s2_pin_b_label'      => 'THÁP B',
@@ -219,19 +247,19 @@ $v2Options = [
     'ldp_s5_hl_2'              => 'PHÚ MỸ HƯNG',
     'ldp_s5_hl_3'              => 'TRITON CROWN',
     'ldp_s5_hl_4'              => 'ngay hôm nay',
-    'ldp_s5_cta_text'          => 'ĐĂNG KÝ TƯ VẤN',
+    'ldp_s5_cta_text'          => 'NHẬN TƯ VẤN & BÁO GIÁ',
     'ldp_s5_cta_link'          => '#popup-bao-gia',
     'ldp_s5_slide1_num'        => '01',
     'ldp_s5_slide1_img'        => 'landing-v2/sec5-reason-1.webp',
     'ldp_s5_slide1_img_2x'     => 'landing-v2/sec5-reason-1-2x.webp',
     'ldp_s5_slide1_desc'       => 'Quỹ đất khan hiếm – Quỹ đất trung tâm Phú Mỹ Hưng chỉ còn dưới 10%, 297 căn hộ Phú Mỹ Hưng Triton Crown là bộ sưu tập căn hộ hạng sang phiên bản giới hạn.',
     'ldp_s5_slide2_num'        => '02',
-    'ldp_s5_slide2_img'        => 'landing-v2/sec5-reason-2.webp',
-    'ldp_s5_slide2_img_2x'     => 'landing-v2/sec5-reason-2-2x.webp',
+    'ldp_s5_slide2_img'        => 'landing-v2/sec5-reason-3.webp',
+    'ldp_s5_slide2_img_2x'     => 'landing-v2/sec5-reason-3-2x.webp',
     'ldp_s5_slide2_desc'       => 'Tâm điểm Hồ Bán Nguyệt – Tọa lạc tại vị trí kim cương với 4 mặt tiền đường lớn ngay trái tim khu đô thị Phú Mỹ Hưng 2.0, kế cận Cầu Ánh Sao và Crescent Mall.',
     'ldp_s5_slide3_num'        => '03',
-    'ldp_s5_slide3_img'        => 'landing-v2/sec5-reason-3.webp',
-    'ldp_s5_slide3_img_2x'     => 'landing-v2/sec5-reason-3-2x.webp',
+    'ldp_s5_slide3_img'        => 'landing-v2/sec5-reason-2.webp',
+    'ldp_s5_slide3_img_2x'     => 'landing-v2/sec5-reason-2-2x.webp',
     'ldp_s5_slide3_desc'       => 'Tiện ích nghỉ dưỡng đặc quyền – Hơn 1.200m² tiện ích chuẩn Luxury châu Âu cùng chỗ đỗ ô tô định danh vượt tỷ lệ 1:1 dành riêng cho cộng đồng chủ nhân tinh hoa.',
     'ldp_s5_slide4_num'        => '04',
     'ldp_s5_slide4_img'        => 'landing-v2/sec5-reason-4.webp',
@@ -288,6 +316,62 @@ $v2Options = [
             ['key' => 'image_mobile', 'value' => ''],
             ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-4-thumb.webp'],
         ],
+        [
+            ['key' => 'title',        'value' => 'PHÒNG YOGA & PILATES'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-5.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-5-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-5-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'PHÒNG XÔNG HƠI ĐÁ MUỐI'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-6.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-6-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-6-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'PHÒNG THAY ĐỒ CHUẨN SPA'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-7.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-7-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-7-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'SKY LOUNGE ĐA NĂNG'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-8.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-8-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-8-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'NHÀ HÀNG & BAR'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-9.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-9-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-9-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'PHÒNG GOLF'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-10.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-10-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-10-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'SÂN CHƠI TRẺ EM NGOÀI TRỜI'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-11.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-11-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-11-thumb.webp'],
+        ],
+        [
+            ['key' => 'title',        'value' => 'SẢNH VIP RIÊNG TƯ'],
+            ['key' => 'image',        'value' => 'landing-v2/s11-slide-12.webp'],
+            ['key' => 'image_2x',     'value' => 'landing-v2/s11-slide-12-2x.webp'],
+            ['key' => 'image_mobile', 'value' => ''],
+            ['key' => 'thumb',        'value' => 'landing-v2/s11-slide-12-thumb.webp'],
+        ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
 
     // Section 10 (Mặt Bằng Tổng Thể & Mặt Bằng Tầng — Option 2: đặt dưới Section 11, trên Footer)
@@ -322,26 +406,8 @@ $v2Options = [
     'ldp_s10_tb_tophouse'            => 'Tophouses|5 căn / Units|215.70 - 385.92 m²',
     'ldp_s10_tb_shops_label'         => 'Sản phẩm TMDV / Shops:',
     'ldp_s10_tb_shops_val'           => '11 Cửa Hàng / Units',
-    'ldp_s10_ta_floors'              => json_encode(array_map(static function (string $lbl): array {
-        return [
-            ['key' => 'label',        'value' => $lbl],
-            ['key' => 'image',        'value' => ''],
-            ['key' => 'image_mobile', 'value' => ''],
-        ];
-    }, [
-        'BASEMENT', 'TẦNG 1', 'TẦNG 2', 'TẦNG 3', 'TẦNG 4', 'TẦNG 5', 'TẦNG 6', 'TẦNG 7', 'TẦNG 8',
-        'TẦNG 9', 'TẦNG 10', 'TẦNG 11', 'TẦNG 12', 'TẦNG 12A', 'TẦNG 14', 'TẦNG 15', 'TẦNG 16', 'ROOFTOP FLOOR PLAN',
-    ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-    'ldp_s10_tb_floors'              => json_encode(array_map(static function (string $lbl): array {
-        return [
-            ['key' => 'label',        'value' => $lbl],
-            ['key' => 'image',        'value' => ''],
-            ['key' => 'image_mobile', 'value' => ''],
-        ];
-    }, [
-        'BASEMENT', 'TẦNG 1', 'TẦNG 2', 'TẦNG 3', 'TẦNG 4', 'TẦNG 5', 'TẦNG 6', 'TẦNG 7', 'TẦNG 8', 'TẦNG 9',
-        'TẦNG 10', 'TẦNG 11', 'TẦNG 12', 'TẦNG 12A', 'TẦNG 14', 'TẦNG 15', 'TẦNG 16', 'TẦNG 17', 'TẦNG 18', 'ROOFTOP FLOOR PLAN',
-    ]), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+    // Mặt bằng tầng + mini map: dữ liệu thật từ scripts/s10-floorplans.php
+    ...$s10Plans['options'],
 
     // Section Lead (Đăng Ký Tư Vấn Đặc Quyền — Option 2, đặt ngay trên Footer)
     'ldp_lead_wave_img'              => 'landing-v2/sec3-wave-pattern.png',
@@ -354,7 +420,7 @@ $v2Options = [
     'ldp_lead_ph_email'              => 'Email',
     'ldp_lead_ph_phone'              => 'Số điện thoại',
     'ldp_lead_consent'               => 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân',
-    'ldp_lead_btn_text'              => 'ĐĂNG KÝ',
+    'ldp_lead_btn_text'              => 'NHẬN TƯ VẤN & BÁO GIÁ',
 
     // Section 14 (Footer — Option 2)
     'ldp_s14_logo'                   => 'landing-v2/s14-footer-logo.png',
@@ -374,7 +440,7 @@ $v2Options = [
     'ldp_s14_ph_email'               => 'Email',
     'ldp_s14_ph_phone'               => 'Số điện thoại',
     'ldp_s14_consent'                => 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân',
-    'ldp_s14_btn_text'               => 'ĐĂNG KÝ',
+    'ldp_s14_btn_text'               => 'NHẬN TƯ VẤN & BÁO GIÁ',
     'ldp_s14_disclaimer_1'           => 'Lưu ý: Thông tin và hình ảnh trên website dự án mang tính chất tham khảo. Mọi thông tin trên website này có thể thay đổi bất kỳ mà không cần thông báo trước.',
     'ldp_s14_disclaimer_2'           => 'Thông tin dự án, sản phẩm chính thức liên quan đến căn hộ sẽ căn cứ vào Hợp đồng mua bán.',
 
@@ -390,7 +456,7 @@ $v2Options = [
     'ldp_popup_ph_email'             => 'Email',
     'ldp_popup_ph_phone'             => 'Số điện thoại',
     'ldp_popup_disclaimer'           => 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân',
-    'ldp_popup_btn_text'             => 'ĐĂNG KÝ',
+    'ldp_popup_btn_text'             => 'NHẬN TƯ VẤN & BÁO GIÁ',
 ];
 
 foreach ($v2Options as $key => $val) {

@@ -53,23 +53,17 @@
     if (empty($s1NavItems)) {
         $s1NavItems = [
             ['label' => 'Tổng quan', 'href' => '#overview'],
-            ['label' => 'Vị trí',    'href' => '#location'],
-            ['label' => 'Sản phẩm',  'href' => '#products'],
-            ['label' => 'Tiện ích',  'href' => '#amenities'],
-            ['label' => 'Thư viện',  'href' => '#gallery'],
+            ['label' => 'Vị trí',    'href' => '#section-towers'],
+            ['label' => 'Sản phẩm',  'href' => '#location'],
+            ['label' => 'Tiện ích',  'href' => '#section-resort-amenities'],
+            ['label' => 'Mặt bằng',  'href' => '#master-plan'],
         ];
     }
 
-    // 3. Đọc text tiêu đề, thông tin bàn giao & 2 nút CTA từ Theme Options
-    $s1Subtitle1 = theme_option('ldp_s1_subtitle_1') ?: 'KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0';
+    // 3. Đọc text tiêu đề & thông tin bàn giao từ Theme Options
+    $s1Subtitle1 = theme_option('ldp_s1_subtitle_1') ?: 'PHÚ MỸ HƯNG 2.0';
     $s1Subtitle2 = theme_option('ldp_s1_subtitle_2') ?: 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE';
     $s1Badge     = theme_option('ldp_s1_badge') ?: 'BÀN GIAO 2028';
-    $s1CtaText   = theme_option('ldp_s1_cta_text') ?: 'Nhận đặc quyền & báo giá';
-    $s1CtaLink   = theme_option('ldp_s1_cta_link') ?: '#popup-bao-gia';
-    if ($s1CtaLink === '#section-footer') {
-        $s1CtaLink = '#popup-bao-gia';
-    }
-    $s1Hotline   = theme_option('ldp_s1_hotline') ?: (theme_option('ldp_hotline') ?: '028 5411 8888');
 @endphp
 
 <!-- Navigation Bar (PDF y = 0..64) -->
@@ -171,30 +165,6 @@
             <p class="s1-hero__badge js-reveal" style="transition-delay: 0.44s;">
                 <span>{{ $s1Badge }}</span>
             </p>
-
-            {{-- Dual Horizontal CTA Pills (y=418.45, h=39.13) --}}
-            <div class="s1-hero__cta js-reveal" style="transition-delay: 0.54s;">
-                <a
-                    href="{{ $s1CtaLink }}"
-                    class="s1-hero__btn s1-hero__btn--register"
-                    data-open-quote-popup="true"
-                    aria-label="{{ $s1CtaText }}"
-                >
-                    <span>{{ $s1CtaText }}</span>
-                </a>
-
-                <a
-                    href="tel:{{ preg_replace('/[^0-9+]/', '', $s1Hotline) }}"
-                    class="s1-hero__btn s1-hero__btn--hotline"
-                    aria-label="Hotline tư vấn: {{ $s1Hotline }}"
-                >
-                    <svg class="s1-hero__btn-icon" viewBox="0 0 19.4 19.4" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                        <circle cx="9.7" cy="9.7" r="9.7" fill="#a4231e"/>
-                        <path d="M13.5 12.15c-.48-.4-1.08-.85-1.62-.54-.38.22-.62.66-.96.62-.72-.1-1.56-.72-2.22-1.38-.66-.66-1.28-1.5-1.38-2.22-.04-.34.4-.58.62-.96.31-.54-.14-1.14-.54-1.62-.42-.5-.94-.92-1.52-.54-.68.44-1.14 1.24-1.02 2.1.18 1.34 1.16 2.86 2.38 4.08 1.22 1.22 2.74 2.2 4.08 2.38.86.12 1.66-.34 2.1-1.02.38-.58-.04-1.1-.54-1.52z" fill="#ffffff"/>
-                    </svg>
-                    <span>{{ $s1Hotline }}</span>
-                </a>
-            </div>
         </div>
     </div>
 </section>

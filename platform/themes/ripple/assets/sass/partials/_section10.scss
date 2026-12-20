@@ -28,18 +28,16 @@
         bottom: 0;
         right: 0;
         left: calc(50% + 205 * var(--u));
-        background: linear-gradient(
-            180deg,
-            #f9f0e1 0%,
-            #f0dcbb 10%,
-            #edd6ad 20%,
-            #eacc9a 35%,
-            #e6c286 50%,
-            #e3b873 65%,
-            #dfae5f 80%,
-            #dea852 90%,
-            #daa147 100%
-        );
+        background: linear-gradient(180deg,
+                #f9f0e1 0%,
+                #f0dcbb 10%,
+                #edd6ad 20%,
+                #eacc9a 35%,
+                #e6c286 50%,
+                #e3b873 65%,
+                #dfae5f 80%,
+                #dea852 90%,
+                #daa147 100%);
         z-index: 0;
         pointer-events: none;
     }
@@ -64,19 +62,65 @@
         align-items: center;
         justify-content: center;
         background-color: #f5eddf;
+        box-sizing: border-box;
         overflow: hidden;
         cursor: zoom-in;
+
+        &.is-floor-mode:not(.has-crossfade) {
+            padding: calc(44 * var(--u)) calc(42 * var(--u)) calc(52 * var(--u));
+        }
 
         &:hover .s10-floorplan__zoom-btn {
             opacity: 1;
             transform: scale(1);
         }
+
+        // Chỉ báo tải nhẹ góc trên phải nếu mạng chậm (>180ms)
+        &::after {
+            content: '';
+            position: absolute;
+            top: calc(18 * var(--u));
+            right: calc(18 * var(--u));
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid rgba(164, 35, 30, 0.22);
+            border-top-color: #a4231e;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+            transition: opacity 0.2s ease;
+        }
+
+        &.is-loading::after {
+            opacity: 1;
+            animation: s10PlanSpin 0.7s linear infinite;
+        }
     }
 
-    &__picture {
-        display: block;
+    &__picture,
+    &__buffer {
+        display: flex;
+        align-items: center;
+        justify-content: center;
         width: 100%;
         height: 100%;
+        box-sizing: border-box;
+        background-color: #f5eddf;
+
+        &.is-floor-mode {
+            padding: calc(44 * var(--u)) calc(42 * var(--u)) calc(52 * var(--u));
+        }
+    }
+
+    &__stage.has-crossfade {
+        .s10-floorplan__picture,
+        .s10-floorplan__buffer {
+            position: absolute;
+            inset: 0;
+            will-change: opacity, transform;
+            transition: opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
     }
 
     &__img {
@@ -85,15 +129,11 @@
         height: 100%;
         object-fit: contain;
         object-position: center center;
-        transition: opacity 0.28s ease;
-
-        &.is-switching {
-            opacity: 0.22;
-        }
     }
 
     &__zoom-btn {
         position: absolute;
+        z-index: 4;
         right: calc(22 * var(--u));
         bottom: calc(22 * var(--u));
         width: calc(40 * var(--u));
@@ -131,18 +171,16 @@
         min-width: 0;
         height: 100%;
         padding: calc(70 * var(--u)) calc(82 * var(--u)) calc(34 * var(--u)) calc(41 * var(--u));
-        background: linear-gradient(
-            180deg,
-            #f9f0e1 0%,
-            #f0dcbb 10%,
-            #edd6ad 20%,
-            #eacc9a 35%,
-            #e6c286 50%,
-            #e3b873 65%,
-            #dfae5f 80%,
-            #dea852 90%,
-            #daa147 100%
-        );
+        background: linear-gradient(180deg,
+                #f9f0e1 0%,
+                #f0dcbb 10%,
+                #edd6ad 20%,
+                #eacc9a 35%,
+                #e6c286 50%,
+                #e3b873 65%,
+                #dfae5f 80%,
+                #dea852 90%,
+                #daa147 100%);
         display: flex;
         flex-direction: column;
         overflow-y: auto;
@@ -174,14 +212,12 @@
         display: inline-block;
         padding: 0.08em 0.02em;
         margin: -0.08em 0;
-        background-image: linear-gradient(
-            180deg,
-            #7b1815 0%,
-            #9d221b 28%,
-            #b83a1d 54%,
-            #d45a1d 78%,
-            #e56f1d 100%
-        );
+        background-image: linear-gradient(180deg,
+                #7b1815 0%,
+                #9d221b 28%,
+                #b83a1d 54%,
+                #d45a1d 78%,
+                #e56f1d 100%);
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
@@ -236,14 +272,14 @@
         transition: transform 0.28s ease;
     }
 
-    &__item.is-open > &__trigger {
+    &__item.is-open>&__trigger {
         border-color: transparent;
         background: linear-gradient(180deg, #b3341d 0%, #c84c1d 52%, #e56f1d 100%);
         color: #ffffff;
         box-shadow: 0 3px 10px rgba(179, 52, 29, 0.24);
     }
 
-    &__item.is-open > &__trigger &__caret {
+    &__item.is-open>&__trigger &__caret {
         transform: rotate(180deg);
     }
 
@@ -254,7 +290,7 @@
         transition: grid-template-rows 0.36s var(--ease-luxury), opacity 0.28s ease;
     }
 
-    &__item.is-open > &__panel {
+    &__item.is-open>&__panel {
         grid-template-rows: 1fr;
         opacity: 1;
     }
@@ -512,7 +548,12 @@
         height: auto;
         border-radius: 6px;
         background: #f5eddf;
+        box-sizing: border-box;
         box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+
+        &.is-floor-mode {
+            padding: 18px;
+        }
     }
 
     &__caption {
@@ -524,6 +565,12 @@
         letter-spacing: 0.04em;
         text-transform: uppercase;
         text-align: center;
+    }
+}
+
+@keyframes s10PlanSpin {
+    to {
+        transform: rotate(360deg);
     }
 }
 
@@ -552,6 +599,17 @@
             height: auto;
             aspect-ratio: 925 / 900;
             max-height: 78vh;
+
+            &.is-floor-mode:not(.has-crossfade) {
+                padding: 16px 14px 20px;
+            }
+        }
+
+        &__picture,
+        &__buffer {
+            &.is-floor-mode {
+                padding: 16px 14px 20px;
+            }
         }
 
         &__zoom-btn {
@@ -573,16 +631,14 @@
             height: auto;
             overflow: visible;
             padding: 32px 20px 38px;
-            background: linear-gradient(
-                180deg,
-                #f9f0e1 0%,
-                #f0dcbb 12%,
-                #edd6ad 24%,
-                #eacc9a 40%,
-                #e6c286 58%,
-                #dfae5f 82%,
-                #daa147 100%
-            );
+            background: linear-gradient(180deg,
+                    #f9f0e1 0%,
+                    #f0dcbb 12%,
+                    #edd6ad 24%,
+                    #eacc9a 40%,
+                    #e6c286 58%,
+                    #dfae5f 82%,
+                    #daa147 100%);
         }
 
         &__header {
@@ -657,6 +713,7 @@
 
 @media (max-width: 480px) {
     .s10-tower {
+
         &__bullet,
         &__row,
         &__shops {

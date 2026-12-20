@@ -159,8 +159,17 @@
         'TẦNG 10', 'TẦNG 11', 'TẦNG 12', 'TẦNG 12A', 'TẦNG 14', 'TẦNG 15', 'TẦNG 16', 'TẦNG 17', 'TẦNG 18', 'ROOFTOP FLOOR PLAN',
     ]);
 
-    $s10TaDefaultIdx = count($s10TaFloors) > 1 ? 1 : 0; // Mặc định chọn TẦNG 1 (như thiết kế PDF)
-    $s10TbDefaultIdx = count($s10TbFloors) > 1 ? 1 : 0;
+    // Mặc định chọn TẦNG TRỆT (nếu không có thì tầng thứ 2 / tầng đầu tiên)
+    $findDefaultFloor = function (array $floors): int {
+        foreach ($floors as $i => $f) {
+            if (preg_match('/TR[ỆE]T|TẦNG 1$/iu', $f['label'])) {
+                return (int) $i;
+            }
+        }
+        return count($floors) > 1 ? 1 : 0;
+    };
+    $s10TaDefaultIdx = $findDefaultFloor($s10TaFloors);
+    $s10TbDefaultIdx = $findDefaultFloor($s10TbFloors);
 
     $s10TaColSize = max(1, (int) ceil(count($s10TaFloors) / 2));
     $s10TaCols    = array_chunk($s10TaFloors, $s10TaColSize, true);

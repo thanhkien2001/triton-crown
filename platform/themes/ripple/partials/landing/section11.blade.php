@@ -92,6 +92,62 @@
                 'image_mobile' => '',
                 'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-4-thumb.webp'),
             ],
+            [
+                'title'        => 'PHÒNG YOGA & PILATES',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-5.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-5-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-5-thumb.webp'),
+            ],
+            [
+                'title'        => 'PHÒNG XÔNG HƠI ĐÁ MUỐI',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-6.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-6-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-6-thumb.webp'),
+            ],
+            [
+                'title'        => 'PHÒNG THAY ĐỒ CHUẨN SPA',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-7.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-7-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-7-thumb.webp'),
+            ],
+            [
+                'title'        => 'SKY LOUNGE ĐA NĂNG',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-8.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-8-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-8-thumb.webp'),
+            ],
+            [
+                'title'        => 'NHÀ HÀNG & BAR',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-9.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-9-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-9-thumb.webp'),
+            ],
+            [
+                'title'        => 'PHÒNG GOLF',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-10.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-10-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-10-thumb.webp'),
+            ],
+            [
+                'title'        => 'SÂN CHƠI TRẺ EM NGOÀI TRỜI',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-11.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-11-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-11-thumb.webp'),
+            ],
+            [
+                'title'        => 'SẢNH VIP RIÊNG TƯ',
+                'image'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-12.webp'),
+                'image_2x'     => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-12-2x.webp'),
+                'image_mobile' => '',
+                'thumb'        => $cleanLdpImgUrl('', 'themes/ripple/images/landing/s11-slide-12-thumb.webp'),
+            ],
         ];
     }
     $s11IsRingFour = count($s11Slides) === 4;

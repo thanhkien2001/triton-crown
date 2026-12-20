@@ -156,17 +156,28 @@
     &__checkbox {
         appearance: none;
         -webkit-appearance: none;
-        flex: 0 0 calc(10.8 * var(--u));
-        width: calc(10.8 * var(--u));
-        height: calc(10.8 * var(--u));
+        flex: 0 0 calc(14 * var(--u));
+        width: calc(14 * var(--u));
+        height: calc(14 * var(--u));
         margin: 0;
         border: 1.5px solid #a42322;
+        border-radius: 2.5px;
         background-color: transparent;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 78% 78%;
         cursor: pointer;
-        transition: background-color 0.2s ease;
+        transition: background-color 0.2s ease, border-color 0.2s ease;
 
         &:checked {
             background-color: #a42322;
+            border-color: #a42322;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M2.4 7.3L5.6 10.4L11.6 3.7' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+        }
+
+        &:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(164, 35, 34, 0.24);
         }
     }
 
@@ -174,9 +185,11 @@
     &__submit {
         position: relative;
         margin: calc(37 * var(--u)) auto 0;
-        width: calc(360.5 * var(--u));
+        width: auto;
+        min-width: calc(360.5 * var(--u));
+        max-width: 100%;
         height: calc(47.5 * var(--u));
-        padding: 0 calc(20 * var(--u));
+        padding: 0 calc(24 * var(--u));
         background-color: #a42322;
         color: #ffedde;
         border: none;
@@ -190,7 +203,7 @@
         span {
             font-family: var(--font-deck);
             font-weight: 500;
-            font-size: calc(23.56 * var(--u));
+            font-size: calc(20 * var(--u));
             line-height: 1;
             letter-spacing: 0.02em;
             color: #ffedde;
@@ -424,20 +437,23 @@
         }
 
         &__checkbox {
-            flex: 0 0 14px;
-            width: 14px;
-            height: 14px;
-            margin-top: 2px;
+            flex: 0 0 16px;
+            width: 16px;
+            height: 16px;
+            margin-top: 1px;
+            border-radius: 3px;
         }
 
         &__submit {
             margin: 22px auto 0;
             width: 100%;
-            max-width: 300px;
+            min-width: 0;
+            max-width: 315px;
             height: 46px;
+            padding: 0 18px;
 
             span {
-                font-size: 18px;
+                font-size: 15.5px;
             }
         }
 

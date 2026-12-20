@@ -49,6 +49,27 @@ body {
     width: 100%;
     position: relative;
     background-color: #f5eee3;
+
+    >section[id],
+    >footer[id] {
+        scroll-margin-top: calc(64 * var(--u-nav));
+    }
+
+    >#overview {
+        scroll-margin-top: 0;
+    }
+
+    @media (max-width: 768px) {
+
+        >section[id],
+        >footer[id] {
+            scroll-margin-top: 56px;
+        }
+
+        >#overview {
+            scroll-margin-top: 0;
+        }
+    }
 }
 
 // ── Scroll Reveal Utility ──────────────────────────────────────────────────────

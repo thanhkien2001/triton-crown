@@ -36,7 +36,7 @@
     $popupPhEmail      = theme_option('ldp_popup_ph_email') ?: 'Email';
     $popupPhPhone      = theme_option('ldp_popup_ph_phone') ?: 'Số điện thoại';
     $popupConsent      = theme_option('ldp_popup_disclaimer') ?: 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân';
-    $popupBtnText      = theme_option('ldp_popup_btn_text') ?: 'ĐĂNG KÝ';
+    $popupBtnText      = theme_option('ldp_popup_btn_text') ?: 'NHẬN TƯ VẤN & BÁO GIÁ';
 @endphp
 
 <div

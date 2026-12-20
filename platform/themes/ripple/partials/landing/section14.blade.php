@@ -47,13 +47,14 @@
     $s14PhEmail     = theme_option('ldp_s14_ph_email') ?: 'Email';
     $s14PhPhone     = theme_option('ldp_s14_ph_phone') ?: 'Số điện thoại';
     $s14Consent     = theme_option('ldp_s14_consent') ?: 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân';
-    $s14BtnText     = theme_option('ldp_s14_btn_text') ?: 'ĐĂNG KÝ';
+    $s14BtnText     = theme_option('ldp_s14_btn_text') ?: 'NHẬN TƯ VẤN & BÁO GIÁ';
 
     // 5. Đường dẫn 5 Mạng xã hội
     $s14FbUrl       = theme_option('ldp_s14_fb_url') ?: '#';
     $s14YtUrl       = theme_option('ldp_s14_yt_url') ?: '#';
     $s14TiktokUrl   = theme_option('ldp_s14_tiktok_url') ?: '#';
-    $s14ZaloUrl     = theme_option('ldp_s14_zalo_url') ?: '#';
+    $s14ZaloRaw     = trim((string) (theme_option('ldp_s14_zalo_url') ?: ''));
+    $s14ZaloUrl     = ($s14ZaloRaw !== '' && $s14ZaloRaw !== '#') ? $s14ZaloRaw : 'https://zalo.me/3379329343257863747';
     $s14LinkedinUrl = theme_option('ldp_s14_linkedin_url') ?: '#';
 
     // 6. Lưu ý pháp lý dưới cùng

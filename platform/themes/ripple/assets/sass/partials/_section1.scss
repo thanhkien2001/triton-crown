@@ -39,23 +39,32 @@
     }
 
     &__brand {
-        display: none;
+        display: inline-flex;
+        position: absolute;
+        left: calc(32 * var(--u));
+        top: 50%;
+        transform: translateY(-50%);
         align-items: center;
-        gap: 6px;
-        height: 38px;
+        gap: calc(7 * var(--u));
+        height: calc(40 * var(--u));
         text-decoration: none;
         flex-shrink: 0;
+        transition: opacity 0.22s ease;
+
+        &:hover {
+            opacity: 0.86;
+        }
     }
 
     &__brand-emblem {
-        height: 34px;
+        height: calc(36 * var(--u));
         width: auto;
         display: block;
         object-fit: contain;
     }
 
     &__brand-title {
-        height: 33px;
+        height: calc(34 * var(--u));
         width: auto;
         display: block;
         object-fit: contain;
@@ -272,7 +281,7 @@
             left: 50%;
             top: calc(40.7 * var(--u));
             transform: translateX(-50%);
-            width: calc(673.53 * var(--u));
+            width: calc(560 * var(--u));
             height: calc(12.77 * var(--u));
             background: linear-gradient(
                 180deg,
@@ -448,6 +457,20 @@
 
         &__brand {
             display: inline-flex;
+            position: static;
+            left: auto;
+            top: auto;
+            transform: none;
+            gap: 6px;
+            height: 38px;
+        }
+
+        &__brand-emblem {
+            height: 34px;
+        }
+
+        &__brand-title {
+            height: 33px;
         }
 
         &__toggle {
@@ -545,7 +568,7 @@
             &::before {
                 top: auto;
                 bottom: -0.06em;
-                width: min(96%, 16.3em);
+                width: min(86%, 13.5em);
                 height: 0.31em;
                 filter: blur(0.8px);
             }

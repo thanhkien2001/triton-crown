@@ -34,7 +34,7 @@
     $s5Hl2     = theme_option('ldp_s5_hl_2') ?: 'PHÚ MỸ HƯNG';
     $s5Hl3     = theme_option('ldp_s5_hl_3') ?: 'TRITON CROWN';
     $s5Hl4     = theme_option('ldp_s5_hl_4') ?: 'ngay hôm nay';
-    $s5CtaText = theme_option('ldp_s5_cta_text') ?: 'ĐĂNG KÝ TƯ VẤN';
+    $s5CtaText = theme_option('ldp_s5_cta_text') ?: 'NHẬN TƯ VẤN & BÁO GIÁ';
     $s5CtaLink = theme_option('ldp_s5_cta_link') ?: '#popup-bao-gia';
     if ($s5CtaLink === '#section-footer') {
         $s5CtaLink = '#popup-bao-gia';
@@ -85,18 +85,18 @@
             ],
             [
                 'num'        => theme_option('ldp_s5_slide2_num') ?: '02',
-                'img_1x'     => $resolveLdpImg('ldp_s5_slide2_img', 'themes/ripple/images/landing/sec5-reason-2.webp'),
-                'img_2x'     => $resolveLdpImg('ldp_s5_slide2_img_2x', 'themes/ripple/images/landing/sec5-reason-2-2x.webp'),
+                'img_1x'     => $resolveLdpImg('ldp_s5_slide2_img', 'themes/ripple/images/landing/sec5-reason-3.webp'),
+                'img_2x'     => $resolveLdpImg('ldp_s5_slide2_img_2x', 'themes/ripple/images/landing/sec5-reason-3-2x.webp'),
                 'img_mobile' => $resolveLdpImg('ldp_s5_slide2_img_mobile', ''),
-                'alt'        => 'Chỗ đỗ ô tô định danh vượt tỷ lệ 1:1',
+                'alt'        => 'Tâm điểm Hồ Bán Nguyệt - 4 mặt tiền đường lớn',
                 'desc'       => theme_option('ldp_s5_slide2_desc') ?: 'Tâm điểm Hồ Bán Nguyệt – Tọa lạc tại vị trí kim cương với 4 mặt tiền đường lớn ngay trái tim khu đô thị Phú Mỹ Hưng 2.0, kế cận Cầu Ánh Sao và Crescent Mall.',
             ],
             [
                 'num'        => theme_option('ldp_s5_slide3_num') ?: '03',
-                'img_1x'     => $resolveLdpImg('ldp_s5_slide3_img', 'themes/ripple/images/landing/sec5-reason-3.webp'),
-                'img_2x'     => $resolveLdpImg('ldp_s5_slide3_img_2x', 'themes/ripple/images/landing/sec5-reason-3-2x.webp'),
+                'img_1x'     => $resolveLdpImg('ldp_s5_slide3_img', 'themes/ripple/images/landing/sec5-reason-2.webp'),
+                'img_2x'     => $resolveLdpImg('ldp_s5_slide3_img_2x', 'themes/ripple/images/landing/sec5-reason-2-2x.webp'),
                 'img_mobile' => $resolveLdpImg('ldp_s5_slide3_img_mobile', ''),
-                'alt'        => 'Kiến trúc độc bản 2 tòa tháp bên Hồ Bán Nguyệt',
+                'alt'        => 'Tiện ích nghỉ dưỡng đặc quyền & chỗ đỗ ô tô định danh vượt tỷ lệ 1:1',
                 'desc'       => theme_option('ldp_s5_slide3_desc') ?: 'Tiện ích nghỉ dưỡng đặc quyền – Hơn 1.200m² tiện ích chuẩn Luxury châu Âu cùng chỗ đỗ ô tô định danh vượt tỷ lệ 1:1 dành riêng cho cộng đồng chủ nhân tinh hoa.',
             ],
             [
@@ -111,7 +111,7 @@
     }
 
     $featuredReason = $s5Reasons[0] ?? [];
-    $bottomReasons  = array_slice($s5Reasons, 1, 3);
+    $s5TotalStr     = str_pad((string) count($s5Reasons), 2, '0', STR_PAD_LEFT);
 @endphp
 
 <section class="s5-reasons" id="amenities">
@@ -178,43 +178,46 @@
                 </div>
 
                 <div class="s5-slider__nav">
-                    <button
-                        type="button"
-                        class="s5-slider__btn s5-slider__btn--prev"
-                        id="s5-slider-prev"
-                        aria-label="Lý do trước"
-                    >
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="18" cy="18" r="17" stroke="#751111" stroke-width="1"/>
-                            <path d="M21.9 26.5L12.4 17.55L21.9 8.55" stroke="#751111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
-                    <button
-                        type="button"
-                        class="s5-slider__btn s5-slider__btn--next"
-                        id="s5-slider-next"
-                        aria-label="Lý do tiếp theo"
-                    >
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <circle cx="18" cy="18" r="17" stroke="#751111" stroke-width="1"/>
-                            <path d="M14.1 9.45L23.6 18.45L14.1 27.45" stroke="#751111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-                        </svg>
-                    </button>
+                    <div class="s5-slider__arrows">
+                        <button
+                            type="button"
+                            class="s5-slider__btn s5-slider__btn--prev"
+                            id="s5-slider-prev"
+                            aria-label="Lý do trước"
+                        >
+                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="18" cy="18" r="17" stroke="#751111" stroke-width="1"/>
+                                <path d="M21.9 26.5L12.4 17.55L21.9 8.55" stroke="#751111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                        <button
+                            type="button"
+                            class="s5-slider__btn s5-slider__btn--next"
+                            id="s5-slider-next"
+                            aria-label="Lý do tiếp theo"
+                        >
+                            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <circle cx="18" cy="18" r="17" stroke="#751111" stroke-width="1"/>
+                                <path d="M14.1 9.45L23.6 18.45L14.1 27.45" stroke="#751111" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="s5-slider__counter" id="s5-slider-counter" aria-live="polite">{{ $featuredReason['num'] ?? '01' }} / {{ $s5TotalStr }}</span>
                 </div>
             </div>
         @endif
 
-        {{-- Hàng dưới: 3 thẻ lý do 02, 03, 04 (bấm vào từng thẻ để xem lớn phía trên) --}}
-        @if (!empty($bottomReasons))
+        {{-- Hàng 4 thumbnail lý do 01 -> 04 (chỉ hiển thị ảnh con + số, click để đổi hình & nội dung lớn phía trên) --}}
+        @if (!empty($s5Reasons))
             <div class="s5-cards" id="s5-bottom-cards">
-                @foreach ($bottomReasons as $cardIdx => $card)
+                @foreach ($s5Reasons as $cardIdx => $card)
                     <article
-                        class="s5-card js-reveal"
-                        data-reason-slot="{{ $cardIdx }}"
-                        data-reason-index="{{ $cardIdx + 1 }}"
-                        style="transition-delay: {{ 0.2 + ($cardIdx * 0.1) }}s;"
+                        class="s5-card js-reveal{{ $cardIdx === 0 ? ' is-active' : '' }}"
+                        data-reason-index="{{ $cardIdx }}"
+                        style="transition-delay: {{ 0.18 + ($cardIdx * 0.08) }}s;"
                         tabindex="0"
                         role="button"
+                        aria-current="{{ $cardIdx === 0 ? 'true' : 'false' }}"
                         aria-label="Xem lý do {{ $card['num'] }}"
                     >
                         <div class="s5-card__media">
@@ -239,7 +242,6 @@
                         </div>
                         <div class="s5-card__body">
                             <span class="s5-card__num">{{ $card['num'] }}</span>
-                            <p class="s5-card__desc">{{ $card['desc'] }}</p>
                         </div>
                     </article>
                 @endforeach

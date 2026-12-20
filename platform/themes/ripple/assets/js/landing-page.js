@@ -162,6 +162,38 @@
         updateOnScroll();
     }
 
+    // ── Section 2 Light Choreography: Arrow Flare + Tower Contour Pulse & Running Line ──
+    function triggerSection2Lights(s2Building) {
+        if (!s2Building) return;
+        s2Building.classList.remove('is-lit');
+        // Force reflow so re-entering on scroll replays the 1-beat pulse & arrow flare cleanly
+        void s2Building.offsetWidth;
+        s2Building.classList.add('is-lit');
+    }
+
+    function initSection2LightFallback() {
+        var s2Building = document.querySelector('#section-towers .s2-building');
+        if (!s2Building) return;
+        s2Building.classList.add('has-light-fx');
+
+        if (prefersReducedMotion || typeof window.IntersectionObserver === 'undefined') {
+            s2Building.classList.add('is-lit');
+            return;
+        }
+
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    triggerSection2Lights(s2Building);
+                } else if (entry.boundingClientRect.top > window.innerHeight * 0.9) {
+                    s2Building.classList.remove('is-lit');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        observer.observe(s2Building);
+    }
+
     // ── Scroll Reveal Fallback (used ONLY when GSAP/ScrollTrigger unavailable) ─
     function initScrollRevealFallback() {
         var elements = document.querySelectorAll('.js-reveal');
@@ -195,10 +227,9 @@
         if (nodeOrList.nodeType) {
             list = [nodeOrList];
         } else {
-            list = Array.prototype.slice.call(nodeOrList);
+            list = Array.prototype.slice.call(nodeOrList).filter(Boolean);
         }
         list.forEach(function (el) {
-            if (!el) return;
             el.classList.remove('js-reveal', 'is-revealed');
             el.classList.add('is-gsap-entering');
         });
@@ -212,6 +243,107 @@
             el.classList.remove('is-gsap-entering');
             window.gsap.set(el, { clearProps: 'transform,opacity,clipPath' });
         });
+    }
+
+    // ── Element-level Scroll Reveal Registry (scroll tới đâu hiện đúng tới đó) ─
+    var pendingScrollReveals = [];
+    var bottomFlushBound = false;
+
+    function flushBottomScrollReveals() {
+        if (!pendingScrollReveals.length) return;
+        var scrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 900;
+        var docH = document.documentElement.scrollHeight || 0;
+        if (scrollY + vh < docH - 28) return;
+
+        pendingScrollReveals.slice().forEach(function (entry) {
+            if (!entry.trigger) return;
+            var rect = entry.trigger.getBoundingClientRect();
+            if (rect.top <= vh + 40) {
+                entry.play();
+            }
+        });
+    }
+
+    function bindBottomFlushOnce() {
+        if (bottomFlushBound) return;
+        bottomFlushBound = true;
+        var ticking = false;
+        window.addEventListener('scroll', function () {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(function () {
+                ticking = false;
+                flushBottomScrollReveals();
+            });
+        }, { passive: true });
+    }
+
+    function bindScrollReveal(triggerEl, targets, config) {
+        if (!triggerEl || typeof window.gsap === 'undefined' || typeof window.ScrollTrigger === 'undefined') return null;
+        var cfg = config || {};
+        var claimed = claimForGsap(targets);
+        if (!claimed.length) return null;
+
+        bindBottomFlushOnce();
+
+        if (typeof cfg.prepare === 'function') {
+            cfg.prepare(claimed);
+        } else if (cfg.from !== null) {
+            var fromVars = typeof cfg.from === 'function' ? cfg.from() : (cfg.from !== undefined ? cfg.from : { opacity: 0, y: 26 });
+            if (fromVars) {
+                window.gsap.set(claimed, fromVars);
+            }
+        }
+
+        var played = false;
+        var st = null;
+        var entry = {
+            trigger: triggerEl,
+            play: function () {
+                if (played) return;
+                played = true;
+                var idx = pendingScrollReveals.indexOf(entry);
+                if (idx !== -1) pendingScrollReveals.splice(idx, 1);
+                if (st) {
+                    st.kill();
+                    st = null;
+                }
+                if (typeof cfg.play === 'function') {
+                    cfg.play(claimed, function () {
+                        releaseHoverTransitions(claimed);
+                    });
+                    return;
+                }
+                var srcTo = typeof cfg.to === 'function' ? cfg.to() : (cfg.to || { opacity: 1, y: 0, duration: 0.78, ease: 'power3.out' });
+                var toVars = {};
+                Object.keys(srcTo).forEach(function (k) { toVars[k] = srcTo[k]; });
+                if (typeof cfg.delayFn === 'function') {
+                    toVars.delay = cfg.delayFn();
+                }
+                var userComplete = toVars.onComplete;
+                toVars.overwrite = 'auto';
+                toVars.onComplete = function () {
+                    releaseHoverTransitions(claimed);
+                    if (typeof userComplete === 'function') userComplete();
+                };
+                window.gsap.to(claimed, toVars);
+            }
+        };
+
+        pendingScrollReveals.push(entry);
+
+        st = window.ScrollTrigger.create({
+            trigger: triggerEl,
+            start: cfg.start || function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 84%'; },
+            end: cfg.end || 'bottom top',
+            invalidateOnRefresh: true,
+            refreshPriority: typeof cfg.priority === 'number' ? cfg.priority : 0,
+            onEnter: function () { entry.play(); },
+            onEnterBack: function () { entry.play(); }
+        });
+
+        return entry;
     }
 
     function createWaveParallax(leftWave, rightWave, triggerEl, priority) {
@@ -327,7 +459,7 @@
             }
         }
 
-        // ── SECTION 2: 2 TÒA THÁP HỒ BÁN NGUYỆT ─────────────────────────────
+        // ── SECTION 2: 2 TÒA THÁP HỒ BÁN NGUYỆT (Scroll tới đâu hiện tới đó) ─
         var s2 = document.getElementById('section-towers');
         if (s2) {
             var s2Headings = s2.querySelector('.s2-headings');
@@ -335,127 +467,192 @@
             var s2Title = s2.querySelector('.s2-title');
             var s2CtaWrap = s2.querySelector('.s2-cta');
             var s2Btns = s2.querySelectorAll('.s2-btn');
+            var s2Building = s2.querySelector('.s2-building');
             var s2BldgReveal = s2.querySelector('.s2-building__reveal');
-            var s2TowerB = s2.querySelector('.s2-tower--b');
-            var s2TowerA = s2.querySelector('.s2-tower--a');
             var s2Overview = s2.querySelector('.s2-overview');
+            var s2OverviewParts = s2Overview
+                ? [
+                    s2Overview.querySelector('.s2-overview__eyebrow'),
+                    s2Overview.querySelector('.s2-overview__heading'),
+                    s2Overview.querySelector('.s2-overview__block--a'),
+                    s2Overview.querySelector('.s2-overview__block--b')
+                ].filter(Boolean)
+                : [];
 
             if (s2Headings) s2Headings.classList.remove('js-reveal', 'is-revealed');
             if (s2CtaWrap) s2CtaWrap.classList.remove('js-reveal', 'is-revealed');
 
-            var claimedS2 = claimForGsap([s2Sub, s2Title, s2TowerB, s2TowerA, s2Overview].concat(Array.prototype.slice.call(s2Btns)));
-            var s2Start = [s2Sub, s2Title].filter(Boolean);
-
-            var s2Tl = gsap.timeline({
-                scrollTrigger: { trigger: s2, start: 'top 78%', once: true, refreshPriority: priority },
-                onComplete: function () { releaseHoverTransitions(claimedS2); }
+            // 1. Tiêu đề Section 2
+            bindScrollReveal(s2Headings || s2Title || s2, [s2Sub, s2Title], {
+                priority: priority,
+                start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                from: { opacity: 0, y: 28 },
+                to: { opacity: 1, y: 0, duration: 0.8, stagger: 0.11, ease: 'power3.out' }
             });
 
-            if (s2Start.length) {
-                s2Tl.fromTo(s2Start, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.11, ease: 'power3.out' }, 0);
-            }
-            if (s2Btns.length) {
-                s2Tl.fromTo(s2Btns, { opacity: 0, y: 20, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, stagger: 0.1, ease: 'power3.out' }, 0.18);
-            }
-            var s2SideX = window.innerWidth > 768 ? 24 : 0;
-            var s2SideY = window.innerWidth > 768 ? 0 : 22;
-            if (s2TowerB) {
-                s2Tl.fromTo(s2TowerB, { opacity: 0, x: -s2SideX, y: s2SideY }, { opacity: 1, x: 0, y: 0, duration: 0.85, ease: 'power3.out' }, 0.28);
-            }
-            if (s2TowerA) {
-                s2Tl.fromTo(s2TowerA, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 0.32);
-            }
-            if (s2Overview) {
-                s2Tl.fromTo(s2Overview, { opacity: 0, x: s2SideX, y: s2SideY }, { opacity: 1, x: 0, y: 0, duration: 0.85, ease: 'power3.out' }, 0.3);
+            // 2. Cụm nút CTA (chỉ chạy khi cuộn tới đúng nút)
+            if (s2CtaWrap && s2Btns.length) {
+                bindScrollReveal(s2CtaWrap, s2Btns, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                    from: { opacity: 0, y: 22, scale: 0.96 },
+                    to: { opacity: 1, y: 0, scale: 1, duration: 0.72, stagger: 0.1, ease: 'power3.out' }
+                });
             }
 
-            // Tòa nhà Section 2 đi dần từ dưới lên theo đúng nhịp scroll của người dùng
-            if (s2BldgReveal) {
+            // 3. Khối Tổng quan dự án (cột phải trên desktop / card giữa trên mobile)
+            if (s2Overview) {
+                var s2SideDesktop = window.innerWidth > 768;
+                bindScrollReveal(s2Overview, s2OverviewParts.length ? s2OverviewParts : s2Overview, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 84%'; },
+                    from: { opacity: 0, x: s2SideDesktop ? 24 : 0, y: s2SideDesktop ? 0 : 22 },
+                    to: { opacity: 1, x: 0, y: 0, duration: 0.78, stagger: 0.1, ease: 'power3.out' }
+                });
+            }
+
+            // 4. Tòa nhà Section 2 đi dần từ dưới lên theo đúng vị trí của chính cụm .s2-building
+            if (s2BldgReveal && s2Building) {
                 claimForGsap(s2BldgReveal);
                 var s2BldgTl = gsap.timeline({
                     scrollTrigger: {
-                        trigger: s2,
-                        start: 'top 95%',
-                        end: function () { return window.innerWidth <= 768 ? 'top 28%' : 'top 12%'; },
+                        trigger: s2Building,
+                        start: 'top 96%',
+                        end: function () { return window.innerWidth <= 768 ? 'top 42%' : 'top 26%'; },
                         scrub: 0.65,
                         invalidateOnRefresh: true,
                         refreshPriority: priority
                     }
                 });
                 s2BldgTl
-                    .fromTo(s2BldgReveal, { yPercent: 44, scale: 0.96, opacity: 0.15 }, { yPercent: 28, scale: 0.975, opacity: 1, duration: 0.35, ease: 'none' })
+                    .fromTo(s2BldgReveal, { yPercent: 38, scale: 0.96, opacity: 0.18 }, { yPercent: 22, scale: 0.978, opacity: 1, duration: 0.35, ease: 'none' })
                     .to(s2BldgReveal, { yPercent: 0, scale: 1, opacity: 1, duration: 0.65, ease: 'power1.out' });
+            }
+
+            // 5. Hiệu ứng xuất hiện lần lượt THÁP A + mũi tên -> THÁP B + mũi tên khi lướt tới cụm tòa tháp
+            if (s2Building) s2Building.classList.add('has-light-fx');
+            if (s2Building && window.ScrollTrigger) {
+                window.ScrollTrigger.create({
+                    trigger: s2Building,
+                    start: function () { return window.innerWidth <= 768 ? 'top 82%' : 'top 76%'; },
+                    end: 'bottom top',
+                    invalidateOnRefresh: true,
+                    refreshPriority: priority,
+                    onEnter: function () {
+                        triggerSection2Lights(s2Building);
+                    },
+                    onEnterBack: function () {
+                        if (!s2Building.classList.contains('is-lit')) {
+                            triggerSection2Lights(s2Building);
+                        }
+                    },
+                    onLeaveBack: function () {
+                        s2Building.classList.remove('is-lit');
+                    }
+                });
             }
 
             createWaveParallax(s2.querySelector('.s2-wave--left'), s2.querySelector('.s2-wave--right'), s2, priority);
         }
 
-        // ── SECTION 4: CHỈ 297 CĂN HỘ TINH TUYỂN ──────────────────────────────
+        // ── SECTION 4: CHỈ 297 CĂN HỘ TINH TUYỂN (Tách từng khối & từng hàng bảng thông số) ──
         var s4 = document.getElementById('location');
         if (s4) {
             var s4Header = s4.querySelector('.s4-header');
             var s4TitleLines = s4.querySelectorAll('.s4-title__line1, .s4-title__line2');
-            var s4Stats = s4.querySelectorAll('.s4-stat');
+            var s4Stat1 = s4.querySelector('.s4-stat--1');
+            var s4Stat2 = s4.querySelector('.s4-stat--2');
             var s4StatSep = s4.querySelector('.s4-stats__sep');
             var s4SpecsWrap = s4.querySelector('.s4-specs');
-            var s4SpecDividers = s4.querySelectorAll('.s4-specs__divider');
-            var s4SpecRows = s4.querySelectorAll('.s4-specs__row');
+            var s4SpecRows = Array.prototype.slice.call(s4.querySelectorAll('.s4-specs__row'));
             var s4BldgWrap = s4.querySelector('.s4-building');
             var s4BldgReveal = s4.querySelector('.s4-building__reveal');
-            var s4CountTargets = s4.querySelectorAll('.s4-stat__num--1, .s4-stat__num--2');
 
             if (s4Header) s4Header.classList.remove('js-reveal', 'is-revealed');
             if (s4SpecsWrap) s4SpecsWrap.classList.remove('js-reveal', 'is-revealed');
 
-            var claimedS4 = claimForGsap(
-                Array.prototype.slice.call(s4TitleLines)
-                    .concat(Array.prototype.slice.call(s4Stats))
-                    .concat(s4StatSep ? [s4StatSep] : [])
-                    .concat(Array.prototype.slice.call(s4SpecRows))
-                    .concat(Array.prototype.slice.call(s4SpecDividers))
-            );
-
-            var s4Tl = gsap.timeline({
-                scrollTrigger: { trigger: s4, start: 'top 78%', once: true, refreshPriority: priority },
-                onComplete: function () { releaseHoverTransitions(claimedS4); }
+            // 1. Tiêu đề đầu Section 4
+            bindScrollReveal(s4Header || s4, s4TitleLines, {
+                priority: priority,
+                start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                from: { opacity: 0, y: 28 },
+                to: { opacity: 1, y: 0, duration: 0.82, stagger: 0.12, ease: 'power3.out' }
             });
 
-            if (s4TitleLines.length) {
-                s4Tl.fromTo(s4TitleLines, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' }, 0);
-            }
-            if (s4Stats.length) {
-                s4Tl.fromTo(
-                    s4Stats,
-                    { opacity: 0, y: 26 },
-                    {
+            // 2. Hai cụm KPI nổi bật — tách riêng từng stat (trên mobile xếp dọc, cuộn tới số nào đếm số đó)
+            if (s4Stat1) {
+                var s4Count1 = s4Stat1.querySelector('.s4-stat__num--1');
+                bindScrollReveal(s4Stat1, s4Stat1, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 84%'; },
+                    from: { opacity: 0, y: 26 },
+                    to: {
                         opacity: 1,
                         y: 0,
                         duration: 0.8,
-                        stagger: 0.14,
                         ease: 'power3.out',
                         onStart: function () {
-                            s4CountTargets.forEach(function (el) { animateCounter(el, 1.3); });
+                            if (s4Count1) animateCounter(s4Count1, 1.3);
                         }
-                    },
-                    0.16
-                );
-            }
-            if (s4StatSep) {
-                s4Tl.fromTo(s4StatSep, { scaleY: 0, opacity: 0, transformOrigin: 'top center' }, { scaleY: 1, opacity: 0.88, duration: 0.65, ease: 'power2.out' }, 0.22);
-            }
-            if (s4SpecRows.length) {
-                s4Tl.fromTo(s4SpecRows, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.07, ease: 'power3.out' }, 0.25);
-            }
-            if (s4SpecDividers.length) {
-                s4Tl.fromTo(
-                    s4SpecDividers,
-                    { scaleX: 0, transformOrigin: 'left center' },
-                    { scaleX: 1, duration: 0.75, stagger: 0.08, ease: 'power2.out' },
-                    0.28
-                );
+                    }
+                });
             }
 
-            // Tòa nhà Section 4 đi dần từ dưới lên theo đúng nhịp scroll của người dùng
+            if (s4StatSep) {
+                bindScrollReveal(s4StatSep, s4StatSep, {
+                    priority: priority,
+                    start: 'top 84%',
+                    from: { scaleY: 0, opacity: 0, transformOrigin: 'top center' },
+                    to: { scaleY: 1, opacity: 0.88, duration: 0.65, delay: 0.08, ease: 'power2.out' }
+                });
+            }
+
+            if (s4Stat2) {
+                var s4Count2 = s4Stat2.querySelector('.s4-stat__num--2');
+                bindScrollReveal(s4Stat2, s4Stat2, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 84%'; },
+                    from: { opacity: 0, y: 26 },
+                    delayFn: function () { return window.innerWidth > 768 ? 0.14 : 0; },
+                    to: {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        onStart: function () {
+                            if (s4Count2) animateCounter(s4Count2, 1.3);
+                        }
+                    }
+                });
+            }
+
+            // 3. Bảng thông số 5 hàng — neo trigger vào đúng phần tử con có tọa độ thực trên cả Desktop & Mobile
+            s4SpecRows.forEach(function (row) {
+                var nextEl = row.nextElementSibling;
+                var rowDivider = (nextEl && nextEl.classList.contains('s4-specs__divider')) ? nextEl : null;
+                var rowTrigger = row.firstElementChild || row;
+                var targets = rowDivider ? [row, rowDivider] : [row];
+
+                bindScrollReveal(rowTrigger, targets, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 90%' : 'top 86%'; },
+                    prepare: function () {
+                        gsap.set(row, { opacity: 0, y: 18 });
+                        if (rowDivider) {
+                            gsap.set(rowDivider, { scaleX: 0, transformOrigin: 'left center' });
+                        }
+                    },
+                    play: function (claimedList, done) {
+                        var rowTl = gsap.timeline({ onComplete: done });
+                        rowTl.to(row, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out', overwrite: 'auto' }, 0);
+                        if (rowDivider) {
+                            rowTl.to(rowDivider, { scaleX: 1, duration: 0.72, ease: 'power2.out', overwrite: 'auto' }, 0.08);
+                        }
+                    }
+                });
+            });
+
+            // 4. Tòa nhà Section 4 đi dần từ dưới lên theo đúng nhịp scroll của người dùng
             if (s4BldgReveal && s4BldgWrap) {
                 claimForGsap(s4BldgReveal);
                 var s4BldgTl = gsap.timeline({
@@ -487,56 +684,130 @@
             var s5Viewport = s5.querySelector('.s5-slider__viewport');
             var s5Caption = s5.querySelector('.s5-slider__caption');
             var s5Nav = s5.querySelector('.s5-slider__nav');
+            var s5CardsWrap = s5.querySelector('#s5-bottom-cards') || s5.querySelector('.s5-cards');
             var s5Cards = s5.querySelectorAll('.s5-card');
 
             if (s5Left) s5Left.classList.remove('js-reveal', 'is-revealed');
             if (s5Slider) s5Slider.classList.remove('js-reveal', 'is-revealed');
             s5Cards.forEach(function (c) { c.classList.remove('js-reveal', 'is-revealed'); });
 
-            var claimedS5 = claimForGsap(
-                [s5Big4, s5CtaBtn, s5Viewport, s5Caption, s5Nav]
-                    .concat(Array.prototype.slice.call(s5HeadlineRows))
-                    .concat(Array.prototype.slice.call(s5Cards))
-            );
-
-            var s5Tl = gsap.timeline({
-                scrollTrigger: { trigger: s5, start: 'top 78%', once: true, refreshPriority: priority },
-                onComplete: function () {
-                    releaseHoverTransitions(claimedS5);
-                    if (s5Viewport) gsap.set(s5Viewport, { clearProps: 'clipPath,opacity' });
-                }
-            });
-
-            if (s5Big4) {
-                s5Tl.fromTo(s5Big4, { opacity: 0, scale: 0.88, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.95, ease: 'power3.out' }, 0);
+            // 1. Cụm tiêu đề "4 LÝ DO..." (neo đúng vào số 4 lớn — tọa độ thực top: 88px)
+            var s5HeadlineTargets = [s5Big4].concat(Array.prototype.slice.call(s5HeadlineRows)).filter(Boolean);
+            if (s5HeadlineTargets.length) {
+                bindScrollReveal(s5Big4 || s5Left || s5, s5HeadlineTargets, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 84%'; },
+                    prepare: function () {
+                        if (s5Big4) gsap.set(s5Big4, { opacity: 0, scale: 0.88, y: 20 });
+                        if (s5HeadlineRows.length) gsap.set(s5HeadlineRows, { opacity: 0, y: 18 });
+                    },
+                    play: function (claimedList, done) {
+                        var tl = gsap.timeline({ onComplete: done });
+                        if (s5Big4) {
+                            tl.to(s5Big4, { opacity: 1, scale: 1, y: 0, duration: 0.9, ease: 'power3.out', overwrite: 'auto' }, 0);
+                        }
+                        if (s5HeadlineRows.length) {
+                            tl.to(s5HeadlineRows, { opacity: 1, y: 0, duration: 0.72, stagger: 0.07, ease: 'power3.out', overwrite: 'auto' }, 0.08);
+                        }
+                    }
+                });
             }
-            if (s5HeadlineRows.length) {
-                s5Tl.fromTo(s5HeadlineRows, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.07, ease: 'power3.out' }, 0.08);
-            }
+
+            // 2. Nút CTA rộng (top: 402px trên desktop / dưới tiêu đề trên mobile)
             if (s5CtaBtn) {
-                s5Tl.fromTo(s5CtaBtn, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }, 0.25);
+                bindScrollReveal(s5CtaBtn, s5CtaBtn, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 86%'; },
+                    from: { opacity: 0, y: 20, scale: 0.97 },
+                    to: { opacity: 1, y: 0, scale: 1, duration: 0.72, ease: 'power3.out' }
+                });
             }
+
+            // 3. Ảnh nổi bật Lý do 01 (top: 110px trên desktop / dưới CTA trên mobile)
             if (s5Viewport) {
-                s5Tl.fromTo(
-                    s5Viewport,
-                    { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
-                    { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.95, ease: 'power3.out' },
-                    0.12
-                );
+                bindScrollReveal(s5Viewport, s5Viewport, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 84%'; },
+                    from: { opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+                    to: { opacity: 1, clipPath: 'inset(0 0% 0 0)', duration: 0.92, ease: 'power3.out' }
+                });
             }
+
+            // 4. Số 01 + Mô tả Lý do 01 (top: 505px trên desktop / dưới ảnh trên mobile)
             if (s5Caption) {
-                s5Tl.fromTo(s5Caption, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }, 0.34);
+                bindScrollReveal(s5Caption, s5Caption, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 86%'; },
+                    from: { opacity: 0, y: 20 },
+                    to: { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }
+                });
             }
+
+            // 5. Cụm nút điều hướng < > (top: 652px trên desktop / dưới mô tả trên mobile)
             if (s5Nav) {
-                s5Tl.fromTo(s5Nav, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }, 0.42);
+                bindScrollReveal(s5Nav, s5Nav, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 90%' : 'top 88%'; },
+                    from: { opacity: 0, y: 16 },
+                    to: { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }
+                });
             }
-            if (s5Cards.length) {
-                s5Tl.fromTo(s5Cards, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.8, stagger: 0.12, ease: 'power3.out' }, 0.3);
+
+            // 6. Hàng 4 thumbnail lý do 01, 02, 03, 04 (chỉ hiển thị ảnh + số trên cả Desktop & Mobile):
+            // Tách ScrollTrigger riêng theo chính #s5-bottom-cards để chỉ bung khi cuộn tới hàng thumbnail
+            if (s5CardsWrap && s5Cards.length) {
+                var claimedS5CardImgs = claimForGsap(s5CardsWrap.querySelectorAll('.s5-card__img'));
+                s5CardsWrap.setAttribute('data-cards-pending', '1');
+                if (claimedS5CardImgs.length) {
+                    gsap.set(claimedS5CardImgs, { scale: 1.08 });
+                }
+
+                bindScrollReveal(s5CardsWrap, s5Cards, {
+                    priority: priority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 86%' : 'top 82%'; },
+                    from: { opacity: 0, y: 40, scale: 0.96 },
+                    play: function (claimedS5Cards, done) {
+                        s5CardsWrap.removeAttribute('data-cards-pending');
+
+                        var s5CardsTl = gsap.timeline({
+                            onComplete: function () {
+                                done();
+                                releaseHoverTransitions(claimedS5CardImgs);
+                            }
+                        });
+
+                        if (claimedS5Cards.length) {
+                            s5CardsTl.to(
+                                claimedS5Cards,
+                                {
+                                    opacity: function (i, el) {
+                                        if (el.classList.contains('is-active')) return 1;
+                                        return window.innerWidth <= 768 ? 0.72 : 0.78;
+                                    },
+                                    y: 0,
+                                    scale: 1,
+                                    duration: 0.8,
+                                    stagger: 0.12,
+                                    ease: 'power3.out',
+                                    overwrite: 'auto'
+                                },
+                                0
+                            );
+                        }
+                        if (claimedS5CardImgs.length) {
+                            s5CardsTl.to(
+                                claimedS5CardImgs,
+                                { scale: 1, duration: 0.95, stagger: 0.12, ease: 'power2.out', overwrite: 'auto' },
+                                0
+                            );
+                        }
+                    }
+                });
             }
         }
     }
 
-    // ── GSAP Choreography Below Section 5 (S9, S11, S10 Master Plan & S14) ──
+    // ── GSAP Choreography Below Section 5 (S9, S11, S10 Master Plan, Lead & S14) ──
     function initMotionBelowMap() {
         var gsap = window.gsap;
         var belowPriority = -2;
@@ -545,25 +816,30 @@
         var s9 = document.getElementById('products');
         if (s9) {
             var s9Header = s9.querySelector('.s9-products__header');
-            var s9Cards = s9.querySelectorAll('.s9-card');
-            var claimedS9 = claimForGsap([s9Header].concat(Array.prototype.slice.call(s9Cards)));
+            var s9Cards = Array.prototype.slice.call(s9.querySelectorAll('.s9-card'));
 
-            var s9Tl = gsap.timeline({
-                scrollTrigger: { trigger: s9, start: 'top 78%', once: true, refreshPriority: belowPriority },
-                onComplete: function () { releaseHoverTransitions(claimedS9); }
-            });
-
+            // 1. Tiêu đề Section 9
             if (s9Header) {
-                s9Tl.fromTo(s9Header, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }, 0);
+                bindScrollReveal(s9Header, s9Header, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                    from: { opacity: 0, y: 26 },
+                    to: { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }
+                });
             }
-            if (s9Cards.length) {
-                s9Tl.fromTo(
-                    s9Cards,
-                    { opacity: 0, y: 38 },
-                    { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out' },
-                    0.16
-                );
-            }
+
+            // 2. Từng thẻ sản phẩm có trigger riêng:
+            // Desktop (3 cột ngang): cùng hàng nên tự động chạy cascade 0 -> 0.14s -> 0.28s khi tới lưới thẻ
+            // Mobile (xếp dọc 360px/thẻ): cuộn tới thẻ nào mới hiện thẻ đó
+            s9Cards.forEach(function (card, idx) {
+                bindScrollReveal(card, card, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 86%' : 'top 84%'; },
+                    from: { opacity: 0, y: 42 },
+                    delayFn: function () { return window.innerWidth > 768 ? idx * 0.14 : 0; },
+                    to: { opacity: 1, y: 0, duration: 0.85, ease: 'power3.out' }
+                });
+            });
         }
 
         // ── SECTION 11: ĐẶC QUYỀN TÔN VINH VỊ THẾ — RESORT LIVING ─────────────
@@ -573,49 +849,85 @@
             var s11TitleLines = s11.querySelectorAll('.s11-resort__title-line');
             var s11Caption = s11.querySelector('.s11-resort__caption-wrap');
             var s11Controls = s11.querySelector('.s11-resort__controls');
+            var s11Track = s11.querySelector('#s11-thumbs-track');
             var s11Thumbs = s11.querySelectorAll('.s11-resort__thumb');
             var s11ActiveBg = s11.querySelector('.s11-resort__bg-item.is-active');
 
             if (s11Header) s11Header.classList.remove('js-reveal', 'is-revealed');
             if (s11Controls) s11Controls.classList.remove('js-reveal', 'is-revealed');
 
-            var claimedS11 = claimForGsap(
-                Array.prototype.slice.call(s11TitleLines)
-                    .concat([s11Caption])
-                    .concat(Array.prototype.slice.call(s11Thumbs))
-            );
-
-            var s11Tl = gsap.timeline({
-                scrollTrigger: { trigger: s11, start: 'top 76%', once: true, refreshPriority: belowPriority },
-                onComplete: function () {
-                    releaseHoverTransitions(claimedS11);
-                    if (s11ActiveBg) gsap.set(s11ActiveBg, { clearProps: 'transform' });
-                }
-            });
-
+            // 1. Ảnh nền full-bleed zoom dịu khi bước vào Section 11 (không ẩn opacity nền)
             if (s11ActiveBg) {
-                s11Tl.fromTo(s11ActiveBg, { scale: 1.07 }, { scale: 1, duration: 1.25, ease: 'power2.out' }, 0);
+                bindScrollReveal(s11, s11ActiveBg, {
+                    priority: belowPriority,
+                    start: 'top 86%',
+                    from: { scale: 1.07 },
+                    to: { scale: 1, duration: 1.2, ease: 'power2.out' }
+                });
             }
-            if (s11TitleLines.length) {
-                s11Tl.fromTo(s11TitleLines, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.85, stagger: 0.12, ease: 'power3.out' }, 0.08);
+
+            // 2. Tiêu đề góc trên trái (top: 66px)
+            if (s11Header && s11TitleLines.length) {
+                bindScrollReveal(s11Header, s11TitleLines, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                    from: { opacity: 0, y: 28 },
+                    to: { opacity: 1, y: 0, duration: 0.82, stagger: 0.12, ease: 'power3.out' }
+                });
             }
+
+            // 3. Tên tiện ích góc dưới trái (top: 793px — chờ cuộn tới đáy section mới hiện)
             if (s11Caption) {
-                s11Tl.fromTo(s11Caption, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.78, ease: 'power3.out' }, 0.24);
+                bindScrollReveal(s11Caption, s11Caption, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 90%' : 'top 88%'; },
+                    from: { opacity: 0, y: 22 },
+                    to: { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }
+                });
             }
-            if (s11Thumbs.length) {
-                s11Tl.fromTo(
-                    s11Thumbs,
-                    { opacity: 0, y: 22, scale: 0.95 },
-                    {
-                        opacity: 1,
-                        y: 0,
-                        scale: 1,
-                        duration: 0.72,
-                        stagger: 0.08,
-                        ease: 'power3.out'
-                    },
-                    0.28
-                );
+
+            // 4. Thanh thumbnail góc dưới phải (top: 737px — chờ cuộn tới thanh thumbnail mới bung lần lượt)
+            if (s11Controls && s11Thumbs.length) {
+                s11Controls.setAttribute('data-thumbs-pending', '1');
+                bindScrollReveal(s11Controls, s11Thumbs, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 90%' : 'top 88%'; },
+                    from: { opacity: 0, y: 24, scale: 0.94 },
+                    play: function (claimedThumbs, done) {
+                        s11Controls.removeAttribute('data-thumbs-pending');
+                        var isRing = s11Track && s11Track.classList.contains('s11-resort__thumbs-track--ring');
+                        var visibleThumbs = claimedThumbs.filter(function (th) {
+                            return !isRing || !th.classList.contains('is-active');
+                        });
+                        var hiddenThumbs = claimedThumbs.filter(function (th) {
+                            return isRing && th.classList.contains('is-active');
+                        });
+                        if (hiddenThumbs.length) {
+                            releaseHoverTransitions(hiddenThumbs);
+                        }
+                        if (!visibleThumbs.length) {
+                            done();
+                            return;
+                        }
+                        var firstBatch = visibleThumbs.slice(0, 4);
+                        var restBatch = visibleThumbs.slice(4);
+                        if (restBatch.length) {
+                            releaseHoverTransitions(restBatch);
+                        }
+                        gsap.to(firstBatch, {
+                            opacity: function (i, el) {
+                                return (isRing || el.classList.contains('is-active')) ? 1 : 0.72;
+                            },
+                            y: 0,
+                            scale: 1,
+                            duration: 0.72,
+                            stagger: 0.09,
+                            ease: 'power3.out',
+                            overwrite: 'auto',
+                            onComplete: done
+                        });
+                    }
+                });
             }
         }
 
@@ -624,30 +936,43 @@
         if (s10) {
             var s10Stage = s10.querySelector('.s10-floorplan__stage');
             var s10Header = s10.querySelector('.s10-floorplan__header');
-            var s10AccItems = s10.querySelectorAll('.s10-acc__item');
+            var s10AccItems = Array.prototype.slice.call(s10.querySelectorAll('.s10-acc__item'));
 
             if (s10Stage) s10Stage.classList.remove('js-reveal', 'is-revealed');
             if (s10Header) s10Header.classList.remove('js-reveal', 'is-revealed');
 
-            var claimedS10 = claimForGsap([s10Stage, s10Header].concat(Array.prototype.slice.call(s10AccItems)));
-
-            var s10Tl = gsap.timeline({
-                scrollTrigger: { trigger: s10, start: 'top 78%', once: true, refreshPriority: belowPriority },
-                onComplete: function () { releaseHoverTransitions(claimedS10); }
-            });
-
+            // 1. Khung ảnh Mặt bằng (trái trên desktop / trên cùng trên mobile)
             if (s10Stage) {
-                s10Tl.fromTo(s10Stage, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: 0.95, ease: 'power3.out' }, 0);
+                bindScrollReveal(s10Stage, s10Stage, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 991 ? 'top 88%' : 'top 84%'; },
+                    from: { opacity: 0, scale: 0.96, y: 20 },
+                    to: { opacity: 1, scale: 1, y: 0, duration: 0.88, ease: 'power3.out' }
+                });
             }
+
+            // 2. Tiêu đề "MẶT BẰNG TỔNG THỂ & MẶT BẰNG TẦNG" (chờ cuộn tới cột phải / bên dưới ảnh trên mobile)
             if (s10Header) {
-                s10Tl.fromTo(s10Header, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' }, 0.12);
+                bindScrollReveal(s10Header, s10Header, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 991 ? 'top 88%' : 'top 84%'; },
+                    from: { opacity: 0, y: 26 },
+                    to: { opacity: 1, y: 0, duration: 0.78, ease: 'power3.out' }
+                });
             }
-            if (s10AccItems.length) {
-                s10Tl.fromTo(s10AccItems, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.72, stagger: 0.1, ease: 'power3.out' }, 0.24);
-            }
+
+            // 3. Từng mục Accordion (TỔNG THỂ / THÁP A / THÁP B) tách trigger riêng theo vị trí thực
+            s10AccItems.forEach(function (item) {
+                bindScrollReveal(item, item, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 991 ? 'top 90%' : 'top 88%'; },
+                    from: { opacity: 0, y: 20 },
+                    to: { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out' }
+                });
+            });
         }
 
-        // ── SECTION LEAD: ĐĂNG KÝ TƯ VẤN ĐẶC QUYỀN (OPTION 2) ────────────────
+        // ── SECTION LEAD: ĐĂNG KÝ TƯ VẤN ĐẶC QUYỀN (Tách Poster & Form) ───────
         var leadSec = document.getElementById('section-lead-form');
         if (leadSec) {
             var leadCard = leadSec.querySelector('.ldp-lead__card');
@@ -655,40 +980,111 @@
             var leadPanel = leadSec.querySelector('.ldp-lead__panel');
 
             if (leadCard) leadCard.classList.remove('js-reveal', 'is-revealed');
-            var claimedLead = claimForGsap([leadPoster, leadPanel]);
 
-            var leadTl = gsap.timeline({
-                scrollTrigger: { trigger: leadSec, start: 'top 84%', once: true, refreshPriority: belowPriority },
-                onComplete: function () { releaseHoverTransitions(claimedLead); }
-            });
-
+            var leadDesktop = window.innerWidth > 768;
             if (leadPoster) {
-                leadTl.fromTo(leadPoster, { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.82, ease: 'power3.out' }, 0);
+                bindScrollReveal(leadPoster, leadPoster, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                    from: { opacity: 0, x: leadDesktop ? -24 : 0, y: leadDesktop ? 0 : 28 },
+                    to: { opacity: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.out' }
+                });
             }
             if (leadPanel) {
-                leadTl.fromTo(leadPanel, { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.82, ease: 'power3.out' }, 0.1);
+                bindScrollReveal(leadPanel, leadPanel, {
+                    priority: belowPriority,
+                    start: function () { return window.innerWidth <= 768 ? 'top 88%' : 'top 85%'; },
+                    from: { opacity: 0, x: leadDesktop ? 24 : 0, y: leadDesktop ? 0 : 28 },
+                    delayFn: function () { return window.innerWidth > 768 ? 0.1 : 0; },
+                    to: { opacity: 1, x: 0, y: 0, duration: 0.8, ease: 'power3.out' }
+                });
             }
 
             createWaveParallax(leadSec.querySelector('.ldp-lead__wave--left'), leadSec.querySelector('.ldp-lead__wave--right'), leadSec, belowPriority);
         }
 
-        // ── SECTION 14: FOOTER & LIÊN HỆ (Always visible — never trap at opacity 0 on #section-footer hash jump) ──
+        // ── SECTION 14: FOOTER & LIÊN HỆ (Tách từng khối thực + failsafe cuối trang) ──
         var s14 = document.getElementById('section-footer');
         if (s14) {
             var s14Left = s14.querySelector('.s14-footer__left');
             var s14Right = s14.querySelector('.s14-footer__right');
+            var s14Logo = s14.querySelector('.s14-footer__logo-wrap');
+            var s14Offices = Array.prototype.slice.call(s14.querySelectorAll('.s14-office'));
+            var s14Eyebrow = s14.querySelector('.s14-footer__eyebrow');
+            var s14FormTitle = s14.querySelector('.s14-footer__form-title');
+            var s14Form = s14.querySelector('.s14-footer__form');
+            var s14SocialsWrap = s14.querySelector('.s14-footer__socials');
+            var s14Socials = s14.querySelectorAll('.s14-footer__social-btn');
             var s14Divider = s14.querySelector('.s14-footer__divider');
             var s14Disclaimer = s14.querySelector('.s14-footer__disclaimer');
-            var s14Socials = s14.querySelectorAll('.s14-footer__social-btn');
 
-            [s14Left, s14Right, s14Divider, s14Disclaimer]
-                .concat(Array.prototype.slice.call(s14Socials))
-                .forEach(function (el) {
-                    if (!el) return;
-                    el.classList.remove('js-reveal', 'is-gsap-entering');
-                    el.classList.add('is-revealed');
-                    gsap.set(el, { clearProps: 'transform,opacity,clipPath' });
+            if (s14Left) s14Left.classList.remove('js-reveal', 'is-revealed');
+            if (s14Right) s14Right.classList.remove('js-reveal', 'is-revealed');
+
+            if (s14Logo) {
+                bindScrollReveal(s14Logo, s14Logo, {
+                    priority: belowPriority,
+                    start: 'top 92%',
+                    from: { opacity: 0, y: 20 },
+                    to: { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }
                 });
+            }
+
+            s14Offices.forEach(function (office) {
+                bindScrollReveal(office, office, {
+                    priority: belowPriority,
+                    start: 'top 92%',
+                    from: { opacity: 0, y: 20 },
+                    to: { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }
+                });
+            });
+
+            if (s14Eyebrow || s14FormTitle) {
+                bindScrollReveal(s14Eyebrow || s14FormTitle, [s14Eyebrow, s14FormTitle], {
+                    priority: belowPriority,
+                    start: 'top 92%',
+                    from: { opacity: 0, y: 20 },
+                    to: { opacity: 1, y: 0, duration: 0.72, stagger: 0.08, ease: 'power3.out' }
+                });
+            }
+
+            if (s14Form) {
+                bindScrollReveal(s14Form, s14Form, {
+                    priority: belowPriority,
+                    start: 'top 92%',
+                    from: { opacity: 0, y: 22 },
+                    to: { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }
+                });
+            }
+
+            if (s14SocialsWrap && s14Socials.length) {
+                bindScrollReveal(s14SocialsWrap, s14Socials, {
+                    priority: belowPriority,
+                    start: 'top 94%',
+                    from: { opacity: 0, y: 16, scale: 0.92 },
+                    to: { opacity: 1, y: 0, scale: 1, duration: 0.62, stagger: 0.07, ease: 'power3.out' }
+                });
+            }
+
+            if (s14Divider || s14Disclaimer) {
+                bindScrollReveal(s14Divider || s14Disclaimer, [s14Divider, s14Disclaimer], {
+                    priority: belowPriority,
+                    start: 'top 96%',
+                    prepare: function () {
+                        if (s14Divider) gsap.set(s14Divider, { scaleX: 0, opacity: 0, transformOrigin: 'left center' });
+                        if (s14Disclaimer) gsap.set(s14Disclaimer, { opacity: 0, y: 14 });
+                    },
+                    play: function (claimedList, done) {
+                        var ftl = gsap.timeline({ onComplete: done });
+                        if (s14Divider) {
+                            ftl.to(s14Divider, { scaleX: 1, opacity: 0.85, duration: 0.72, ease: 'power2.out', overwrite: 'auto' }, 0);
+                        }
+                        if (s14Disclaimer) {
+                            ftl.to(s14Disclaimer, { opacity: 1, y: 0, duration: 0.68, ease: 'power3.out', overwrite: 'auto' }, 0.08);
+                        }
+                    }
+                });
+            }
         }
     }
 
@@ -712,7 +1108,12 @@
                 }
                 if (target) {
                     e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    var navbar = document.querySelector('.s1-navbar');
+                    var navOffset = targetId === 'overview'
+                        ? 0
+                        : (navbar ? Math.ceil(navbar.getBoundingClientRect().height) : (window.innerWidth <= 768 ? 56 : 64));
+                    var targetTop = Math.max(0, (window.pageYOffset || document.documentElement.scrollTop || 0) + target.getBoundingClientRect().top - navOffset);
+                    window.scrollTo({ top: targetTop, behavior: 'smooth' });
 
                     var navMenu = document.getElementById('s1-nav-menu');
                     var navToggle = document.getElementById('s1-nav-toggle');
@@ -737,7 +1138,7 @@
         });
     }
 
-    // ── Section 5: 4 Reasons Interactive Featured Showcase + 3 Cards ──────────
+    // ── Section 5: 4 Reasons Interactive Featured Showcase + Fixed 01..04 Selector ──
     function initReasonsSlider() {
         var root = document.getElementById('s5-reasons-slider');
         var stage = document.getElementById('s5-featured-stage');
@@ -746,6 +1147,7 @@
         var featImg = document.getElementById('s5-featured-img');
         var numEl = document.getElementById('s5-slider-num');
         var descEl = document.getElementById('s5-slider-desc');
+        var counterEl = document.getElementById('s5-slider-counter');
         var prevBtn = document.getElementById('s5-slider-prev');
         var nextBtn = document.getElementById('s5-slider-next');
         var cardsWrap = document.getElementById('s5-bottom-cards');
@@ -761,26 +1163,12 @@
         if (!total) return;
 
         var current = 0;
-
-        function applyPicture(picEl, item) {
-            if (!picEl || !item) return;
-            var sMob = picEl.querySelector('source[media]');
-            var sDesk = picEl.querySelector('source:not([media])');
-            var img = picEl.querySelector('img');
-            var img1x = item.img_1x || '';
-            var img2x = item.img_2x || img1x;
-            var imgMob = item.img_mobile || img1x;
-            if (sMob) sMob.setAttribute('srcset', imgMob);
-            if (sDesk) sDesk.setAttribute('srcset', img1x + ' 1x, ' + img2x + ' 2x');
-            if (img) {
-                img.src = img1x;
-                img.alt = item.alt || item.desc || '';
-            }
-        }
+        var totalLabel = (total < 10 ? '0' : '') + String(total);
 
         function renderState(index) {
             current = (index + total) % total;
             var active = reasons[current];
+            var activeNum = (active && active.num) ? active.num : ((current + 1 < 10 ? '0' : '') + String(current + 1));
 
             if (featImg && active) {
                 featImg.style.opacity = '0.35';
@@ -794,24 +1182,34 @@
             }
 
             if (numEl && descEl && active) {
-                numEl.textContent = active.num || ('0' + (current + 1));
+                numEl.textContent = activeNum;
                 descEl.textContent = active.desc || '';
                 animateCaptionSwap([numEl, descEl]);
             }
 
+            if (counterEl) {
+                counterEl.textContent = activeNum + ' / ' + totalLabel;
+            }
+
             if (cardsWrap) {
                 var cardEls = cardsWrap.querySelectorAll('.s5-card');
-                cardEls.forEach(function (cardEl, slotIdx) {
-                    var rIdx = (current + 1 + slotIdx) % total;
-                    var item = reasons[rIdx];
-                    if (!item) return;
-                    cardEl.setAttribute('data-reason-index', String(rIdx));
-                    cardEl.setAttribute('aria-label', 'Xem lý do ' + (item.num || ('0' + (rIdx + 1))));
-                    applyPicture(cardEl.querySelector('picture'), item);
-                    var cNum = cardEl.querySelector('.s5-card__num');
-                    var cDesc = cardEl.querySelector('.s5-card__desc');
-                    if (cNum) cNum.textContent = item.num || ('0' + (rIdx + 1));
-                    if (cDesc) cDesc.textContent = item.desc || '';
+                var isCardsPending = cardsWrap.getAttribute('data-cards-pending') === '1';
+                cardEls.forEach(function (cardEl) {
+                    var idx = parseInt(cardEl.getAttribute('data-reason-index') || '-1', 10);
+                    var isCurrent = idx === current;
+                    cardEl.classList.toggle('is-active', isCurrent);
+                    cardEl.setAttribute('aria-current', isCurrent ? 'true' : 'false');
+                    if (window.gsap && !isCardsPending) {
+                        window.gsap.killTweensOf(cardEl);
+                        cardEl.classList.remove('is-gsap-entering');
+                        window.gsap.set(cardEl, { clearProps: 'opacity,transform' });
+                        var cardImg = cardEl.querySelector('.s5-card__img');
+                        if (cardImg) {
+                            window.gsap.killTweensOf(cardImg);
+                            cardImg.classList.remove('is-gsap-entering');
+                            window.gsap.set(cardImg, { clearProps: 'transform' });
+                        }
+                    }
                 });
             }
         }
@@ -829,7 +1227,7 @@
                 var card = e.target.closest('.s5-card');
                 if (!card) return;
                 var idx = parseInt(card.getAttribute('data-reason-index') || '', 10);
-                if (!isNaN(idx)) renderState(idx);
+                if (!isNaN(idx) && idx !== current) renderState(idx);
             });
             cardsWrap.addEventListener('keydown', function (e) {
                 if (e.key !== 'Enter' && e.key !== ' ') return;
@@ -837,7 +1235,7 @@
                 if (!card) return;
                 e.preventDefault();
                 var idx = parseInt(card.getAttribute('data-reason-index') || '', 10);
-                if (!isNaN(idx)) renderState(idx);
+                if (!isNaN(idx) && idx !== current) renderState(idx);
             });
         }
 
@@ -925,15 +1323,40 @@
             track.style.transform = 'translate3d(0, 0, 0)';
         }
 
+        function warmNeighborSlides(idx) {
+            [idx, (idx + 1) % total, (idx - 1 + total) % total].forEach(function (i) {
+                var bg = bgItems[i];
+                if (!bg) return;
+                var img = bg.querySelector('img');
+                if (img && img.getAttribute('loading') === 'lazy') {
+                    img.setAttribute('loading', 'eager');
+                }
+            });
+        }
+
         function goToSlide(index) {
             current = (index + total) % total;
+            warmNeighborSlides(current);
 
             bgItems.forEach(function (bg, i) {
+                if (window.gsap && bg.classList.contains('is-gsap-entering')) {
+                    window.gsap.killTweensOf(bg);
+                    bg.classList.remove('is-gsap-entering');
+                    window.gsap.set(bg, { clearProps: 'transform,opacity' });
+                }
                 bg.classList.toggle('is-active', i === current);
             });
 
+            var controlsWrap = section ? section.querySelector('.s11-resort__controls') : null;
+            var thumbsPending = controlsWrap && controlsWrap.getAttribute('data-thumbs-pending') === '1';
+
             thumbs.forEach(function (th, i) {
                 th.classList.toggle('is-active', i === current);
+                if (window.gsap && !thumbsPending) {
+                    window.gsap.killTweensOf(th);
+                    th.classList.remove('is-gsap-entering');
+                    window.gsap.set(th, { clearProps: 'opacity,transform' });
+                }
             });
 
             if (captionEl && thumbs[current]) {
@@ -997,45 +1420,294 @@
         });
     }
 
-    // ── Section 10: Master Plan & Floor Plans Accordion + Lightbox ─────────────
+    // ── Section 10: Master Plan & Floor Plans Accordion + Smooth Double-Buffer Crossfade ──
     function initMasterPlanAccordion() {
         var section = document.getElementById('master-plan');
         var accordion = document.getElementById('s10-accordion');
         var stage = document.getElementById('s10-plan-stage');
+        var basePicture = document.getElementById('s10-plan-picture');
         var imgEl = document.getElementById('s10-plan-img');
         var srcDesktop = document.getElementById('s10-plan-source-desktop');
         var srcMobile = document.getElementById('s10-plan-source-mobile');
-        if (!section || !accordion || !imgEl) return;
+        if (!section || !accordion || !stage || !basePicture || !imgEl) return;
 
         var items = Array.prototype.slice.call(accordion.querySelectorAll('.s10-acc__item'));
-        var swapTimer = null;
 
-        function setStageImage(img1x, img2x, imgMobile, altText) {
-            if (!img1x) return;
-            var desktopSrcset = img2x ? img1x + ' 925w, ' + img2x + ' 1850w' : img1x;
-            var mobileSrcset = imgMobile || img1x;
-            var currentSrc = imgEl.getAttribute('src') || '';
-            var currentAlt = imgEl.getAttribute('alt') || '';
-            if (currentSrc === img1x && currentAlt === altText) return;
+        // Tạo lớp thứ 2 cho kỹ thuật double-buffer crossfade (không bị giật padding / chớp trắng)
+        var bufferLayer = document.createElement('div');
+        bufferLayer.className = 's10-floorplan__buffer';
+        bufferLayer.setAttribute('aria-hidden', 'true');
+        var bufferImg = document.createElement('img');
+        bufferImg.className = 's10-floorplan__img';
+        bufferImg.alt = '';
+        bufferImg.decoding = 'async';
+        bufferLayer.appendChild(bufferImg);
+        stage.insertBefore(bufferLayer, basePicture.nextSibling);
+        stage.classList.add('has-crossfade');
 
-            imgEl.classList.add('is-switching');
-            clearTimeout(swapTimer);
-            swapTimer = setTimeout(function () {
-                if (srcMobile) srcMobile.setAttribute('srcset', mobileSrcset);
-                if (srcDesktop) srcDesktop.setAttribute('srcset', desktopSrcset);
-                imgEl.setAttribute('src', img1x);
-                imgEl.setAttribute('alt', altText || '');
-                imgEl.setAttribute('data-full-src', img2x || img1x);
-                imgEl.classList.remove('is-switching');
-            }, 130);
+        var layers = [
+            { wrap: basePicture, img: imgEl, isPicture: true },
+            { wrap: bufferLayer, img: bufferImg, isPicture: false }
+        ];
+        var frontIdx = 0;
+        var activeToken = 0;
+        var currentUrl = '';
+        var currentAlt = imgEl.getAttribute('alt') || '';
+        var currentFullSrc = section.getAttribute('data-master-img-2x') || section.getAttribute('data-master-img') || imgEl.src;
+        var currentIsFloor = false;
+        var loadingTimer = null;
+        var cleanupTimer = null;
+
+        layers[0].wrap.style.zIndex = '2';
+        layers[0].wrap.style.opacity = '1';
+        layers[0].wrap.style.transform = 'none';
+        layers[1].wrap.style.zIndex = '1';
+        layers[1].wrap.style.opacity = '0';
+
+        // Bộ nhớ đệm ảnh đã tải & giải mã sẵn (decode) để chuyển tầng 0ms
+        var preloadMap = {};
+        var decodedImages = [];
+        var preloadQueue = [];
+        var activePreloads = 0;
+        var MAX_CONCURRENT_PRELOADS = 3;
+
+        function pickBestUrl(img1x, img2x, imgMobile) {
+            if (!img1x) return '';
+            if (window.innerWidth <= 768 && imgMobile) {
+                return imgMobile;
+            }
+            if ((window.devicePixelRatio || 1) > 1.25 && img2x) {
+                return img2x;
+            }
+            return img1x;
         }
 
-        // Initialize lightbox full-res attribute
-        imgEl.setAttribute('data-full-src', section.getAttribute('data-master-img-2x') || section.getAttribute('data-master-img') || imgEl.src);
+        function loadAndDecode(url) {
+            if (!url) return Promise.resolve();
+            if (preloadMap[url]) return preloadMap[url];
+
+            var promise = new Promise(function (resolve) {
+                var pre = new Image();
+                pre.decoding = 'async';
+                var settled = false;
+                function finish() {
+                    if (settled) return;
+                    settled = true;
+                    decodedImages.push(pre);
+                    resolve();
+                }
+                pre.onload = function () {
+                    if (typeof pre.decode === 'function') {
+                        pre.decode().then(finish, finish);
+                    } else {
+                        finish();
+                    }
+                };
+                pre.onerror = finish;
+                pre.src = url;
+                if (pre.complete && pre.naturalWidth > 0) {
+                    if (typeof pre.decode === 'function') {
+                        pre.decode().then(finish, finish);
+                    } else {
+                        finish();
+                    }
+                }
+            });
+
+            preloadMap[url] = promise;
+            return promise;
+        }
+
+        function pumpPreloadQueue() {
+            while (activePreloads < MAX_CONCURRENT_PRELOADS && preloadQueue.length > 0) {
+                var nextUrl = preloadQueue.shift();
+                if (!nextUrl || preloadMap[nextUrl]) continue;
+                activePreloads++;
+                loadAndDecode(nextUrl).then(function () {
+                    activePreloads--;
+                    pumpPreloadQueue();
+                });
+            }
+        }
+
+        function enqueueUrls(urls, highPriority) {
+            urls.forEach(function (u) {
+                if (!u || preloadMap[u] || preloadQueue.indexOf(u) !== -1) return;
+                if (highPriority) {
+                    preloadQueue.unshift(u);
+                } else {
+                    preloadQueue.push(u);
+                }
+            });
+            pumpPreloadQueue();
+        }
+
+        function getTowerUrls(accItem) {
+            if (!accItem) return [];
+            var btns = Array.prototype.slice.call(accItem.querySelectorAll('.s10-floor-btn'));
+            var activeIdx = btns.findIndex(function (b) { return b.classList.contains('is-active'); });
+            if (activeIdx < 0) activeIdx = 0;
+
+            // Sắp xếp từ tầng đang chọn tỏa ra 2 phía để các tầng gần kề sẵn sàng trước tiên
+            var ordered = [];
+            for (var d = 0; d < btns.length; d++) {
+                if (d === 0) {
+                    ordered.push(btns[activeIdx]);
+                } else {
+                    if (activeIdx + d < btns.length) ordered.push(btns[activeIdx + d]);
+                    if (activeIdx - d >= 0) ordered.push(btns[activeIdx - d]);
+                }
+            }
+
+            var seen = {};
+            var urls = [];
+            ordered.forEach(function (b) {
+                var u = pickBestUrl(
+                    b.getAttribute('data-floor-img') || '',
+                    b.getAttribute('data-floor-img-2x') || '',
+                    b.getAttribute('data-floor-img-mobile') || ''
+                );
+                if (u && !seen[u]) {
+                    seen[u] = true;
+                    urls.push(u);
+                }
+            });
+            return urls;
+        }
+
+        // Khởi tạo giá trị ảnh hiện tại (Mặt bằng tổng thể)
+        currentUrl = pickBestUrl(
+            section.getAttribute('data-master-img') || '',
+            section.getAttribute('data-master-img-2x') || '',
+            section.getAttribute('data-master-img-mobile') || ''
+        );
+        imgEl.setAttribute('data-full-src', currentFullSrc);
+
+        function setStageImage(img1x, img2x, imgMobile, altText, isFloorMode) {
+            if (!img1x) return;
+            var targetUrl = pickBestUrl(img1x, img2x, imgMobile);
+            var targetAlt = altText || '';
+            var floorMode = !!isFloorMode;
+            if (targetUrl === currentUrl && floorMode === currentIsFloor) {
+                currentAlt = targetAlt;
+                layers[frontIdx].img.setAttribute('alt', targetAlt);
+                return;
+            }
+
+            var token = ++activeToken;
+            clearTimeout(loadingTimer);
+            loadingTimer = setTimeout(function () {
+                if (token === activeToken) {
+                    stage.classList.add('is-loading');
+                }
+            }, 180);
+
+            loadAndDecode(targetUrl).then(function () {
+                if (token !== activeToken) return;
+                clearTimeout(loadingTimer);
+                stage.classList.remove('is-loading');
+
+                var backIdx = 1 - frontIdx;
+                var front = layers[frontIdx];
+                var incoming = layers[backIdx];
+
+                // Đặt lớp mới vào chế độ chuẩn bị (không transition)
+                incoming.wrap.style.transition = 'none';
+                incoming.wrap.style.opacity = '0';
+                incoming.wrap.style.transform = prefersReducedMotion ? 'none' : 'scale(1.012)';
+                incoming.wrap.style.zIndex = '3';
+                incoming.wrap.classList.toggle('is-floor-mode', floorMode);
+
+                if (incoming.isPicture) {
+                    var desktopSrcset = img2x ? img1x + ' 925w, ' + img2x + ' 1850w' : img1x;
+                    var mobileSrcset = imgMobile || img1x;
+                    if (srcMobile) srcMobile.setAttribute('srcset', mobileSrcset);
+                    if (srcDesktop) srcDesktop.setAttribute('srcset', desktopSrcset);
+                    incoming.img.setAttribute('src', img1x);
+                } else {
+                    incoming.img.setAttribute('src', targetUrl);
+                }
+                incoming.img.setAttribute('alt', targetAlt);
+                incoming.wrap.setAttribute('aria-hidden', 'false');
+
+                front.wrap.style.zIndex = '2';
+                front.wrap.setAttribute('aria-hidden', 'true');
+
+                currentUrl = targetUrl;
+                currentAlt = targetAlt;
+                currentFullSrc = img2x || img1x;
+                currentIsFloor = floorMode;
+                stage.classList.toggle('is-floor-mode', floorMode);
+                imgEl.setAttribute('data-full-src', currentFullSrc);
+
+                // Force reflow rồi crossfade mượt ở 60fps trên GPU
+                void incoming.wrap.offsetWidth;
+                incoming.wrap.style.transition = '';
+                incoming.wrap.style.opacity = '1';
+                incoming.wrap.style.transform = 'scale(1)';
+
+                frontIdx = backIdx;
+
+                clearTimeout(cleanupTimer);
+                cleanupTimer = setTimeout(function () {
+                    if (token !== activeToken) return;
+                    front.wrap.style.transition = 'none';
+                    front.wrap.style.opacity = '0';
+                    front.wrap.style.zIndex = '1';
+                    incoming.wrap.style.zIndex = '2';
+                }, prefersReducedMotion ? 20 : 280);
+            });
+        }
+
+        // Preload thông minh khi người dùng cuộn gần tới Section 10
+        var s10PreloadedDefaults = false;
+        function preloadDefaultFloors() {
+            if (s10PreloadedDefaults) return;
+            s10PreloadedDefaults = true;
+            var defaults = [];
+            items.forEach(function (item) {
+                var key = item.getAttribute('data-acc-key');
+                if (key === 'master') return;
+                var defBtn = item.querySelector('.s10-floor-btn.is-active') || item.querySelector('.s10-floor-btn');
+                if (defBtn) {
+                    defaults.push(pickBestUrl(
+                        defBtn.getAttribute('data-floor-img') || '',
+                        defBtn.getAttribute('data-floor-img-2x') || '',
+                        defBtn.getAttribute('data-floor-img-mobile') || ''
+                    ));
+                }
+            });
+            enqueueUrls(defaults, true);
+        }
+
+        if (typeof window.IntersectionObserver !== 'undefined') {
+            var s10Observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        preloadDefaultFloors();
+                        s10Observer.disconnect();
+                    }
+                });
+            }, { rootMargin: '420px 0px' });
+            s10Observer.observe(section);
+        } else {
+            preloadDefaultFloors();
+        }
 
         items.forEach(function (item) {
             var trigger = item.querySelector('.s10-acc__trigger');
             if (!trigger) return;
+
+            var key = item.getAttribute('data-acc-key');
+
+            // Hover / chạm vào tab Tháp A hoặc Tháp B -> tải ngầm sẵn toàn bộ tầng của tháp đó
+            function warmTower() {
+                if (key && key !== 'master') {
+                    enqueueUrls(getTowerUrls(item), false);
+                }
+            }
+            trigger.addEventListener('pointerenter', warmTower, { passive: true });
+            trigger.addEventListener('focus', warmTower, { passive: true });
 
             trigger.addEventListener('click', function () {
                 var wasOpen = item.classList.contains('is-open');
@@ -1048,13 +1720,13 @@
                     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
                 });
 
-                var key = item.getAttribute('data-acc-key');
                 if (key === 'master') {
                     setStageImage(
                         section.getAttribute('data-master-img') || '',
                         section.getAttribute('data-master-img-2x') || '',
                         section.getAttribute('data-master-img-mobile') || '',
-                        section.getAttribute('data-master-alt') || ''
+                        section.getAttribute('data-master-alt') || '',
+                        false
                     );
                 } else {
                     var activeFloor = item.querySelector('.s10-floor-btn.is-active') || item.querySelector('.s10-floor-btn');
@@ -1064,14 +1736,37 @@
                             activeFloor.getAttribute('data-floor-img') || '',
                             activeFloor.getAttribute('data-floor-img-2x') || '',
                             activeFloor.getAttribute('data-floor-img-mobile') || '',
-                            activeFloor.getAttribute('data-floor-alt') || ''
+                            activeFloor.getAttribute('data-floor-alt') || '',
+                            true
                         );
                     }
+                    // Tải ngầm toàn bộ các tầng còn lại của tháp đang mở để click tầng nào cũng tức thì
+                    enqueueUrls(getTowerUrls(item), false);
+                }
+
+                // Làm mới vị trí ScrollTrigger bên dưới khi chiều cao accordion thay đổi (đặc biệt trên mobile/tablet)
+                if (typeof window.ScrollTrigger !== 'undefined') {
+                    window.setTimeout(function () {
+                        window.ScrollTrigger.refresh();
+                    }, 460);
                 }
             });
 
             var floorBtns = Array.prototype.slice.call(item.querySelectorAll('.s10-floor-btn'));
             floorBtns.forEach(function (floorBtn) {
+                // Vừa rê chuột / chạm nút tầng là tải & decode trước ngay
+                function warmSingleFloor() {
+                    var u = pickBestUrl(
+                        floorBtn.getAttribute('data-floor-img') || '',
+                        floorBtn.getAttribute('data-floor-img-2x') || '',
+                        floorBtn.getAttribute('data-floor-img-mobile') || ''
+                    );
+                    if (u) loadAndDecode(u);
+                }
+                floorBtn.addEventListener('pointerenter', warmSingleFloor, { passive: true });
+                floorBtn.addEventListener('touchstart', warmSingleFloor, { passive: true });
+                floorBtn.addEventListener('focus', warmSingleFloor, { passive: true });
+
                 floorBtn.addEventListener('click', function () {
                     floorBtns.forEach(function (b) {
                         b.classList.toggle('is-active', b === floorBtn);
@@ -1080,7 +1775,8 @@
                         floorBtn.getAttribute('data-floor-img') || '',
                         floorBtn.getAttribute('data-floor-img-2x') || '',
                         floorBtn.getAttribute('data-floor-img-mobile') || '',
-                        floorBtn.getAttribute('data-floor-alt') || ''
+                        floorBtn.getAttribute('data-floor-alt') || '',
+                        true
                     );
                 });
             });
@@ -1096,10 +1792,11 @@
 
         function openPlanLightbox() {
             if (!lightbox || !lbImg) return;
-            var fullSrc = imgEl.getAttribute('data-full-src') || imgEl.currentSrc || imgEl.src;
+            var fullSrc = currentFullSrc || imgEl.getAttribute('data-full-src') || imgEl.currentSrc || imgEl.src;
+            lbImg.classList.toggle('is-floor-mode', !!currentIsFloor);
             lbImg.setAttribute('src', fullSrc);
-            lbImg.setAttribute('alt', imgEl.getAttribute('alt') || '');
-            if (lbCaption) lbCaption.textContent = imgEl.getAttribute('alt') || '';
+            lbImg.setAttribute('alt', currentAlt || '');
+            if (lbCaption) lbCaption.textContent = currentAlt || '';
             lightbox.classList.add('is-open');
             lightbox.setAttribute('aria-hidden', 'false');
         }
@@ -1323,6 +2020,7 @@
         if (typeof window.ScrollTrigger !== 'undefined') {
             window.ScrollTrigger.refresh();
         }
+        flushBottomScrollReveals();
     }
 
     function safeRun(fn) {
@@ -1358,6 +2056,7 @@
             });
         } else {
             safeRun(initScrollRevealFallback);
+            safeRun(initSection2LightFallback);
         }
 
         safeRun(initReasonsSlider);

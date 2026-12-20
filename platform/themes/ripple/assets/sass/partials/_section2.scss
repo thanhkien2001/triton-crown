@@ -245,7 +245,7 @@
 // ── Right Overview Column (Giảm 1 nửa phần vừa tăng, khớp màu gradient PDF) ───
 .s2-overview {
     position: absolute;
-    top: calc(310 * var(--u));
+    top: calc(395 * var(--u));
     left: calc(906 * var(--u));
     width: calc(445 * var(--u));
     z-index: 4;
@@ -294,10 +294,10 @@
     }
 
     &__blocks {
-        margin-top: calc(18.5 * var(--u));
+        margin-top: 0;
         display: flex;
         flex-direction: column;
-        gap: calc(22 * var(--u));
+        gap: calc(28 * var(--u));
     }
 
     &__block {
@@ -342,13 +342,13 @@
 }
 
 // ── Building Cutout & Floating Tower Pins (THÁP B, THÁP A) ─────────────────────
-// PDF Building rect: (-272.43, rel_y = 230.36, x1 = 1303.58, rel_y1 = 900.00) -> 1576.01 × 669.64
+// PDF Building rect: (-272.43, rel_y = 230.00, 1576 × 670 — khớp 1:1 ảnh sec2-building.webp)
 .s2-building {
     position: absolute;
     left: calc(-272.43 * var(--u));
-    top: calc(230.36 * var(--u));
-    width: calc(1576.01 * var(--u));
-    height: calc(669.64 * var(--u));
+    top: calc(230 * var(--u));
+    width: calc(1576 * var(--u));
+    height: calc(670 * var(--u));
     z-index: 2;
     pointer-events: none;
     overflow: visible;
@@ -361,6 +361,7 @@
     }
 
     &__reveal {
+        position: relative;
         will-change: transform, opacity;
     }
 
@@ -369,7 +370,53 @@
         width: 100%;
         height: 100%;
         object-fit: contain;
-        object-position: left bottom;
+        object-position: center bottom;
+    }
+}
+
+// Thứ tự xuất hiện: THÁP A + mũi tên -> THÁP B + mũi tên (chỉ giữ hiệu ứng 2 nhãn & mũi tên, bỏ line sáng tòa nhà)
+.s2-building.has-light-fx:not(.is-lit) .s2-pin {
+    opacity: 0;
+}
+
+.s2-building.is-lit {
+    .s2-pin--a {
+        animation: s2PinReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+
+        .s2-pin__chevron {
+            animation: s2ArrowBob 2.6s ease-in-out 1.2s infinite;
+        }
+    }
+
+    .s2-pin--b {
+        animation: s2PinReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+
+        .s2-pin__chevron {
+            animation: s2ArrowBob 2.6s ease-in-out 1.8s infinite;
+        }
+    }
+}
+
+@keyframes s2PinReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes s2ArrowBob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(4px);
     }
 }
 
@@ -591,7 +638,7 @@
         }
 
         &__blocks {
-            margin-top: 14px;
+            margin-top: 0;
             gap: 16px;
         }
 
@@ -614,7 +661,7 @@
         height: auto;
         aspect-ratio: 1576 / 670;
         transform: translateX(-50%);
-        margin-top: 18px;
+        margin-top: 28px;
         order: 4;
 
         &__img {
@@ -626,12 +673,17 @@
         width: 88px;
         margin-left: -44px;
 
+        // Neo bằng bottom theo đúng tỉ lệ mái của ảnh 1576×670 -> luôn chuẩn trên mọi màn hình mobile
         &--b {
-            top: -22px;
+            left: 34.1248%;
+            top: auto;
+            bottom: calc(89.5% + 4px);
         }
 
         &--a {
-            top: 4%;
+            left: 64.0453%;
+            top: auto;
+            bottom: calc(81.2% + 4px);
         }
 
         &__label {
@@ -639,13 +691,13 @@
         }
 
         &__chevron {
-            width: 18px;
-            height: 16px;
-            margin-top: 3px;
+            width: 20px;
+            height: 17px;
+            margin-top: 2px;
 
             &::after {
-                width: 16px;
-                height: 10px;
+                width: 18px;
+                height: 11px;
             }
         }
     }
@@ -662,5 +714,20 @@
         white-space: normal;
         text-align: center;
         order: 5;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .s2-building.has-light-fx:not(.is-lit) .s2-pin {
+        opacity: 1;
+    }
+
+    .s2-building.is-lit {
+        .s2-pin--a,
+        .s2-pin--b,
+        .s2-pin--a .s2-pin__chevron,
+        .s2-pin--b .s2-pin__chevron {
+            animation: none !important;
+        }
     }
 }

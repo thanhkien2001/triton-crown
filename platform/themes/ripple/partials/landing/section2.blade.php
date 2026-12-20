@@ -33,7 +33,7 @@
     // 2. Tiêu đề & 2 nút CTA
     $s2Subtitle = theme_option('ldp_s2_subtitle') ?: 'Tuyệt tác ngay trung tâm';
     $s2Title    = theme_option('ldp_s2_title') ?: 'Hồ Bán Nguyệt';
-    $s2BtnText  = theme_option('ldp_s2_btn_text') ?: 'Nhận đặc quyền & báo giá';
+    $s2BtnText  = theme_option('ldp_s2_btn_text') ?: 'Nhận tư vấn & báo giá';
     $s2BtnLink  = theme_option('ldp_s2_btn_link') ?: '#popup-bao-gia';
     if ($s2BtnLink === '#section-footer') {
         $s2BtnLink = '#popup-bao-gia';
@@ -112,14 +112,8 @@
             </a>
         </div>
 
-        {{-- Right Overview Column (PDF x = 916.07..1299.05, rel_y = 322.73..582.41) --}}
+        {{-- Right Overview Column (Tháp A & Tháp B — đã bỏ tiêu đề lặp "Tổng quan dự án / Tuyệt tác ngay trung tâm Hồ Bán Nguyệt") --}}
         <div class="s2-overview">
-            <p class="s2-overview__eyebrow">{{ $s2OverviewEyebrow }}</p>
-            <h3 class="s2-overview__heading">
-                <span>{{ $s2OverviewTitle1 }}</span>
-                <span>{{ $s2OverviewTitle2 }}</span>
-            </h3>
-
             <div class="s2-overview__blocks">
                 <article class="s2-overview__block s2-overview__block--a">
                     <p class="s2-overview__tower-meta">{{ $s2TaSubtitle }}</p>

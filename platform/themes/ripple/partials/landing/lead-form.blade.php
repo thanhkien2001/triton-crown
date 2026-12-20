@@ -35,7 +35,7 @@
     $leadPhEmail    = theme_option('ldp_lead_ph_email') ?: 'Email';
     $leadPhPhone    = theme_option('ldp_lead_ph_phone') ?: 'Số điện thoại';
     $leadConsent    = theme_option('ldp_lead_consent') ?: 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân';
-    $leadBtnText    = theme_option('ldp_lead_btn_text') ?: 'ĐĂNG KÝ';
+    $leadBtnText    = theme_option('ldp_lead_btn_text') ?: 'NHẬN TƯ VẤN & BÁO GIÁ';
 @endphp
 
 <section class="ldp-lead" id="{{ $leadFormId }}">

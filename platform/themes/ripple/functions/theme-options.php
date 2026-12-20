@@ -220,7 +220,7 @@ app()->booted(function () {
         ->setField($textField('ldp_seo_title', 'opt-text-subsection-ldp-general', 'SEO Title', 'Phú Mỹ Hưng Triton Crown | Chỉ 297 Căn Hộ Hạng Sang Trung Tâm Hồ Bán Nguyệt'))
         ->setField($textField('ldp_seo_description', 'opt-text-subsection-ldp-general', 'SEO Description', 'Phú Mỹ Hưng Triton Crown – Bộ sưu tập giới hạn 297 căn hộ hạng sang ngay trung tâm Hồ Bán Nguyệt (The Crescent Lake), Phú Mỹ Hưng 2.0. 4 mặt tiền đường lớn, hơn 1.200m² tiện ích nghỉ dưỡng 5* chuẩn Luxury châu Âu, bàn giao dự kiến 2028.', 'textarea', 3))
         ->setField($textField('ldp_hotline', 'opt-text-subsection-ldp-general', 'Số Hotline chung', '028 5411 8888'))
-        ->setField($textField('ldp_float_target', 'opt-text-subsection-ldp-general', 'Link nút gửi yêu cầu nổi', '#popup-bao-gia'))
+        ->setField($textField('ldp_float_target', 'opt-text-subsection-ldp-general', 'Link Zalo OA nút nổi (Floating Contact)', 'https://zalo.me/3379329343257863747'))
 
         // =====================================================================
         // LANDING PAGE — SECTION 1: HEADER & HERO BANNER
@@ -237,8 +237,8 @@ app()->booted(function () {
         ->setField($imageField('ldp_s1_bg_mobile', 'opt-text-subsection-ldp-s1', 'Ảnh nền Hero Banner Mobile (≤768px — Để trống sẽ tự dùng ảnh Desktop)'))
         ->setField($imageField('ldp_s1_emblem', 'opt-text-subsection-ldp-s1', 'Logo biểu tượng (Emblem)'))
         ->setField($imageField('ldp_s1_brand_title', 'opt-text-subsection-ldp-s1', 'Ảnh chữ thương hiệu (TRITON CROWN SVG/PNG)'))
-        ->setField($textField('ldp_s1_nav_items', 'opt-text-subsection-ldp-s1', 'Menu điều hướng (Mỗi dòng: Tên|Anchor)', "Tổng quan|#overview\nVị trí|#location\nSản phẩm|#products\nTiện ích|#amenities\nThư viện|#gallery", 'textarea', 5))
-        ->setField($textField('ldp_s1_subtitle_1', 'opt-text-subsection-ldp-s1', 'Tiêu đề chính (Dòng 1)', 'KHU ĐÔ THỊ PHÚ MỸ HƯNG 2.0'))
+        ->setField($textField('ldp_s1_nav_items', 'opt-text-subsection-ldp-s1', 'Menu điều hướng (Mỗi dòng: Tên|Anchor)', "Tổng quan|#overview\nVị trí|#section-towers\nSản phẩm|#location\nTiện ích|#section-resort-amenities\nMặt bằng|#master-plan", 'textarea', 5))
+        ->setField($textField('ldp_s1_subtitle_1', 'opt-text-subsection-ldp-s1', 'Tiêu đề chính (Dòng 1)', 'PHÚ MỸ HƯNG 2.0'))
         ->setField($textField('ldp_s1_subtitle_2', 'opt-text-subsection-ldp-s1', 'Tiêu đề phụ (Dòng 2)', 'TRUNG TÂM HỒ BÁN NGUYỆT THE CRESCENT LAKE'))
         ->setField($textField('ldp_s1_badge', 'opt-text-subsection-ldp-s1', 'Dòng thông tin bàn giao', 'BÀN GIAO 2028'))
         ->setField($textField('ldp_s1_cta_text', 'opt-text-subsection-ldp-s1', 'Text nút Đăng ký báo giá', 'Nhận đặc quyền & báo giá'))
@@ -261,7 +261,7 @@ app()->booted(function () {
         ->setField($imageField('ldp_s2_wave_img', 'opt-text-subsection-ldp-s2', 'Ảnh họa tiết gợn sóng 2 bên (PNG)'))
         ->setField($textField('ldp_s2_subtitle', 'opt-text-subsection-ldp-s2', 'Tiêu đề phụ', 'Tuyệt tác ngay trung tâm'))
         ->setField($textField('ldp_s2_title', 'opt-text-subsection-ldp-s2', 'Tiêu đề chính', 'Hồ Bán Nguyệt'))
-        ->setField($textField('ldp_s2_btn_text', 'opt-text-subsection-ldp-s2', 'Text nút Đăng ký', 'Nhận đặc quyền & báo giá'))
+        ->setField($textField('ldp_s2_btn_text', 'opt-text-subsection-ldp-s2', 'Text nút Đăng ký', 'Nhận tư vấn & báo giá'))
         ->setField($textField('ldp_s2_btn_link', 'opt-text-subsection-ldp-s2', 'Link nút Đăng ký', '#popup-bao-gia'))
         ->setField($textField('ldp_s2_hotline', 'opt-text-subsection-ldp-s2', 'Số Hotline trên nút', '028 5411 8888'))
         ->setField($textField('ldp_s2_pin_b_label', 'opt-text-subsection-ldp-s2', 'Nhãn ghim Tháp B', 'THÁP B'))
@@ -335,7 +335,7 @@ app()->booted(function () {
         ->setField($textField('ldp_s5_hl_2', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Dòng 2', 'PHÚ MỸ HƯNG'))
         ->setField($textField('ldp_s5_hl_3', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Dòng 3', 'TRITON CROWN'))
         ->setField($textField('ldp_s5_hl_4', 'opt-text-subsection-ldp-s5', 'Tiêu đề - Dòng 4', 'ngay hôm nay'))
-        ->setField($textField('ldp_s5_cta_text', 'opt-text-subsection-ldp-s5', 'Text nút Đăng ký tư vấn', 'ĐĂNG KÝ TƯ VẤN'))
+        ->setField($textField('ldp_s5_cta_text', 'opt-text-subsection-ldp-s5', 'Text nút Đăng ký tư vấn', 'NHẬN TƯ VẤN & BÁO GIÁ'))
         ->setField($textField('ldp_s5_cta_link', 'opt-text-subsection-ldp-s5', 'Link nút Đăng ký tư vấn', '#popup-bao-gia'))
         ->setField([
             'id' => 'ldp_s5_slides_repeater',
@@ -639,7 +639,7 @@ app()->booted(function () {
         ->setField($textField('ldp_lead_ph_email', 'opt-text-subsection-ldp-lead', 'Placeholder ô Email', 'Email'))
         ->setField($textField('ldp_lead_ph_phone', 'opt-text-subsection-ldp-lead', 'Placeholder ô Số điện thoại', 'Số điện thoại'))
         ->setField($textField('ldp_lead_consent', 'opt-text-subsection-ldp-lead', 'Nội dung checkbox điều khoản bảo mật', 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2))
-        ->setField($textField('ldp_lead_btn_text', 'opt-text-subsection-ldp-lead', 'Text nút Gửi form', 'ĐĂNG KÝ'))
+        ->setField($textField('ldp_lead_btn_text', 'opt-text-subsection-ldp-lead', 'Text nút Gửi form', 'NHẬN TƯ VẤN & BÁO GIÁ'))
 
         // =====================================================================
         // LANDING PAGE — SECTION 14: FOOTER & LIÊN HỆ
@@ -669,11 +669,11 @@ app()->booted(function () {
         ->setField($textField('ldp_s14_ph_email', 'opt-text-subsection-ldp-s14', 'Placeholder ô Email', 'Email'))
         ->setField($textField('ldp_s14_ph_phone', 'opt-text-subsection-ldp-s14', 'Placeholder ô Số điện thoại', 'Số điện thoại'))
         ->setField($textField('ldp_s14_consent', 'opt-text-subsection-ldp-s14', 'Nội dung checkbox điều khoản bảo mật', 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2))
-        ->setField($textField('ldp_s14_btn_text', 'opt-text-subsection-ldp-s14', 'Text nút Gửi form', 'ĐĂNG KÝ'))
+        ->setField($textField('ldp_s14_btn_text', 'opt-text-subsection-ldp-s14', 'Text nút Gửi form', 'NHẬN TƯ VẤN & BÁO GIÁ'))
         ->setField($textField('ldp_s14_fb_url', 'opt-text-subsection-ldp-s14', 'Link Facebook', '#'))
         ->setField($textField('ldp_s14_yt_url', 'opt-text-subsection-ldp-s14', 'Link YouTube', '#'))
         ->setField($textField('ldp_s14_tiktok_url', 'opt-text-subsection-ldp-s14', 'Link TikTok', '#'))
-        ->setField($textField('ldp_s14_zalo_url', 'opt-text-subsection-ldp-s14', 'Link Zalo', '#'))
+        ->setField($textField('ldp_s14_zalo_url', 'opt-text-subsection-ldp-s14', 'Link Zalo OA', 'https://zalo.me/3379329343257863747'))
         ->setField($textField('ldp_s14_linkedin_url', 'opt-text-subsection-ldp-s14', 'Link LinkedIn', '#'))
         ->setField($textField('ldp_s14_disclaimer_1', 'opt-text-subsection-ldp-s14', 'Lưu ý cuối trang - Dòng 1', 'Lưu ý: Thông tin và hình ảnh trên website dự án mang tính chất tham khảo. Mọi thông tin trên website này có thể thay đổi bất kỳ mà không cần thông báo trước.', 'textarea', 2))
         ->setField($textField('ldp_s14_disclaimer_2', 'opt-text-subsection-ldp-s14', 'Lưu ý cuối trang - Dòng 2', 'Thông tin dự án, sản phẩm chính thức liên quan đến căn hộ sẽ căn cứ vào Hợp đồng mua bán.', 'textarea', 2))
@@ -700,5 +700,5 @@ app()->booted(function () {
         ->setField($textField('ldp_popup_ph_email', 'opt-text-subsection-ldp-popup', 'Placeholder ô Email', 'Email'))
         ->setField($textField('ldp_popup_ph_phone', 'opt-text-subsection-ldp-popup', 'Placeholder ô Số điện thoại', 'Số điện thoại'))
         ->setField($textField('ldp_popup_disclaimer', 'opt-text-subsection-ldp-popup', 'Nội dung checkbox điều khoản bảo mật', 'Khi đăng ký, Tôi đồng ý với các điều khoản trong chính sách bảo vệ dữ liệu cá nhân', 'textarea', 2))
-        ->setField($textField('ldp_popup_btn_text', 'opt-text-subsection-ldp-popup', 'Text nút Gửi form', 'ĐĂNG KÝ'));
+        ->setField($textField('ldp_popup_btn_text', 'opt-text-subsection-ldp-popup', 'Text nút Gửi form', 'NHẬN TƯ VẤN & BÁO GIÁ'));
 });

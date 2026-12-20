@@ -32,12 +32,10 @@
     transition: background 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
 
     &.is-scrolled {
-        background: linear-gradient(
-            180deg,
-            rgba(232, 199, 145, 0.94) 0%,
-            rgba(239, 218, 182, 0.94) 60%,
-            rgba(241, 224, 194, 0.95) 100%
-        );
+        background: linear-gradient(180deg,
+                rgba(232, 199, 145, 0.94) 0%,
+                rgba(239, 218, 182, 0.94) 60%,
+                rgba(241, 224, 194, 0.95) 100%);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
         box-shadow: 0 6px 24px rgba(100, 30, 20, 0.14);
@@ -55,10 +53,12 @@
 
 // ── Subtle Ambient Breathing on Brand Crest (Hero & Developer Emblem) ─────────
 @keyframes tcEmblemFloat {
+
     0%,
     100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-4px);
     }
@@ -75,13 +75,16 @@
         transform: translateX(-140%) skewX(-22deg);
         opacity: 0;
     }
+
     12% {
         opacity: 0.75;
     }
+
     28% {
         transform: translateX(260%) skewX(-22deg);
         opacity: 0;
     }
+
     100% {
         transform: translateX(260%) skewX(-22deg);
         opacity: 0;
@@ -103,18 +106,16 @@
         left: 0;
         width: 45%;
         height: 100%;
-        background: linear-gradient(
-            90deg,
-            rgba(255, 255, 255, 0) 0%,
-            rgba(255, 244, 224, 0.42) 50%,
-            rgba(255, 255, 255, 0) 100%
-        );
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 244, 224, 0.42) 50%,
+                rgba(255, 255, 255, 0) 100%);
         transform: translateX(-140%) skewX(-22deg);
         pointer-events: none;
         animation: tcCtaSheen 5.6s var(--ease-silk) infinite;
     }
 
-    > span {
+    >span {
         position: relative;
         z-index: 1;
     }
@@ -165,10 +166,12 @@
         transform: scale(1);
         opacity: 0.65;
     }
+
     70% {
         transform: scale(1.48);
         opacity: 0;
     }
+
     100% {
         transform: scale(1.48);
         opacity: 0;
@@ -191,6 +194,7 @@
 
 // ── Reduced Motion Safety Fallback ───────────────────────────────────────────
 @media (prefers-reduced-motion: reduce) {
+
     .s1-hero__emblem,
     .s1-hero__btn--register::before,
     .ldp-float-contact__btn:first-child::after,
