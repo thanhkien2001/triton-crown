@@ -10,12 +10,13 @@
     width: 100%;
     height: calc(752 * var(--u));
     overflow: hidden;
+    box-shadow: 0 -1px 0 #d99e3f;
     background: linear-gradient(180deg,
             #d99e3f 0%,
-            #dca64f 10%,
-            #e0b267 25%,
-            #e6c287 45%,
-            #ecd2a7 65%,
+            #dca54d 10%,
+            #e0b164 25%,
+            #e6c186 45%,
+            #ecd1a6 65%,
             #f2e2c7 85%,
             #f6eedf 100%);
 

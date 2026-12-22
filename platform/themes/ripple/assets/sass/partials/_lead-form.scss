@@ -11,25 +11,25 @@
     height: calc(450 * var(--u));
     overflow: hidden;
     background: linear-gradient(180deg,
-            #dfb063 0%,
-            #e3b874 15%,
-            #e5be7f 35%,
-            #ebcfa0 55%,
-            #f0dfbf 75%,
-            #f4e8d3 90%,
-            #f6eede 100%);
+            #d69b3d 0%,
+            #d5983a 28%,
+            #d6983b 62%,
+            #d89b3d 84%,
+            #d99e3f 100%);
     font-family: var(--font-deck);
     color: #a42322;
 
-    /* Decorative fluted wave overlays on left & right wings */
+    /* Decorative fluted wave overlays on left & right wings (fade smoothly into footer gold) */
     &__wave {
         position: absolute;
         object-fit: fill;
         mix-blend-mode: overlay;
-        opacity: 0.16;
+        opacity: 0.2;
         pointer-events: none;
         user-select: none;
         z-index: 1;
+        -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 96%);
+        mask-image: linear-gradient(180deg, #000 0%, #000 66%, transparent 96%);
 
         &--left {
             top: calc(-124 * var(--u));
@@ -39,11 +39,11 @@
         }
 
         &--right {
-            top: calc(40 * var(--u));
+            top: calc(-60 * var(--u));
             right: calc(-116 * var(--u));
             width: calc(487 * var(--u));
-            height: calc(596 * var(--u));
-            transform: scale(-1, -1);
+            height: calc(510 * var(--u));
+            transform: scaleX(-1);
         }
     }
 

@@ -206,46 +206,5 @@
                 </div>
             </div>
         @endif
-
-        {{-- Hàng 4 thumbnail lý do 01 -> 04 (chỉ hiển thị ảnh con + số, click để đổi hình & nội dung lớn phía trên) --}}
-        @if (!empty($s5Reasons))
-            <div class="s5-cards" id="s5-bottom-cards">
-                @foreach ($s5Reasons as $cardIdx => $card)
-                    <article
-                        class="s5-card js-reveal{{ $cardIdx === 0 ? ' is-active' : '' }}"
-                        data-reason-index="{{ $cardIdx }}"
-                        style="transition-delay: {{ 0.18 + ($cardIdx * 0.08) }}s;"
-                        tabindex="0"
-                        role="button"
-                        aria-current="{{ $cardIdx === 0 ? 'true' : 'false' }}"
-                        aria-label="Xem lý do {{ $card['num'] }}"
-                    >
-                        <div class="s5-card__media">
-                            <picture>
-                                <source
-                                    media="(max-width: 768px)"
-                                    srcset="{{ $card['img_mobile'] ?: $card['img_1x'] }}"
-                                />
-                                <source
-                                    srcset="{{ $card['img_1x'] }} 1x, {{ $card['img_2x'] }} 2x"
-                                />
-                                <img
-                                    src="{{ $card['img_1x'] }}"
-                                    alt="{{ $card['alt'] }}"
-                                    class="s5-card__img"
-                                    width="386"
-                                    height="220"
-                                    loading="lazy"
-                                    decoding="async"
-                                />
-                            </picture>
-                        </div>
-                        <div class="s5-card__body">
-                            <span class="s5-card__num">{{ $card['num'] }}</span>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-        @endif
     </div>
 </section>

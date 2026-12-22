@@ -684,12 +684,9 @@
             var s5Viewport = s5.querySelector('.s5-slider__viewport');
             var s5Caption = s5.querySelector('.s5-slider__caption');
             var s5Nav = s5.querySelector('.s5-slider__nav');
-            var s5CardsWrap = s5.querySelector('#s5-bottom-cards') || s5.querySelector('.s5-cards');
-            var s5Cards = s5.querySelectorAll('.s5-card');
 
             if (s5Left) s5Left.classList.remove('js-reveal', 'is-revealed');
             if (s5Slider) s5Slider.classList.remove('js-reveal', 'is-revealed');
-            s5Cards.forEach(function (c) { c.classList.remove('js-reveal', 'is-revealed'); });
 
             // 1. Cụm tiêu đề "4 LÝ DO..." (neo đúng vào số 4 lớn — tọa độ thực top: 88px)
             var s5HeadlineTargets = [s5Big4].concat(Array.prototype.slice.call(s5HeadlineRows)).filter(Boolean);
@@ -743,65 +740,13 @@
                 });
             }
 
-            // 5. Cụm nút điều hướng < > (top: 652px trên desktop / dưới mô tả trên mobile)
+            // 5. Cụm nút điều hướng < > (top: 628px trên desktop / dưới mô tả trên mobile)
             if (s5Nav) {
                 bindScrollReveal(s5Nav, s5Nav, {
                     priority: priority,
                     start: function () { return window.innerWidth <= 768 ? 'top 90%' : 'top 88%'; },
                     from: { opacity: 0, y: 16 },
                     to: { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out' }
-                });
-            }
-
-            // 6. Hàng 4 thumbnail lý do 01, 02, 03, 04 (chỉ hiển thị ảnh + số trên cả Desktop & Mobile):
-            // Tách ScrollTrigger riêng theo chính #s5-bottom-cards để chỉ bung khi cuộn tới hàng thumbnail
-            if (s5CardsWrap && s5Cards.length) {
-                var claimedS5CardImgs = claimForGsap(s5CardsWrap.querySelectorAll('.s5-card__img'));
-                s5CardsWrap.setAttribute('data-cards-pending', '1');
-                if (claimedS5CardImgs.length) {
-                    gsap.set(claimedS5CardImgs, { scale: 1.08 });
-                }
-
-                bindScrollReveal(s5CardsWrap, s5Cards, {
-                    priority: priority,
-                    start: function () { return window.innerWidth <= 768 ? 'top 86%' : 'top 82%'; },
-                    from: { opacity: 0, y: 40, scale: 0.96 },
-                    play: function (claimedS5Cards, done) {
-                        s5CardsWrap.removeAttribute('data-cards-pending');
-
-                        var s5CardsTl = gsap.timeline({
-                            onComplete: function () {
-                                done();
-                                releaseHoverTransitions(claimedS5CardImgs);
-                            }
-                        });
-
-                        if (claimedS5Cards.length) {
-                            s5CardsTl.to(
-                                claimedS5Cards,
-                                {
-                                    opacity: function (i, el) {
-                                        if (el.classList.contains('is-active')) return 1;
-                                        return window.innerWidth <= 768 ? 0.72 : 0.78;
-                                    },
-                                    y: 0,
-                                    scale: 1,
-                                    duration: 0.8,
-                                    stagger: 0.12,
-                                    ease: 'power3.out',
-                                    overwrite: 'auto'
-                                },
-                                0
-                            );
-                        }
-                        if (claimedS5CardImgs.length) {
-                            s5CardsTl.to(
-                                claimedS5CardImgs,
-                                { scale: 1, duration: 0.95, stagger: 0.12, ease: 'power2.out', overwrite: 'auto' },
-                                0
-                            );
-                        }
-                    }
                 });
             }
         }
@@ -1150,7 +1095,6 @@
         var counterEl = document.getElementById('s5-slider-counter');
         var prevBtn = document.getElementById('s5-slider-prev');
         var nextBtn = document.getElementById('s5-slider-next');
-        var cardsWrap = document.getElementById('s5-bottom-cards');
         if (!root || !prevBtn || !nextBtn) return;
 
         var reasons = [];
@@ -1164,6 +1108,21 @@
 
         var current = 0;
         var totalLabel = (total < 10 ? '0' : '') + String(total);
+        var preloadedReasons = {};
+
+        function preloadReason(index) {
+            var idx = (index + total) % total;
+            if (preloadedReasons[idx]) return;
+            var item = reasons[idx];
+            if (!item) return;
+            var isMob = window.innerWidth <= 768;
+            var url = isMob ? (item.img_mobile || item.img_1x) : (window.devicePixelRatio > 1.25 ? (item.img_2x || item.img_1x) : item.img_1x);
+            if (!url) return;
+            preloadedReasons[idx] = true;
+            var img = new Image();
+            img.decoding = 'async';
+            img.src = url;
+        }
 
         function renderState(index) {
             current = (index + total) % total;
@@ -1191,27 +1150,8 @@
                 counterEl.textContent = activeNum + ' / ' + totalLabel;
             }
 
-            if (cardsWrap) {
-                var cardEls = cardsWrap.querySelectorAll('.s5-card');
-                var isCardsPending = cardsWrap.getAttribute('data-cards-pending') === '1';
-                cardEls.forEach(function (cardEl) {
-                    var idx = parseInt(cardEl.getAttribute('data-reason-index') || '-1', 10);
-                    var isCurrent = idx === current;
-                    cardEl.classList.toggle('is-active', isCurrent);
-                    cardEl.setAttribute('aria-current', isCurrent ? 'true' : 'false');
-                    if (window.gsap && !isCardsPending) {
-                        window.gsap.killTweensOf(cardEl);
-                        cardEl.classList.remove('is-gsap-entering');
-                        window.gsap.set(cardEl, { clearProps: 'opacity,transform' });
-                        var cardImg = cardEl.querySelector('.s5-card__img');
-                        if (cardImg) {
-                            window.gsap.killTweensOf(cardImg);
-                            cardImg.classList.remove('is-gsap-entering');
-                            window.gsap.set(cardImg, { clearProps: 'transform' });
-                        }
-                    }
-                });
-            }
+            preloadReason(current + 1);
+            preloadReason(current - 1);
         }
 
         prevBtn.addEventListener('click', function () {
@@ -1222,23 +1162,6 @@
             renderState(current + 1);
         });
 
-        if (cardsWrap) {
-            cardsWrap.addEventListener('click', function (e) {
-                var card = e.target.closest('.s5-card');
-                if (!card) return;
-                var idx = parseInt(card.getAttribute('data-reason-index') || '', 10);
-                if (!isNaN(idx) && idx !== current) renderState(idx);
-            });
-            cardsWrap.addEventListener('keydown', function (e) {
-                if (e.key !== 'Enter' && e.key !== ' ') return;
-                var card = e.target.closest('.s5-card');
-                if (!card) return;
-                e.preventDefault();
-                var idx = parseInt(card.getAttribute('data-reason-index') || '', 10);
-                if (!isNaN(idx) && idx !== current) renderState(idx);
-            });
-        }
-
         if (stage) {
             attachSwipeHandler(
                 stage,
@@ -1246,6 +1169,9 @@
                 function () { renderState(current + 1); }
             );
         }
+
+        preloadReason(1);
+        preloadReason(total - 1);
     }
 
     // ── Section 9: 3-Card Product Lines Interactive Accordion ──────────────────
