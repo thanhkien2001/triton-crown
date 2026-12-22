@@ -235,6 +235,7 @@ app()->booted(function () {
         ->setField($imageField('ldp_s1_bg', 'opt-text-subsection-ldp-s1', 'Ảnh nền Hero Banner (1x - 1440×900 WebP)'))
         ->setField($imageField('ldp_s1_bg_2x', 'opt-text-subsection-ldp-s1', 'Ảnh nền Hero Banner Retina (2x - 2880×1800 WebP)'))
         ->setField($imageField('ldp_s1_bg_mobile', 'opt-text-subsection-ldp-s1', 'Ảnh nền Hero Banner Mobile (≤768px — Để trống sẽ tự dùng ảnh Desktop)'))
+        ->setField($imageField('ldp_s1_header_logo', 'opt-text-subsection-ldp-s1', 'Logo thanh Header góc trái (PNG/WebP)'))
         ->setField($imageField('ldp_s1_emblem', 'opt-text-subsection-ldp-s1', 'Logo biểu tượng (Emblem)'))
         ->setField($imageField('ldp_s1_brand_title', 'opt-text-subsection-ldp-s1', 'Ảnh chữ thương hiệu (TRITON CROWN SVG/PNG)'))
         ->setField($textField('ldp_s1_nav_items', 'opt-text-subsection-ldp-s1', 'Menu điều hướng (Mỗi dòng: Tên|Anchor)', "Tổng quan|#overview\nVị trí|#section-towers\nSản phẩm|#location\nTiện ích|#section-resort-amenities\nMặt bằng|#master-plan", 'textarea', 5))

@@ -45,7 +45,7 @@
         top: 50%;
         transform: translateY(-50%);
         align-items: center;
-        height: calc(52 * var(--u));
+        height: calc(46 * var(--u));
         text-decoration: none;
         flex-shrink: 0;
         transition: opacity 0.22s ease;
@@ -60,7 +60,6 @@
         width: auto;
         display: block;
         object-fit: contain;
-        filter: drop-shadow(0 1px 2px rgba(120, 46, 14, 0.34));
     }
 
     /* Menu items span x = 247.91..1192.10 -> width = 944.19px centered on 1440px */
@@ -454,7 +453,7 @@
             left: auto;
             top: auto;
             transform: none;
-            height: 44px;
+            height: 40px;
         }
 
         &__brand-logo {
