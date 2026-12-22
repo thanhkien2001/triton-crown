@@ -30,6 +30,7 @@
     $heroBgMobile   = $resolveLdpImg('ldp_s1_bg_mobile', '');
     $heroEmblem     = $resolveLdpImg('ldp_s1_emblem', 'themes/ripple/images/landing/logo_hero.webp');
     $heroBrandTitle = $resolveLdpImg('ldp_s1_brand_title', 'themes/ripple/images/landing/brand_title.svg');
+    $navbarLogo     = $resolveLdpImg('ldp_s14_logo', 'themes/ripple/images/landing/s14-footer-logo.png');
 
     // 2. Đọc danh sách Menu điều hướng từ Theme Options
     $s1NavRaw = theme_option('ldp_s1_nav_items');
@@ -71,19 +72,11 @@
     <div class="s1-navbar__inner">
         <a href="#overview" class="s1-navbar__brand" aria-label="Triton Crown Phú Mỹ Hưng">
             <img
-                src="{{ $heroEmblem }}"
-                alt=""
-                class="s1-navbar__brand-emblem"
-                width="22"
-                height="36"
-                decoding="async"
-            />
-            <img
-                src="{{ $heroBrandTitle }}"
-                alt="Triton Crown Phú Mỹ Hưng"
-                class="s1-navbar__brand-title"
-                width="135"
-                height="36"
+                src="{{ $navbarLogo }}"
+                alt="Triton Crown - Phú Mỹ Hưng"
+                class="s1-navbar__brand-logo"
+                width="90"
+                height="54"
                 decoding="async"
             />
         </a>

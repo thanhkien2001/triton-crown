@@ -138,7 +138,7 @@
                     </div>
 
                     <label class="ldp-lead__consent">
-                        <input type="checkbox" name="consent" class="ldp-lead__checkbox" value="1" checked required />
+                        <input type="checkbox" name="consent" class="ldp-lead__checkbox" value="1" required />
                         <span>{{ $leadConsent }}</span>
                     </label>
 

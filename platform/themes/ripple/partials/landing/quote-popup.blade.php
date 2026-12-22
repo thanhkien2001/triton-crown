@@ -141,7 +141,7 @@
                 </div>
 
                 <label class="ldp-quote-popup__consent">
-                    <input type="checkbox" name="consent" class="ldp-quote-popup__checkbox" value="1" checked required />
+                    <input type="checkbox" name="consent" class="ldp-quote-popup__checkbox" value="1" required />
                     <span>{{ $popupConsent }}</span>
                 </label>
 

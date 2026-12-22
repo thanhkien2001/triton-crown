@@ -951,20 +951,12 @@
         // ── SECTION 14: FOOTER & LIÊN HỆ (Tách từng khối thực + failsafe cuối trang) ──
         var s14 = document.getElementById('section-footer');
         if (s14) {
-            var s14Left = s14.querySelector('.s14-footer__left');
-            var s14Right = s14.querySelector('.s14-footer__right');
             var s14Logo = s14.querySelector('.s14-footer__logo-wrap');
             var s14Offices = Array.prototype.slice.call(s14.querySelectorAll('.s14-office'));
-            var s14Eyebrow = s14.querySelector('.s14-footer__eyebrow');
-            var s14FormTitle = s14.querySelector('.s14-footer__form-title');
-            var s14Form = s14.querySelector('.s14-footer__form');
             var s14SocialsWrap = s14.querySelector('.s14-footer__socials');
             var s14Socials = s14.querySelectorAll('.s14-footer__social-btn');
             var s14Divider = s14.querySelector('.s14-footer__divider');
             var s14Disclaimer = s14.querySelector('.s14-footer__disclaimer');
-
-            if (s14Left) s14Left.classList.remove('js-reveal', 'is-revealed');
-            if (s14Right) s14Right.classList.remove('js-reveal', 'is-revealed');
 
             if (s14Logo) {
                 bindScrollReveal(s14Logo, s14Logo, {
@@ -983,24 +975,6 @@
                     to: { opacity: 1, y: 0, duration: 0.72, ease: 'power3.out' }
                 });
             });
-
-            if (s14Eyebrow || s14FormTitle) {
-                bindScrollReveal(s14Eyebrow || s14FormTitle, [s14Eyebrow, s14FormTitle], {
-                    priority: belowPriority,
-                    start: 'top 92%',
-                    from: { opacity: 0, y: 20 },
-                    to: { opacity: 1, y: 0, duration: 0.72, stagger: 0.08, ease: 'power3.out' }
-                });
-            }
-
-            if (s14Form) {
-                bindScrollReveal(s14Form, s14Form, {
-                    priority: belowPriority,
-                    start: 'top 92%',
-                    from: { opacity: 0, y: 22 },
-                    to: { opacity: 1, y: 0, duration: 0.75, ease: 'power3.out' }
-                });
-            }
 
             if (s14SocialsWrap && s14Socials.length) {
                 bindScrollReveal(s14SocialsWrap, s14Socials, {
@@ -1854,13 +1828,28 @@
         forms.forEach(function (form) {
             var tsInput = form.querySelector('input[name="_form_ts"]');
             var tokenInput = form.querySelector('input[name="_js_token"]');
+            var consentInput = form.querySelector('input[name="consent"]');
             if (tsInput && !tsInput.value) {
                 tsInput.value = String(Math.floor(Date.now() / 1000));
+            }
+            if (consentInput) {
+                consentInput.addEventListener('invalid', function () {
+                    consentInput.setCustomValidity('Vui lòng tích chọn đồng ý với chính sách bảo vệ dữ liệu cá nhân.');
+                });
+                consentInput.addEventListener('change', function () {
+                    consentInput.setCustomValidity('');
+                });
             }
 
             form.addEventListener('submit', function (e) {
                 e.preventDefault();
+                if (consentInput) consentInput.setCustomValidity('');
                 if (typeof form.checkValidity === 'function' && !form.reportValidity()) {
+                    return;
+                }
+                if (consentInput && !consentInput.checked) {
+                    showLeadToast('Vui lòng tích chọn đồng ý với chính sách bảo vệ dữ liệu cá nhân.', true);
+                    consentInput.focus();
                     return;
                 }
 
