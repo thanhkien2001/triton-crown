@@ -1320,51 +1320,71 @@
         });
     }
 
-    // ── Section 10: Master Plan & Floor Plans Accordion + Smooth Double-Buffer Crossfade ──
+    // ── Section 10: Master Plan + Interactive Building Elevation (Phương án 1A) ──
     function initMasterPlanAccordion() {
         var section = document.getElementById('master-plan');
         var accordion = document.getElementById('s10-accordion');
         var stage = document.getElementById('s10-plan-stage');
-        var basePicture = document.getElementById('s10-plan-picture');
+        var masterWrap = document.getElementById('s10-stage-master');
+        var elevationStage = document.getElementById('s10-elevation-stage');
+        var elevationBoard = document.getElementById('s10-elevation-board');
+        var tooltip = document.getElementById('s10-el-tooltip');
+        var tooltipTitle = document.getElementById('s10-el-tooltip-title');
+        var tooltipSub = document.getElementById('s10-el-tooltip-sub');
+        var tooltipCta = document.getElementById('s10-el-tooltip-cta');
         var imgEl = document.getElementById('s10-plan-img');
-        var srcDesktop = document.getElementById('s10-plan-source-desktop');
-        var srcMobile = document.getElementById('s10-plan-source-mobile');
-        if (!section || !accordion || !stage || !basePicture || !imgEl) return;
+        if (!section || !accordion || !stage) return;
 
         var items = Array.prototype.slice.call(accordion.querySelectorAll('.s10-acc__item'));
+        var elevationViews = elevationStage ? Array.prototype.slice.call(elevationStage.querySelectorAll('.s10-elevation__view')) : [];
+        var switchBtns = elevationStage ? Array.prototype.slice.call(elevationStage.querySelectorAll('.s10-elevation__switch-btn')) : [];
+        var basementBtns = elevationStage ? Array.prototype.slice.call(elevationStage.querySelectorAll('.s10-elevation__basement-btn')) : [];
 
-        // Tạo lớp thứ 2 cho kỹ thuật double-buffer crossfade (không bị giật padding / chớp trắng)
-        var bufferLayer = document.createElement('div');
-        bufferLayer.className = 's10-floorplan__buffer';
-        bufferLayer.setAttribute('aria-hidden', 'true');
-        var bufferImg = document.createElement('img');
-        bufferImg.className = 's10-floorplan__img';
-        bufferImg.alt = '';
-        bufferImg.decoding = 'async';
-        bufferLayer.appendChild(bufferImg);
-        stage.insertBefore(bufferLayer, basePicture.nextSibling);
-        stage.classList.add('has-crossfade');
+        // Lightbox / Floorplan Modal elements
+        var lightbox = document.getElementById('s10-plan-lightbox');
+        var lbBackdrop = document.getElementById('s10-lightbox-backdrop');
+        var lbClose = document.getElementById('s10-lightbox-close');
+        var lbZoom = document.getElementById('s10-lightbox-zoom');
+        var lbCanvas = document.getElementById('s10-lightbox-canvas');
+        var lbImg = document.getElementById('s10-lightbox-img');
+        var lbCaption = document.getElementById('s10-lightbox-caption');
+        var lbSub = document.getElementById('s10-lightbox-sub');
+        var lbCounter = document.getElementById('s10-lightbox-counter');
+        var lbPrev = document.getElementById('s10-lightbox-prev');
+        var lbNext = document.getElementById('s10-lightbox-next');
+        var lbStrip = document.getElementById('s10-lightbox-strip');
+        var zoomBtn = document.getElementById('s10-plan-zoom-btn');
 
-        var layers = [
-            { wrap: basePicture, img: imgEl, isPicture: true },
-            { wrap: bufferLayer, img: bufferImg, isPicture: false }
-        ];
-        var frontIdx = 0;
-        var activeToken = 0;
-        var currentUrl = '';
-        var currentAlt = imgEl.getAttribute('alt') || '';
-        var currentFullSrc = section.getAttribute('data-master-img-2x') || section.getAttribute('data-master-img') || imgEl.src;
-        var currentIsFloor = false;
-        var loadingTimer = null;
-        var cleanupTimer = null;
+        // Thu thập danh sách tầng cho từng tháp từ DOM (nguồn chân lý từ Theme Options)
+        var towersData = {};
+        var towerLabels = {};
+        items.forEach(function (item) {
+            var key = item.getAttribute('data-acc-key');
+            if (!key || key === 'master') return;
+            towerLabels[key] = item.getAttribute('data-tower-label') || key.toUpperCase();
+            var btns = Array.prototype.slice.call(item.querySelectorAll('.s10-floor-btn'));
+            towersData[key] = btns.map(function (btn, idx) {
+                return {
+                    idx: idx,
+                    tower: key,
+                    key: btn.getAttribute('data-floor-key') || btn.textContent.trim(),
+                    label: btn.getAttribute('data-floor-label') || btn.textContent.trim(),
+                    sub: btn.getAttribute('data-floor-sub') || '',
+                    img1x: btn.getAttribute('data-floor-img') || '',
+                    img2x: btn.getAttribute('data-floor-img-2x') || '',
+                    imgMobile: btn.getAttribute('data-floor-img-mobile') || '',
+                    alt: btn.getAttribute('data-floor-alt') || '',
+                    btnEl: btn
+                };
+            });
+        });
 
-        layers[0].wrap.style.zIndex = '2';
-        layers[0].wrap.style.opacity = '1';
-        layers[0].wrap.style.transform = 'none';
-        layers[1].wrap.style.zIndex = '1';
-        layers[1].wrap.style.opacity = '0';
+        var currentMode = 'master';
+        var currentModalTower = null;
+        var currentModalIdx = 0;
+        var modalToken = 0;
 
-        // Bộ nhớ đệm ảnh đã tải & giải mã sẵn (decode) để chuyển tầng 0ms
+        // Bộ nhớ đệm ảnh đã tải & giải mã sẵn (decode) để mở modal mặt bằng tức thì
         var preloadMap = {};
         var decodedImages = [];
         var preloadQueue = [];
@@ -1442,31 +1462,12 @@
             pumpPreloadQueue();
         }
 
-        function getTowerUrls(accItem) {
-            if (!accItem) return [];
-            var btns = Array.prototype.slice.call(accItem.querySelectorAll('.s10-floor-btn'));
-            var activeIdx = btns.findIndex(function (b) { return b.classList.contains('is-active'); });
-            if (activeIdx < 0) activeIdx = 0;
-
-            // Sắp xếp từ tầng đang chọn tỏa ra 2 phía để các tầng gần kề sẵn sàng trước tiên
-            var ordered = [];
-            for (var d = 0; d < btns.length; d++) {
-                if (d === 0) {
-                    ordered.push(btns[activeIdx]);
-                } else {
-                    if (activeIdx + d < btns.length) ordered.push(btns[activeIdx + d]);
-                    if (activeIdx - d >= 0) ordered.push(btns[activeIdx - d]);
-                }
-            }
-
+        function getTowerUrls(towerKey) {
+            var list = towersData[towerKey] || [];
             var seen = {};
             var urls = [];
-            ordered.forEach(function (b) {
-                var u = pickBestUrl(
-                    b.getAttribute('data-floor-img') || '',
-                    b.getAttribute('data-floor-img-2x') || '',
-                    b.getAttribute('data-floor-img-mobile') || ''
-                );
+            list.forEach(function (f) {
+                var u = pickBestUrl(f.img1x, f.img2x, f.imgMobile);
                 if (u && !seen[u]) {
                     seen[u] = true;
                     urls.push(u);
@@ -1475,228 +1476,267 @@
             return urls;
         }
 
-        // Khởi tạo giá trị ảnh hiện tại (Mặt bằng tổng thể)
-        currentUrl = pickBestUrl(
-            section.getAttribute('data-master-img') || '',
-            section.getAttribute('data-master-img-2x') || '',
-            section.getAttribute('data-master-img-mobile') || ''
-        );
-        imgEl.setAttribute('data-full-src', currentFullSrc);
+        function findFloorByKey(towerKey, floorKey) {
+            var list = towersData[towerKey] || [];
+            for (var i = 0; i < list.length; i++) {
+                if (list[i].key === floorKey) return list[i];
+            }
+            return null;
+        }
 
-        function setStageImage(img1x, img2x, imgMobile, altText, isFloorMode) {
-            if (!img1x) return;
-            var targetUrl = pickBestUrl(img1x, img2x, imgMobile);
-            var targetAlt = altText || '';
-            var floorMode = !!isFloorMode;
-            if (targetUrl === currentUrl && floorMode === currentIsFloor) {
-                currentAlt = targetAlt;
-                layers[frontIdx].img.setAttribute('alt', targetAlt);
+        function getElevationFloorGroup(towerKey, floorKey) {
+            if (!elevationStage) return null;
+            var view = elevationStage.querySelector('.s10-elevation__view[data-elevation-tower="' + towerKey + '"]');
+            if (!view) return null;
+            var groups = view.querySelectorAll('.s10-el-floor');
+            for (var i = 0; i < groups.length; i++) {
+                if (groups[i].getAttribute('data-floor-key') === floorKey) return groups[i];
+            }
+            return null;
+        }
+
+        // ── Tooltip nổi động theo phần tử SVG ─────────────────────────────────
+        function hideTooltip() {
+            if (!tooltip) return;
+            tooltip.classList.remove('is-visible', 'is-below');
+            tooltip.setAttribute('aria-hidden', 'true');
+        }
+
+        function showTooltipAtElement(targetEl, title, sub, cta) {
+            if (!tooltip || !elevationBoard || !targetEl || window.innerWidth <= 991) return;
+            var boardRect = elevationBoard.getBoundingClientRect();
+            var rect = targetEl.getBoundingClientRect();
+            if (!boardRect.width || !rect.width) return;
+
+            var cx = (rect.left + rect.width * 0.5) - boardRect.left;
+            var topY = rect.top - boardRect.top;
+            var botY = rect.bottom - boardRect.top;
+
+            // Giữ tooltip gọn trong khung board
+            var pad = 115;
+            cx = Math.max(pad, Math.min(boardRect.width - pad, cx));
+            var placeBelow = topY < 76;
+
+            if (tooltipTitle) tooltipTitle.textContent = title || '';
+            if (tooltipSub) tooltipSub.textContent = sub || '';
+            if (tooltipCta) tooltipCta.textContent = cta || '';
+
+            tooltip.style.left = Math.round(cx) + 'px';
+            tooltip.style.top = Math.round(placeBelow ? botY : topY) + 'px';
+            tooltip.classList.toggle('is-below', placeBelow);
+            tooltip.classList.add('is-visible');
+            tooltip.setAttribute('aria-hidden', 'false');
+        }
+
+        // ── Đồng bộ trạng thái hover / selected giữa Mô hình & Danh sách tầng ──
+        function setHoveredFloor(towerKey, floorKey, showTip) {
+            if (!elevationStage) return;
+            elevationStage.querySelectorAll('.s10-el-floor.is-hovered').forEach(function (g) {
+                g.classList.remove('is-hovered');
+            });
+            accordion.querySelectorAll('.s10-floor-btn.is-hovered').forEach(function (b) {
+                b.classList.remove('is-hovered');
+            });
+            basementBtns.forEach(function (b) {
+                b.classList.remove('is-hovered');
+            });
+
+            if (!towerKey || !floorKey) {
+                hideTooltip();
                 return;
             }
 
-            var token = ++activeToken;
-            clearTimeout(loadingTimer);
-            loadingTimer = setTimeout(function () {
-                if (token === activeToken) {
-                    stage.classList.add('is-loading');
-                }
-            }, 180);
+            var floor = findFloorByKey(towerKey, floorKey);
+            if (floor && floor.btnEl) {
+                floor.btnEl.classList.add('is-hovered');
+                var u = pickBestUrl(floor.img1x, floor.img2x, floor.imgMobile);
+                if (u) loadAndDecode(u);
+            }
 
-            loadAndDecode(targetUrl).then(function () {
-                if (token !== activeToken) return;
-                clearTimeout(loadingTimer);
-                stage.classList.remove('is-loading');
-
-                var backIdx = 1 - frontIdx;
-                var front = layers[frontIdx];
-                var incoming = layers[backIdx];
-
-                // Đặt lớp mới vào chế độ chuẩn bị (không transition)
-                incoming.wrap.style.transition = 'none';
-                incoming.wrap.style.opacity = '0';
-                incoming.wrap.style.transform = prefersReducedMotion ? 'none' : 'scale(1.012)';
-                incoming.wrap.style.zIndex = '3';
-                incoming.wrap.classList.toggle('is-floor-mode', floorMode);
-
-                if (incoming.isPicture) {
-                    var desktopSrcset = img2x ? img1x + ' 925w, ' + img2x + ' 1850w' : img1x;
-                    var mobileSrcset = imgMobile || img1x;
-                    if (srcMobile) srcMobile.setAttribute('srcset', mobileSrcset);
-                    if (srcDesktop) srcDesktop.setAttribute('srcset', desktopSrcset);
-                    incoming.img.setAttribute('src', img1x);
-                } else {
-                    incoming.img.setAttribute('src', targetUrl);
-                }
-                incoming.img.setAttribute('alt', targetAlt);
-                incoming.wrap.setAttribute('aria-hidden', 'false');
-
-                front.wrap.style.zIndex = '2';
-                front.wrap.setAttribute('aria-hidden', 'true');
-
-                currentUrl = targetUrl;
-                currentAlt = targetAlt;
-                currentFullSrc = img2x || img1x;
-                currentIsFloor = floorMode;
-                stage.classList.toggle('is-floor-mode', floorMode);
-                imgEl.setAttribute('data-full-src', currentFullSrc);
-
-                // Force reflow rồi crossfade mượt ở 60fps trên GPU
-                void incoming.wrap.offsetWidth;
-                incoming.wrap.style.transition = '';
-                incoming.wrap.style.opacity = '1';
-                incoming.wrap.style.transform = 'scale(1)';
-
-                frontIdx = backIdx;
-
-                clearTimeout(cleanupTimer);
-                cleanupTimer = setTimeout(function () {
-                    if (token !== activeToken) return;
-                    front.wrap.style.transition = 'none';
-                    front.wrap.style.opacity = '0';
-                    front.wrap.style.zIndex = '1';
-                    incoming.wrap.style.zIndex = '2';
-                }, prefersReducedMotion ? 20 : 280);
-            });
-        }
-
-        // Preload thông minh khi người dùng cuộn gần tới Section 10
-        var s10PreloadedDefaults = false;
-        function preloadDefaultFloors() {
-            if (s10PreloadedDefaults) return;
-            s10PreloadedDefaults = true;
-            var defaults = [];
-            items.forEach(function (item) {
-                var key = item.getAttribute('data-acc-key');
-                if (key === 'master') return;
-                var defBtn = item.querySelector('.s10-floor-btn.is-active') || item.querySelector('.s10-floor-btn');
-                if (defBtn) {
-                    defaults.push(pickBestUrl(
-                        defBtn.getAttribute('data-floor-img') || '',
-                        defBtn.getAttribute('data-floor-img-2x') || '',
-                        defBtn.getAttribute('data-floor-img-mobile') || ''
-                    ));
+            basementBtns.forEach(function (b) {
+                if (b.getAttribute('data-basement-key') === floorKey) {
+                    b.classList.add('is-hovered');
                 }
             });
-            enqueueUrls(defaults, true);
+
+            var group = getElevationFloorGroup(towerKey, floorKey);
+            if (group) {
+                group.classList.add('is-hovered');
+                if (showTip) {
+                    var slab = group.querySelector('.s10-el-floor__slab') || group;
+                    var tLabel = towerLabels[towerKey] || towerKey.toUpperCase();
+                    var fLabel = floor ? floor.label : floorKey;
+                    var fSub = (floor && floor.sub) || group.getAttribute('data-floor-sub') || '';
+                    showTooltipAtElement(slab, tLabel + ' · ' + fLabel, fSub, 'Nhấn để xem mặt bằng →');
+                }
+            } else {
+                hideTooltip();
+            }
         }
 
-        if (typeof window.IntersectionObserver !== 'undefined') {
-            var s10Observer = new IntersectionObserver(function (entries) {
-                entries.forEach(function (entry) {
-                    if (entry.isIntersecting) {
-                        preloadDefaultFloors();
-                        s10Observer.disconnect();
-                    }
-                });
-            }, { rootMargin: '420px 0px' });
-            s10Observer.observe(section);
-        } else {
-            preloadDefaultFloors();
-        }
-
-        items.forEach(function (item) {
-            var trigger = item.querySelector('.s10-acc__trigger');
-            if (!trigger) return;
-
-            var key = item.getAttribute('data-acc-key');
-
-            // Hover / chạm vào tab Tháp A hoặc Tháp B -> tải ngầm sẵn toàn bộ tầng của tháp đó
-            function warmTower() {
-                if (key && key !== 'master') {
-                    enqueueUrls(getTowerUrls(item), false);
+        function markSelectedFloor(towerKey, floorKey) {
+            var list = towersData[towerKey] || [];
+            list.forEach(function (f) {
+                if (f.btnEl) f.btnEl.classList.toggle('is-active', f.key === floorKey);
+            });
+            if (elevationStage) {
+                var view = elevationStage.querySelector('.s10-elevation__view[data-elevation-tower="' + towerKey + '"]');
+                if (view) {
+                    view.querySelectorAll('.s10-el-floor').forEach(function (g) {
+                        g.classList.toggle('is-selected', g.getAttribute('data-floor-key') === floorKey);
+                    });
                 }
             }
-            trigger.addEventListener('pointerenter', warmTower, { passive: true });
-            trigger.addEventListener('focus', warmTower, { passive: true });
+            basementBtns.forEach(function (b) {
+                b.classList.toggle('is-active', currentMode === towerKey && b.getAttribute('data-basement-key') === floorKey);
+            });
+        }
 
-            trigger.addEventListener('click', function () {
-                var wasOpen = item.classList.contains('is-open');
-                items.forEach(function (other) {
-                    var open = other === item ? !wasOpen : false;
-                    // Keep at least one accordion open for clean UX when clicking active tab
-                    if (other === item && wasOpen) open = true;
-                    other.classList.toggle('is-open', open);
-                    var btn = other.querySelector('.s10-acc__trigger');
-                    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-                });
+        // ── Chuyển chế độ Stage (master / tower-a / tower-b) ──────────────────
+        function activateTab(modeKey) {
+            currentMode = modeKey || 'master';
+            section.setAttribute('data-stage-mode', currentMode);
+            stage.setAttribute('data-stage-mode', currentMode);
+            hideTooltip();
 
-                if (key === 'master') {
-                    setStageImage(
-                        section.getAttribute('data-master-img') || '',
-                        section.getAttribute('data-master-img-2x') || '',
-                        section.getAttribute('data-master-img-mobile') || '',
-                        section.getAttribute('data-master-alt') || '',
-                        false
-                    );
-                } else {
-                    var activeFloor = item.querySelector('.s10-floor-btn.is-active') || item.querySelector('.s10-floor-btn');
-                    if (activeFloor) {
-                        activeFloor.classList.add('is-active');
-                        setStageImage(
-                            activeFloor.getAttribute('data-floor-img') || '',
-                            activeFloor.getAttribute('data-floor-img-2x') || '',
-                            activeFloor.getAttribute('data-floor-img-mobile') || '',
-                            activeFloor.getAttribute('data-floor-alt') || '',
-                            true
-                        );
-                    }
-                    // Tải ngầm toàn bộ các tầng còn lại của tháp đang mở để click tầng nào cũng tức thì
-                    enqueueUrls(getTowerUrls(item), false);
-                }
-
-                // Làm mới vị trí ScrollTrigger bên dưới khi chiều cao accordion thay đổi (đặc biệt trên mobile/tablet)
-                if (typeof window.ScrollTrigger !== 'undefined') {
-                    window.setTimeout(function () {
-                        window.ScrollTrigger.refresh();
-                    }, 460);
-                }
+            items.forEach(function (item) {
+                var isTarget = item.getAttribute('data-acc-key') === currentMode;
+                item.classList.toggle('is-open', isTarget);
+                var btn = item.querySelector('.s10-acc__trigger');
+                if (btn) btn.setAttribute('aria-expanded', isTarget ? 'true' : 'false');
             });
 
-            var floorBtns = Array.prototype.slice.call(item.querySelectorAll('.s10-floor-btn'));
-            floorBtns.forEach(function (floorBtn) {
-                // Vừa rê chuột / chạm nút tầng là tải & decode trước ngay
-                function warmSingleFloor() {
-                    var u = pickBestUrl(
-                        floorBtn.getAttribute('data-floor-img') || '',
-                        floorBtn.getAttribute('data-floor-img-2x') || '',
-                        floorBtn.getAttribute('data-floor-img-mobile') || ''
-                    );
-                    if (u) loadAndDecode(u);
-                }
-                floorBtn.addEventListener('pointerenter', warmSingleFloor, { passive: true });
-                floorBtn.addEventListener('touchstart', warmSingleFloor, { passive: true });
-                floorBtn.addEventListener('focus', warmSingleFloor, { passive: true });
-
-                floorBtn.addEventListener('click', function () {
-                    floorBtns.forEach(function (b) {
-                        b.classList.toggle('is-active', b === floorBtn);
+            if (elevationStage) {
+                var isElevation = currentMode === 'tower-a' || currentMode === 'tower-b';
+                elevationStage.setAttribute('aria-hidden', isElevation ? 'false' : 'true');
+                if (isElevation) {
+                    elevationViews.forEach(function (view) {
+                        view.classList.toggle('is-active', view.getAttribute('data-elevation-tower') === currentMode);
                     });
-                    setStageImage(
-                        floorBtn.getAttribute('data-floor-img') || '',
-                        floorBtn.getAttribute('data-floor-img-2x') || '',
-                        floorBtn.getAttribute('data-floor-img-mobile') || '',
-                        floorBtn.getAttribute('data-floor-alt') || '',
-                        true
-                    );
-                });
+                    switchBtns.forEach(function (btn) {
+                        var active = btn.getAttribute('data-switch-tower') === currentMode;
+                        btn.classList.toggle('is-active', active);
+                        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+                    // Đồng bộ tầng active hiện tại lên mô hình
+                    var list = towersData[currentMode] || [];
+                    var activeFloor = list.find(function (f) { return f.btnEl && f.btnEl.classList.contains('is-active'); }) || list[0];
+                    if (activeFloor) {
+                        markSelectedFloor(currentMode, activeFloor.key);
+                    }
+                    // Tải ngầm toàn bộ ảnh mặt bằng của tháp đang mở
+                    enqueueUrls(getTowerUrls(currentMode), false);
+                }
+            }
+
+            if (typeof window.ScrollTrigger !== 'undefined') {
+                window.setTimeout(function () {
+                    window.ScrollTrigger.refresh();
+                }, 460);
+            }
+        }
+
+        // ── Modal Xem Mặt Bằng Chi Tiết Full-Size ─────────────────────────────
+        function resetModalZoom() {
+            if (lbCanvas) lbCanvas.classList.remove('is-zoomed');
+            if (lbZoom) lbZoom.classList.remove('is-active');
+        }
+
+        function setModalImage(url, altText) {
+            if (!lbImg || !url) return;
+            var token = ++modalToken;
+            lbImg.classList.add('is-loading');
+            lbImg.setAttribute('alt', altText || '');
+            loadAndDecode(url).then(function () {
+                if (token !== modalToken) return;
+                lbImg.setAttribute('src', url);
+                lbImg.classList.remove('is-loading');
             });
-        });
+        }
 
-        // Fullscreen Zoom Lightbox
-        var lightbox = document.getElementById('s10-plan-lightbox');
-        var lbBackdrop = document.getElementById('s10-lightbox-backdrop');
-        var lbClose = document.getElementById('s10-lightbox-close');
-        var lbImg = document.getElementById('s10-lightbox-img');
-        var lbCaption = document.getElementById('s10-lightbox-caption');
-        var zoomBtn = document.getElementById('s10-plan-zoom-btn');
+        function buildModalStrip(towerKey) {
+            if (!lbStrip) return;
+            lbStrip.innerHTML = '';
+            var list = towersData[towerKey] || [];
+            list.forEach(function (f, idx) {
+                var pill = document.createElement('button');
+                pill.type = 'button';
+                pill.className = 's10-lightbox__pill';
+                pill.setAttribute('role', 'tab');
+                pill.setAttribute('data-modal-idx', String(idx));
+                pill.textContent = f.label;
+                pill.addEventListener('click', function () {
+                    renderModalFloor(towerKey, idx);
+                });
+                lbStrip.appendChild(pill);
+            });
+        }
 
-        function openPlanLightbox() {
+        function renderModalFloor(towerKey, idx) {
+            var list = towersData[towerKey] || [];
+            if (!list.length) return;
+            var safeIdx = (idx + list.length) % list.length;
+            var floor = list[safeIdx];
+            currentModalTower = towerKey;
+            currentModalIdx = safeIdx;
+
+            resetModalZoom();
+            markSelectedFloor(towerKey, floor.key);
+
+            var tLabel = towerLabels[towerKey] || towerKey.toUpperCase();
+            if (lbCaption) lbCaption.textContent = tLabel + ' — ' + floor.label;
+            if (lbSub) lbSub.textContent = floor.sub || '';
+            if (lbCounter) lbCounter.textContent = (safeIdx + 1) + ' / ' + list.length;
+
+            var url = pickBestUrl(floor.img1x, floor.img2x, floor.imgMobile);
+            setModalImage(url, floor.alt || (tLabel + ' — ' + floor.label));
+
+            if (lbStrip) {
+                var pills = lbStrip.querySelectorAll('.s10-lightbox__pill');
+                pills.forEach(function (p, i) {
+                    var active = i === safeIdx;
+                    p.classList.toggle('is-active', active);
+                    p.setAttribute('aria-selected', active ? 'true' : 'false');
+                    if (active && typeof p.scrollIntoView === 'function') {
+                        p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                });
+            }
+
+            // Preload 2 tầng kế cận để bấm ◀ ▶ mượt 0ms
+            var nextF = list[(safeIdx + 1) % list.length];
+            var prevF = list[(safeIdx - 1 + list.length) % list.length];
+            enqueueUrls([
+                nextF ? pickBestUrl(nextF.img1x, nextF.img2x, nextF.imgMobile) : '',
+                prevF ? pickBestUrl(prevF.img1x, prevF.img2x, prevF.imgMobile) : ''
+            ], true);
+        }
+
+        function openMasterLightbox() {
             if (!lightbox || !lbImg) return;
-            var fullSrc = currentFullSrc || imgEl.getAttribute('data-full-src') || imgEl.currentSrc || imgEl.src;
-            lbImg.classList.toggle('is-floor-mode', !!currentIsFloor);
-            lbImg.setAttribute('src', fullSrc);
-            lbImg.setAttribute('alt', currentAlt || '');
-            if (lbCaption) lbCaption.textContent = currentAlt || '';
+            currentModalTower = null;
+            resetModalZoom();
+            lightbox.classList.remove('is-floor-explorer');
+            var fullSrc = section.getAttribute('data-master-img-2x') || section.getAttribute('data-master-img') || (imgEl ? imgEl.src : '');
+            var altText = section.getAttribute('data-master-alt') || 'Mặt bằng tổng thể';
+            if (lbCaption) lbCaption.textContent = altText;
+            if (lbSub) lbSub.textContent = '';
+            if (lbCounter) lbCounter.textContent = '';
+            setModalImage(fullSrc, altText);
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+        }
+
+        function openFloorModal(towerKey, floorKey) {
+            if (!lightbox || !lbImg) return;
+            var list = towersData[towerKey] || [];
+            if (!list.length) return;
+            var idx = list.findIndex(function (f) { return f.key === floorKey; });
+            if (idx < 0) idx = 0;
+
+            lightbox.classList.add('is-floor-explorer');
+            buildModalStrip(towerKey);
+            renderModalFloor(towerKey, idx);
             lightbox.classList.add('is-open');
             lightbox.setAttribute('aria-hidden', 'false');
         }
@@ -1705,22 +1745,213 @@
             if (!lightbox) return;
             lightbox.classList.remove('is-open');
             lightbox.setAttribute('aria-hidden', 'true');
+            resetModalZoom();
         }
 
-        if (stage) {
-            stage.addEventListener('click', openPlanLightbox);
+        // ── Preload ảnh mặt đứng khi người dùng cuộn gần Section 10 ──────────
+        var s10Preloaded = false;
+        function preloadElevationAssets() {
+            if (s10Preloaded) return;
+            s10Preloaded = true;
+            var imgs = elevationStage ? Array.prototype.slice.call(elevationStage.querySelectorAll('.s10-elevation__img')) : [];
+            var urls = imgs.map(function (im) { return im.getAttribute('src') || ''; }).filter(Boolean);
+            enqueueUrls(urls, true);
+        }
+
+        if (typeof window.IntersectionObserver !== 'undefined') {
+            var s10Observer = new IntersectionObserver(function (entries) {
+                entries.forEach(function (entry) {
+                    if (entry.isIntersecting) {
+                        preloadElevationAssets();
+                        s10Observer.disconnect();
+                    }
+                });
+            }, { rootMargin: '420px 0px' });
+            s10Observer.observe(section);
+        } else {
+            preloadElevationAssets();
+        }
+
+        // ── Event Listeners: Accordion Tabs & Right Floor Buttons ─────────────
+        items.forEach(function (item) {
+            var trigger = item.querySelector('.s10-acc__trigger');
+            var key = item.getAttribute('data-acc-key');
+            if (!trigger || !key) return;
+
+            function warmTower() {
+                if (key !== 'master') {
+                    preloadElevationAssets();
+                    enqueueUrls(getTowerUrls(key), false);
+                }
+            }
+            trigger.addEventListener('pointerenter', warmTower, { passive: true });
+            trigger.addEventListener('focus', warmTower, { passive: true });
+
+            trigger.addEventListener('click', function () {
+                activateTab(key);
+            });
+
+            var floorBtns = Array.prototype.slice.call(item.querySelectorAll('.s10-floor-btn'));
+            floorBtns.forEach(function (floorBtn) {
+                var fKey = floorBtn.getAttribute('data-floor-key') || '';
+                floorBtn.addEventListener('pointerenter', function () {
+                    setHoveredFloor(key, fKey, true);
+                });
+                floorBtn.addEventListener('pointerleave', function () {
+                    setHoveredFloor(null, null, false);
+                });
+                floorBtn.addEventListener('focus', function () {
+                    setHoveredFloor(key, fKey, true);
+                });
+                floorBtn.addEventListener('blur', function () {
+                    setHoveredFloor(null, null, false);
+                });
+                floorBtn.addEventListener('click', function () {
+                    if (currentMode !== key) activateTab(key);
+                    openFloorModal(key, fKey);
+                });
+            });
+        });
+
+        // ── Event Listeners: Stage Switcher, Basement Bar & SVG Elevation ─────
+        switchBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var targetTower = btn.getAttribute('data-switch-tower');
+                if (targetTower) activateTab(targetTower);
+            });
+        });
+
+        basementBtns.forEach(function (btn) {
+            var bKey = btn.getAttribute('data-basement-key') || '';
+            btn.addEventListener('pointerenter', function () {
+                if (currentMode === 'tower-a' || currentMode === 'tower-b') {
+                    setHoveredFloor(currentMode, bKey, false);
+                }
+            });
+            btn.addEventListener('pointerleave', function () {
+                setHoveredFloor(null, null, false);
+            });
+            btn.addEventListener('click', function () {
+                if (currentMode === 'tower-a' || currentMode === 'tower-b') {
+                    openFloorModal(currentMode, bKey);
+                }
+            });
+        });
+
+        if (elevationStage) {
+            // Từng tầng trên SVG mặt đứng
+            elevationStage.querySelectorAll('.s10-el-floor').forEach(function (g) {
+                var towerKey = g.getAttribute('data-tower') || '';
+                var floorKey = g.getAttribute('data-floor-key') || '';
+
+                g.addEventListener('pointerenter', function () {
+                    setHoveredFloor(towerKey, floorKey, true);
+                });
+                g.addEventListener('pointerleave', function () {
+                    setHoveredFloor(null, null, false);
+                });
+                g.addEventListener('focus', function () {
+                    setHoveredFloor(towerKey, floorKey, true);
+                });
+                g.addEventListener('blur', function () {
+                    setHoveredFloor(null, null, false);
+                });
+                g.addEventListener('click', function () {
+                    openFloorModal(towerKey, floorKey);
+                });
+                g.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openFloorModal(towerKey, floorKey);
+                    }
+                });
+            });
+
+            // Tầng kỹ thuật (tooltip thông tin, không mở modal)
+            elevationStage.querySelectorAll('.s10-el-tech').forEach(function (g) {
+                var label = g.getAttribute('data-tech-label') || 'Tầng kỹ thuật';
+                g.addEventListener('pointerenter', function () {
+                    var slab = g.querySelector('.s10-el-tech__slab') || g;
+                    showTooltipAtElement(slab, 'TẦNG KỸ THUẬT', label, '');
+                });
+                g.addEventListener('pointerleave', hideTooltip);
+            });
+
+            // Click vào tòa tháp mờ ở phía sau để chuyển nhanh Tháp A <-> Tháp B
+            elevationStage.querySelectorAll('.s10-el-switch').forEach(function (poly) {
+                var targetTower = poly.getAttribute('data-switch-tower') || '';
+                var switchLabel = poly.getAttribute('data-switch-label') || '';
+                poly.addEventListener('pointerenter', function () {
+                    showTooltipAtElement(poly, switchLabel, '', 'Nhấn để chuyển tháp →');
+                });
+                poly.addEventListener('pointerleave', hideTooltip);
+                poly.addEventListener('click', function () {
+                    if (targetTower) activateTab(targetTower);
+                });
+            });
+        }
+
+        // ── Event Listeners: Master Zoom & Modal Controls ─────────────────────
+        if (masterWrap) {
+            masterWrap.addEventListener('click', openMasterLightbox);
         }
         if (zoomBtn) {
             zoomBtn.addEventListener('click', function (e) {
                 e.stopPropagation();
-                openPlanLightbox();
+                openMasterLightbox();
             });
         }
         if (lbClose) lbClose.addEventListener('click', closePlanLightbox);
         if (lbBackdrop) lbBackdrop.addEventListener('click', closePlanLightbox);
+        if (lbZoom && lbCanvas) {
+            lbZoom.addEventListener('click', function () {
+                var next = !lbCanvas.classList.contains('is-zoomed');
+                lbCanvas.classList.toggle('is-zoomed', next);
+                lbZoom.classList.toggle('is-active', next);
+            });
+            lbCanvas.addEventListener('click', function (e) {
+                if (e.target === lbImg) {
+                    var next = !lbCanvas.classList.contains('is-zoomed');
+                    lbCanvas.classList.toggle('is-zoomed', next);
+                    lbZoom.classList.toggle('is-active', next);
+                }
+            });
+        }
+        if (lbPrev) {
+            lbPrev.addEventListener('click', function () {
+                if (currentModalTower) renderModalFloor(currentModalTower, currentModalIdx - 1);
+            });
+        }
+        if (lbNext) {
+            lbNext.addEventListener('click', function () {
+                if (currentModalTower) renderModalFloor(currentModalTower, currentModalIdx + 1);
+            });
+        }
+        if (lbCanvas) {
+            attachSwipeHandler(
+                lbCanvas,
+                function () {
+                    if (currentModalTower && !lbCanvas.classList.contains('is-zoomed')) {
+                        renderModalFloor(currentModalTower, currentModalIdx - 1);
+                    }
+                },
+                function () {
+                    if (currentModalTower && !lbCanvas.classList.contains('is-zoomed')) {
+                        renderModalFloor(currentModalTower, currentModalIdx + 1);
+                    }
+                }
+            );
+        }
         document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && lightbox && lightbox.classList.contains('is-open')) {
+            if (!lightbox || !lightbox.classList.contains('is-open')) return;
+            if (e.key === 'Escape') {
                 closePlanLightbox();
+            } else if (currentModalTower && e.key === 'ArrowLeft') {
+                e.preventDefault();
+                renderModalFloor(currentModalTower, currentModalIdx - 1);
+            } else if (currentModalTower && e.key === 'ArrowRight') {
+                e.preventDefault();
+                renderModalFloor(currentModalTower, currentModalIdx + 1);
             }
         });
     }
